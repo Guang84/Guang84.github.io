@@ -14,7 +14,6 @@ import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
@@ -514,91 +513,49 @@ def run_tests():
 
             context.close()
 
-            # Verify the shared loader integration independently of GitHub availability.
-            # The test fixture implements the package's small public API and records
-            # show/hide timestamps, while the real page code requests both pinned assets.
+            # The loader must be served from this repository, not fetched dynamically.
             loader_context = browser.new_context(
                 viewport={"width": 1280, "height": 900},
                 service_workers="block",
                 reduced_motion="reduce",
             )
             loader_asset_requests: list[str] = []
+            external_loader_requests: list[str] = []
 
-            def fulfill_loader_asset(route):
-                url = route.request.url
-                loader_asset_requests.append(url)
-                if url.endswith("/GLab-loader.css"):
-                    route.fulfill(
-                        status=200,
-                        content_type="text/css",
-                        body="""
-                          .glab-loader {
-                            position: fixed;
-                            inset: 0;
-                            z-index: 99999;
-                            display: grid;
-                            place-items: center;
-                            opacity: 0;
-                            visibility: hidden;
-                          }
-                          .glab-loader.is-visible {
-                            opacity: 1;
-                            visibility: visible;
-                          }
-                        """,
-                    )
-                elif url.endswith("/GLab-loader.js"):
-                    route.fulfill(
-                        status=200,
-                        content_type="application/javascript",
-                        body="""
-                          window.__glabLoaderTestEvents = [];
-                          window.GLabLoader = class {
-                            constructor(options = {}) {
-                              this.element = document.createElement("div");
-                              this.element.className = "glab-loader";
-                              this.element.dataset.theme = options.theme || "light";
-                              const label = document.createElement("span");
-                              label.className = "glab-loader__label";
-                              label.textContent = options.message || "Loading…";
-                              this.element.append(label);
-                              document.body.append(this.element);
-                            }
-                            show(message) {
-                              if (typeof message === "string") {
-                                this.element.querySelector(".glab-loader__label").textContent = message;
-                              }
-                              const wasVisible = this.element.classList.contains("is-visible");
-                              this.element.classList.add("is-visible");
-                              if (!wasVisible) {
-                                window.__glabLoaderTestEvents.push({
-                                  type: "show",
-                                  at: performance.now(),
-                                  visibility: getComputedStyle(this.element).visibility,
-                                });
-                              }
-                              return this;
-                            }
-                            hide() {
-                              if (this.element.classList.contains("is-visible")) {
-                                window.__glabLoaderTestEvents.push({ type: "hide", at: performance.now() });
-                                this.element.classList.remove("is-visible");
-                              }
-                              return this;
-                            }
-                          };
-                        """,
-                    )
-                else:
-                    route.abort()
-
-            loader_context.route("https://fonts.googleapis.com/**", lambda route: route.abort())
-            loader_context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
-            loader_context.route(
-                "https://raw.githubusercontent.com/Guang84/Glab-assets/**",
-                fulfill_loader_asset,
-            )
             loader_page = loader_context.new_page()
+            loader_page.add_init_script(
+                """() => {
+                  window.__glabLoaderEvents = [];
+                  const observer = new MutationObserver((records) => {
+                    for (const record of records) {
+                      const element = record.target;
+                      if (!element.matches?.(".glab-loader")) continue;
+                      const visible = element.classList.contains("is-visible");
+                      window.__glabLoaderEvents.push({
+                        visible,
+                        visibility: getComputedStyle(element).visibility,
+                        at: performance.now(),
+                      });
+                    }
+                  });
+                  observer.observe(document, {
+                    subtree: true,
+                    attributes: true,
+                    attributeFilter: ["class"],
+                  });
+                }"""
+            )
+            loader_page.on(
+                "request",
+                lambda request: (
+                    loader_asset_requests.append(request.url)
+                    if "/assets/vendor/glab-loader/" in request.url
+                    else None,
+                    external_loader_requests.append(request.url)
+                    if "raw.githubusercontent.com/Guang84/Glab-assets/" in request.url
+                    else None,
+                ),
+            )
             loader_page_errors: list[str] = []
             loader_page.on(
                 "pageerror",
@@ -607,35 +564,61 @@ def run_tests():
             try:
                 response = loader_page.goto(base_url + "/", wait_until="load", timeout=12000)
                 if response is None or response.status >= 400:
-                    fail(errors, "Shared GLab Loader: homepage failed to load in the integration test")
+                    fail(errors, "Local GLab Loader: homepage failed to load")
+
                 loader_page.wait_for_function(
-                    """() => Array.isArray(window.__glabLoaderTestEvents)
-                      && window.__glabLoaderTestEvents.some((event) => event.type === "hide")""",
+                    """() => typeof window.GLabLoader === "function"
+                      && window.__glabLoaderEvents.some((event) => event.visible)
+                      && window.__glabLoaderEvents.some((event) => !event.visible)""",
                     timeout=5000,
                 )
-                loader_events = loader_page.evaluate("window.__glabLoaderTestEvents")
-                show_events = [event for event in loader_events if event["type"] == "show"]
-                hide_events = [event for event in loader_events if event["type"] == "hide"]
-                if not show_events:
-                    fail(errors, "Shared GLab Loader: startup overlay was never shown")
-                else:
-                    if show_events[0].get("visibility") != "visible":
-                        fail(errors, "Shared GLab Loader: startup overlay was added but remained visually hidden")
-                    if not hide_events:
-                        fail(errors, "Shared GLab Loader: startup overlay was not hidden after readiness")
-                    else:
-                        visible_ms = hide_events[0]["at"] - show_events[0]["at"]
-                        if visible_ms < 640:
-                            fail(errors, f"Shared GLab Loader: startup overlay was only visible for {visible_ms:.0f}ms")
+                events = loader_page.evaluate("window.__glabLoaderEvents")
+                visible_events = [event for event in events if event["visible"]]
+                hidden_events = [event for event in events if not event["visible"]]
+                if not visible_events:
+                    fail(errors, "Local GLab Loader: startup overlay was never shown")
+                elif visible_events[0]["visibility"] != "visible":
+                    fail(errors, "Local GLab Loader: startup overlay was not visually visible")
+                if not hidden_events:
+                    fail(errors, "Local GLab Loader: startup overlay did not hide after readiness")
+                elif visible_events:
+                    visible_ms = hidden_events[0]["at"] - visible_events[0]["at"]
+                    if visible_ms < 640:
+                        fail(errors, f"Local GLab Loader: startup overlay was visible for only {visible_ms:.0f}ms")
+
                 asset_paths = [urlsplit(url).path for url in loader_asset_requests]
-                expected_loader_revision = "/Guang84/Glab-assets/19c72468a6710e0a6d01ce3649eeb32f8979a493/shared/GLab-loader/"
                 for asset_name in ("GLab-loader.css", "GLab-loader.js"):
-                    if not any(path.startswith(expected_loader_revision) and path.endswith("/" + asset_name) for path in asset_paths):
-                        fail(errors, f"Shared GLab Loader: did not request pinned {asset_name}")
+                    expected_path = "/assets/vendor/glab-loader/" + asset_name
+                    if not any(path.endswith(expected_path) for path in asset_paths):
+                        fail(errors, f"Local GLab Loader: local {asset_name} was not requested")
+                if external_loader_requests:
+                    fail(
+                        errors,
+                        "Local GLab Loader: unexpected runtime dependency on Glab-assets: "
+                        + ", ".join(external_loader_requests),
+                    )
+
+                # A same-origin page link must show the loader before navigation.
+                loader_page.evaluate(
+                    """() => {
+                      const link = document.querySelector('a[href="/about.html"]');
+                      if (!link) throw new Error("Could not find the About page link");
+                      link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+                      link.click();
+                    }"""
+                )
+                loader_page.wait_for_function(
+                    """() => {
+                      const loader = document.querySelector(".glab-loader");
+                      return loader?.classList.contains("is-visible")
+                        && getComputedStyle(loader).visibility === "visible";
+                    }""",
+                    timeout=2500,
+                )
             except Exception as exc:
-                fail(errors, f"Shared GLab Loader integration failed: {type(exc).__name__}: {exc}")
+                fail(errors, f"Local GLab Loader integration failed: {type(exc).__name__}: {exc}")
             for error in loader_page_errors[:10]:
-                fail(errors, "Shared GLab Loader browser exception: " + error)
+                fail(errors, "Local GLab Loader browser exception: " + error)
             loader_context.close()
 
             # Service worker test runs in a separate context where workers are allowed.
