@@ -575,17 +575,26 @@ def run_tests():
                 )
                 events = loader_page.evaluate("window.__glabLoaderEvents")
                 visible_events = [event for event in events if event["visible"]]
-                hidden_events = [event for event in events if not event["visible"]]
                 if not visible_events:
                     fail(errors, "Local GLab Loader: startup overlay was never shown")
-                elif visible_events[0]["visibility"] != "visible":
-                    fail(errors, "Local GLab Loader: startup overlay was not visually visible")
-                if not hidden_events:
-                    fail(errors, "Local GLab Loader: startup overlay did not hide after readiness")
-                elif visible_events:
-                    visible_ms = hidden_events[0]["at"] - visible_events[0]["at"]
-                    if visible_ms < 640:
-                        fail(errors, f"Local GLab Loader: startup overlay was visible for only {visible_ms:.0f}ms")
+                else:
+                    first_visible = visible_events[0]
+                    if first_visible["visibility"] != "visible":
+                        fail(errors, "Local GLab Loader: startup overlay was not visually visible")
+                    first_hidden_after_show = next(
+                        (
+                            event
+                            for event in events
+                            if not event["visible"] and event["at"] > first_visible["at"]
+                        ),
+                        None,
+                    )
+                    if first_hidden_after_show is None:
+                        fail(errors, "Local GLab Loader: startup overlay did not hide after readiness")
+                    else:
+                        visible_ms = first_hidden_after_show["at"] - first_visible["at"]
+                        if visible_ms < 640:
+                            fail(errors, f"Local GLab Loader: startup overlay was visible for only {visible_ms:.0f}ms")
 
                 asset_paths = [urlsplit(url).path for url in loader_asset_requests]
                 for asset_name in ("GLab-loader.css", "GLab-loader.js"):
