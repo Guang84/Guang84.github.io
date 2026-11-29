@@ -14,6 +14,7 @@ import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
@@ -524,7 +525,7 @@ def run_tests():
 
             loader_page = loader_context.new_page()
             loader_page.add_init_script(
-                """() => {
+                """(() => {
                   window.__glabLoaderEvents = [];
                   const observer = new MutationObserver((records) => {
                     for (const record of records) {
@@ -543,7 +544,7 @@ def run_tests():
                     attributes: true,
                     attributeFilter: ["class"],
                   });
-                }"""
+                })();"""
             )
             loader_page.on(
                 "request",
