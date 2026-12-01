@@ -51,11 +51,4 @@ export function initMenu() {
       first.focus();
     }
   });
-  addEventListener(
-    "resize",
-    () => {
-      if (innerWidth > 1080 && !menu.hidden) setOpen(false);
-    },
-    { passive: true },
-  );
 }
