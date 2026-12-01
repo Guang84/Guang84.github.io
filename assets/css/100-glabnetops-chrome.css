@@ -44,6 +44,12 @@
   display: inline;
   font-size: .98rem;
 }
+.site-header .brand-logo {
+  box-sizing: border-box;
+  padding: .2rem;
+  border-radius: .7rem;
+  background: var(--glab-chrome-surface);
+}
 .site-header .header-actions {
   display: flex;
   flex: 0 0 auto;
