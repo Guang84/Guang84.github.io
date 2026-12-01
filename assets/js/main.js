@@ -191,6 +191,7 @@ function initGlabPageLoader() {
     .then(() => {
       const fallback = glabPageLoader;
       const fallbackWasVisible = fallback?.element?.classList.contains("is-visible");
+      fallback?.hide?.();
       fallback?.element?.remove();
       glabPageLoader = new window.GLabLoader({
         logoUrl: "/assets/brand/glab-mark-256.png",
