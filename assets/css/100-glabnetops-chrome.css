@@ -607,3 +607,99 @@ html[data-theme="midnight"] .site-footer {
   .brand-label { display: none; }
   .header-actions { gap: .25rem; }
 }
+
+
+/* Inverse-colour navigation chrome. The body retains its own light/dark theme;
+   the header and contained menu deliberately use the opposite surface. */
+:root {
+  --glab-chrome-bg: #0d1c15;
+  --glab-chrome-surface: #183528;
+  --glab-chrome-ink: #edf2ec;
+  --glab-chrome-muted: #c2cec5;
+  --glab-chrome-line: rgb(237 242 236 / 22%);
+  --glab-chrome-accent: #c9e7a2;
+}
+html[data-theme="dark"] {
+  --glab-chrome-bg: #f6f3ec;
+  --glab-chrome-surface: #e9e4d9;
+  --glab-chrome-ink: #102019;
+  --glab-chrome-muted: #56625b;
+  --glab-chrome-line: rgb(16 32 25 / 18%);
+  --glab-chrome-accent: #a94321;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --glab-chrome-bg: #f6f3ec;
+    --glab-chrome-surface: #e9e4d9;
+    --glab-chrome-ink: #102019;
+    --glab-chrome-muted: #56625b;
+    --glab-chrome-line: rgb(16 32 25 / 18%);
+    --glab-chrome-accent: #a94321;
+  }
+}
+.site-header {
+  border-color: var(--glab-chrome-line);
+  background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
+  color: var(--glab-chrome-ink);
+}
+.site-header .brand,
+.site-header .brand-label,
+.site-header .nav a,
+.site-header .icon-button,
+.site-header .menu-toggle {
+  color: var(--glab-chrome-ink);
+}
+.site-header .icon-button,
+.site-header .menu-toggle {
+  border-color: var(--glab-chrome-line);
+  background: var(--glab-chrome-surface);
+}
+.site-header .icon-button:hover,
+.site-header .menu-toggle:hover,
+.site-header .icon-button:focus-visible,
+.site-header .menu-toggle:focus-visible {
+  border-color: var(--glab-chrome-accent);
+  color: var(--glab-chrome-accent);
+  background: color-mix(in srgb, var(--glab-chrome-accent) 9%, var(--glab-chrome-surface));
+}
+.mobile-menu.glab-menu-panel {
+  max-height: min(78dvh, 44rem, calc(100dvh - 6rem - env(safe-area-inset-bottom)));
+  border-color: var(--glab-chrome-line);
+  background: var(--glab-chrome-bg);
+  color: var(--glab-chrome-ink);
+}
+.glab-menu-intro {
+  border-bottom-color: var(--glab-chrome-line);
+}
+.glab-menu-intro h2,
+.glab-menu-group h3,
+.mobile-menu .glab-menu-nav .glab-menu-item,
+.glab-menu-copy strong {
+  color: var(--glab-chrome-ink);
+}
+.glab-menu-intro > p:last-child,
+.glab-menu-copy small,
+.glab-menu-arrow {
+  color: var(--glab-chrome-muted);
+}
+.glab-menu-group {
+  border-color: var(--glab-chrome-line);
+  background: color-mix(in srgb, var(--glab-chrome-ink) 5%, var(--glab-chrome-bg));
+}
+.mobile-menu .glab-menu-nav .glab-menu-item:hover,
+.mobile-menu .glab-menu-nav .glab-menu-item:focus-visible,
+.mobile-menu .glab-menu-nav .glab-menu-item.is-active {
+  border-color: var(--glab-chrome-line);
+  background: var(--glab-chrome-surface);
+  color: var(--glab-chrome-ink);
+}
+.glab-menu-icon {
+  border-color: var(--glab-chrome-line);
+  background: color-mix(in srgb, var(--glab-chrome-accent) 12%, var(--glab-chrome-surface));
+  color: var(--glab-chrome-accent);
+}
+@media (max-width: 600px) {
+  .mobile-menu.glab-menu-panel {
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom));
+  }
+}
