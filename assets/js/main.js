@@ -87,8 +87,50 @@ function getGlabLoaderTheme() {
   return theme === "light" || theme === "dark" ? theme : "auto";
 }
 
+function createLocalLoaderFallback() {
+  const element = document.createElement("div");
+  element.className = "glab-loader-fallback";
+  element.dataset.theme = getGlabLoaderTheme();
+  element.setAttribute("role", "status");
+  element.setAttribute("aria-live", "polite");
+  element.setAttribute("aria-hidden", "true");
+
+  const content = document.createElement("div");
+  content.className = "glab-loader-fallback__content";
+  const mark = document.createElement("img");
+  mark.src = "/assets/brand/glab-mark-256.png";
+  mark.alt = "";
+  mark.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.className = "glab-loader-fallback__label";
+  label.textContent = "Loading…";
+  const track = document.createElement("span");
+  track.className = "glab-loader-fallback__track";
+  const fill = document.createElement("span");
+  fill.className = "glab-loader-fallback__fill";
+  track.append(fill);
+  content.append(mark, label, track);
+  element.append(content);
+  document.body.append(element);
+
+  return {
+    element,
+    show(message) {
+      label.textContent = String(message || "Loading…");
+      element.dataset.theme = getGlabLoaderTheme();
+      element.setAttribute("aria-hidden", "false");
+      element.classList.add("is-visible");
+      return this;
+    },
+    hide() {
+      element.classList.remove("is-visible");
+      element.setAttribute("aria-hidden", "true");
+      return this;
+    },
+  };
+}
+
 function showGlabPageLoader(message = "Loading…") {
-  if (glabLoaderAssetsFailed) return;
   glabLoaderPendingMessage = message;
   if (!glabPageLoader) return;
 
@@ -139,20 +181,25 @@ function initGlabPageLoader() {
     if (pageLoaded && contentReady) hideGlabPageLoader();
   };
 
-  // Load the shared component without blocking the site's other features.
-  // If the asset host is unavailable, the website continues without an overlay.
+  // Show a local, self-contained overlay immediately. The shared branded
+  // component replaces it when available; a CDN failure never removes loading UI.
+  glabPageLoader = createLocalLoaderFallback();
   showGlabPageLoader("Loading…");
   loadGlabLoaderAssets()
     .then(() => {
+      const fallback = glabPageLoader;
+      const fallbackWasVisible = fallback?.element?.classList.contains("is-visible");
+      fallback?.element?.remove();
       glabPageLoader = new window.GLabLoader({
         logoUrl: "/assets/brand/glab-mark-256.png",
         message: "Loading…",
         theme: getGlabLoaderTheme(),
         timeoutMs: 9000,
       });
-      if (glabLoaderPendingMessage !== null) {
-        showGlabPageLoader(glabLoaderPendingMessage);
+      if (fallbackWasVisible) {
+        showGlabPageLoader(glabLoaderPendingMessage || "Loading…");
       }
+      glabLoaderPendingMessage = null;
       hideWhenReady();
     })
     .catch((error) => {
@@ -160,7 +207,7 @@ function initGlabPageLoader() {
       glabLoaderPendingMessage = null;
       document.querySelector("link[data-glab-loader-stylesheet]")?.remove();
       console.warn(
-        "Shared GLab Loader unavailable; continuing without the loading overlay.",
+        "Shared GLab Loader unavailable; continuing with the local loading overlay.",
         error,
       );
     });

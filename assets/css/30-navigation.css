@@ -126,3 +126,107 @@ html.menu-open {
   font-size: 1rem;
   line-height: 1;
 }
+
+
+/* Responsive inverse-colour chrome: the header and mobile menu share the
+   footer's surface, always contrasting with the active reading theme. */
+:root {
+  --chrome-bg: #10251b;
+  --chrome-surface: #183528;
+  --chrome-ink: #f3f6ef;
+  --chrome-muted: #c2d0c5;
+  --chrome-line: rgb(243 246 239 / 20%);
+  --chrome-accent: #c9e7a2;
+}
+html[data-theme="dark"] {
+  --chrome-bg: #f3f5ef;
+  --chrome-surface: #e4ebe0;
+  --chrome-ink: #172b21;
+  --chrome-muted: #52665a;
+  --chrome-line: rgb(23 43 33 / 20%);
+  --chrome-accent: #176da5;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --chrome-bg: #f3f5ef;
+    --chrome-surface: #e4ebe0;
+    --chrome-ink: #172b21;
+    --chrome-muted: #52665a;
+    --chrome-line: rgb(23 43 33 / 20%);
+    --chrome-accent: #176da5;
+  }
+}
+.site-header {
+  box-sizing: border-box;
+  height: var(--header);
+  min-height: var(--header);
+  color: var(--chrome-ink);
+  background: color-mix(in srgb, var(--chrome-bg) 94%, transparent);
+  border-bottom-color: var(--chrome-line);
+}
+.site-header .brand,
+.site-header .nav a {
+  color: var(--chrome-ink);
+}
+.site-header .nav a:hover,
+.site-header .nav a:focus-visible,
+.site-header .nav a.is-active {
+  color: var(--chrome-accent);
+}
+.site-header .nav a.is-active {
+  text-decoration-color: var(--chrome-accent);
+}
+.site-header .icon-button,
+.site-header .menu-toggle {
+  color: var(--chrome-ink);
+  background: var(--chrome-surface);
+  border-color: var(--chrome-line);
+}
+.site-header .icon-button:hover,
+.site-header .menu-toggle:hover,
+.site-header .icon-button:focus-visible,
+.site-header .menu-toggle:focus-visible {
+  border-color: var(--chrome-accent);
+}
+.mobile-menu {
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--header) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--chrome-ink);
+  background: var(--chrome-bg);
+  border-color: var(--chrome-line);
+}
+.mobile-menu nav {
+  gap: 0;
+}
+.mobile-menu a {
+  color: var(--chrome-ink);
+  border-bottom-color: var(--chrome-line);
+}
+.mobile-menu a:hover,
+.mobile-menu a:focus-visible,
+.mobile-menu a.is-active {
+  color: var(--chrome-accent);
+}
+.mobile-menu .button-secondary {
+  justify-self: start;
+  margin: .65rem .75rem;
+  color: var(--chrome-ink);
+  background: var(--chrome-surface);
+  border-color: var(--chrome-line);
+}
+.menu-backdrop {
+  inset: var(--header) 0 0;
+}
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .menu-toggle { display: grid; }
+}
+@media (max-width: 600px) {
+  .mobile-menu {
+    top: calc(var(--header) + .35rem);
+    right: max(var(--gutter), env(safe-area-inset-right));
+    width: min(28rem, calc(100vw - 2 * var(--gutter)));
+  }
+}
