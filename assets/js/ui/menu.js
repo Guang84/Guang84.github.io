@@ -54,7 +54,7 @@ export function initMenu() {
   addEventListener(
     "resize",
     () => {
-      if (innerWidth > 860 && !menu.hidden) setOpen(false);
+      if (innerWidth > 1080 && !menu.hidden) setOpen(false);
     },
     { passive: true },
   );
