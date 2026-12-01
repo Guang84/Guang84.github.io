@@ -1042,57 +1042,6 @@ html:not([data-theme="dark"]) .page-map a[aria-current="location"] {
 }
 
 
-/* The footer uses the same inverse-colour chrome as the site header/menu. */
-.site-footer {
-  color: var(--chrome-ink);
-  background: var(--chrome-bg);
-  border-top-color: var(--chrome-line);
-}
-.site-footer .site-footer-founder-card {
-  color: var(--chrome-ink);
-  background: linear-gradient(135deg, var(--chrome-surface), var(--chrome-bg));
-  border-color: var(--chrome-line);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
-}
-.site-footer .site-footer-motto,
-.site-footer .site-footer-founder-highlight,
-.site-footer .footer-wordmark,
-.site-footer .footer-column h2 {
-  color: var(--chrome-ink);
-}
-.site-footer .site-footer-brand > p,
-.site-footer .site-footer-bottom,
-.site-footer a {
-  color: var(--chrome-muted);
-}
-.site-footer .footer-contact-link,
-.site-footer .site-footer-founder-signature {
-  color: var(--chrome-accent);
-}
-.site-footer .site-footer-bottom {
-  border-top-color: var(--chrome-line);
-}
-.site-footer .site-footer-founder-signature {
-  border-top-color: var(--chrome-line);
-}
-.site-footer a:hover,
-.site-footer a:focus-visible {
-  color: var(--chrome-accent);
-}
-.site-footer .udyam-verification-link {
-  border-color: var(--chrome-line);
-}
-.site-footer .udyam-verification-link img {
-  background: #fff;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-menu, .menu-backdrop, .site-header, .site-footer {
-    scroll-behavior: auto;
-    transition: none;
-  }
-}
-
-
 /* Self-contained loader fallback: remains styled even when the shared loader
    stylesheet or script cannot be reached. */
 .glab-loader-fallback {
