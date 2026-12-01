@@ -120,11 +120,13 @@ function createLocalLoaderFallback() {
       element.dataset.theme = getGlabLoaderTheme();
       element.setAttribute("aria-hidden", "false");
       element.classList.add("is-visible");
+      document.documentElement.classList.add("glab-loader-fallback-active");
       return this;
     },
     hide() {
       element.classList.remove("is-visible");
       element.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("glab-loader-fallback-active");
       return this;
     },
   };
@@ -210,6 +212,7 @@ function initGlabPageLoader() {
         "Shared GLab Loader unavailable; continuing with the local loading overlay.",
         error,
       );
+      hideWhenReady();
     });
 
   if (!pageLoaded) {
