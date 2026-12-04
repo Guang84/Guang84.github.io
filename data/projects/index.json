@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "project-catalogue-16.1.0",
+  "contentVersion": "d7da9b8ac3daf946",
   "updated": "2026-12-04",
   "items": [
     {
@@ -9,20 +9,31 @@
       "category": "ISP Operations & Network Management",
       "year": 2026,
       "status": "Public product overview · private source repository",
-      "summary": "GLabNetOps is GLab Enterprise’s ISP operations and network management web app. It brings customer and service workflows, broadband information, network mapping, fibre planning, device monitoring and staff administration into one operational platform.",
+      "summary": "GLabNetOps is GLab Enterprise’s ISP operations and network management web app. NetVision provides GIS-based physical network mapping and fibre planning; the planned NetVision Topology feature will add a basemap-free hierarchical view combining recorded physical fibre relationships with existing OLT/PON/ONU telemetry, node health and fault context. The source repository is private, and hardware compatibility requires local validation.",
       "updated": "2026-11-05",
       "tags": [
         "GLabNetOps",
         "ISP Operations",
         "Broadband Management",
         "NetVision",
+        "NetVision Topology",
+        "Network Topology",
         "GIS & Fibre Planning",
         "NMS",
-        "OLT & ONU"
+        "OLT",
+        "PON",
+        "ONU & ONT"
       ],
+      "repository": {
+        "url": ""
+      },
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Technology",
+      "relatedPillars": [
+        "Innovation"
+      ]
     },
     {
       "id": "network-analyzer-v2026",
@@ -44,7 +55,11 @@
       },
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Technology",
+      "relatedPillars": [
+        "Innovation"
+      ]
     },
     {
       "id": "noney-bsnl-broadband-nms",
@@ -65,7 +80,9 @@
       },
       "demoUrl": "https://guang84.github.io/Noney-BSNL-Broadband-NMS/",
       "featured": true,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Technology",
+      "relatedPillars": []
     },
     {
       "id": "rongmei-hymnal",
@@ -86,7 +103,11 @@
       },
       "demoUrl": "https://guang84.github.io/RongmeiHymnal/",
       "featured": true,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Innovation",
+      "relatedPillars": [
+        "Technology"
+      ]
     },
     {
       "id": "ssh-fleet-doctor",
@@ -107,7 +128,11 @@
       },
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Technology",
+      "relatedPillars": [
+        "Innovation"
+      ]
     },
     {
       "id": "network-analyzer-v2024",
@@ -129,7 +154,11 @@
       },
       "demoUrl": "https://guang84.github.io/Network-Analyzer/",
       "featured": false,
-      "publicationStatus": "published"
+      "publicationStatus": "published",
+      "pillar": "Technology",
+      "relatedPillars": [
+        "Innovation"
+      ]
     }
   ]
 }
