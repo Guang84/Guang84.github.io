@@ -34,8 +34,7 @@ STATIC_PAGES = [
     ("innovation/", "innovation/index.html"), ("business/", "business/index.html"),
     ("projects/", "projects/index.html"), ("articles/", "articles/index.html"),
     ("about.html", "about.html"), ("services.html", "services.html"), ("contact.html", "contact.html"), ("privacy.html", "privacy.html"),
-    ("terms.html", "terms.html"), ("start-here.html", "start-here.html"),
-    ("project-checklist.html", "project-checklist.html"), ("editorial-policy.html", "editorial-policy.html"),
+    ("terms.html", "terms.html"),
 ]
 PUBLIC_SKIP_DIRS = {".git", ".github", ".agents", ".codex", "docs", "scripts", "_site", "__pycache__", "content", "node_modules", ".venv", "venv", ".pytest_cache", ".mypy_cache"}
 PUBLIC_SKIP_FILES = {".gitignore", ".env", ".npmrc", ".pypirc", ".netrc", "credentials", "credentials.json", "secrets.json", "id_rsa", "id_ed25519", "pending.txt", "README.md", "requirements.txt", "LICENSE.txt", "CHANGELOG-QUALITY-UPDATE.md"}
@@ -169,14 +168,7 @@ def build_search_index(projects: list[dict], articles: list[dict]) -> None:
     for item in projects:
         base={"id":item["id"],"summary":item.get("summary",""),"tags":item.get("tags",[]),"pillar":item.get("pillar","Technology"),"relatedPillars":item.get("relatedPillars",[])}
         rows.append({**base,"type":"Project","title":item["title"],"url":detail_url("projects",item["id"])})
-        if item.get("guide",{}).get("title"):
-            rows.append({**base,"type":"Project guide","title":item["guide"]["title"],"summary":item["guide"].get("summary",base["summary"]),"url":detail_url("projects",item["id"],"#guide")})
-    for item in articles:
-        rows.append({"type":item.get("kind","Article"),"id":item["id"],"title":item["title"],"summary":item.get("excerpt",""),"tags":item.get("tags",[]),"pillar":item.get("pillar","Technology"),"relatedPillars":item.get("relatedPillars",[]),"url":detail_url("articles",item["id"])})
     rows.extend([
-      {"type":"Guide","id":"start-here","title":"Start here","summary":"Choose a practical reading path through GLab articles and project case studies.","tags":[],"url":"/start-here.html"},
-      {"type":"Guide","id":"project-checklist","title":"Before you run a project","summary":"Evaluate prerequisites, permissions, risks, verification, and rollback before trying a project.","tags":[],"url":"/project-checklist.html"},
-      {"type":"Guide","id":"editorial-policy","title":"Editorial policy and corrections","summary":"How GLab handles sources, AI-assisted editing, project status, limitations, and corrections.","tags":[],"url":"/editorial-policy.html"},
     ])
     (ROOT/"search-index.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
@@ -353,10 +345,7 @@ def update_pillar_pages(articles: list[dict], projects: list[dict]) -> None:
             )
         else:
             project_section = '<section class="pillar-dynamic-group"><h3>Related projects</h3><p class="empty-state">No projects are currently listed in this pillar.</p></section>'
-        rendered = (
-            '<section class="pillar-dynamic-group"><h3>Insights and publications</h3>'
-            '<div class="pillar-content-grid">' + article_html + '</div></section>' + project_section
-        )
+        rendered = project_section
         marker = re.compile(r'<!-- PILLAR_ITEMS_START -->[\s\S]*?<!-- PILLAR_ITEMS_END -->')
         updated, count = marker.subn(lambda _: rendered, source, count=1)
         if count != 1:
@@ -374,7 +363,6 @@ def sync_shared_navigation() -> list[str]:
         ]),
         ("Work", [
             ("Projects", "/projects/", "Products and engineering work", '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M3 10h18M10 10v2h4v-2"/>'),
-            ("Insights", "/articles/", "Articles, research and perspectives", '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'),
         ]),
         ("Enterprise", [
             ("About", "/about.html", "Identity, philosophy and principles", '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'),
