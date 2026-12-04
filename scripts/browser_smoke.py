@@ -110,18 +110,6 @@ def run_tests():
             )
             context.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
-            ad_script_requests: list[str] = []
-            context.route(
-                "https://pagead2.googlesyndication.com/**",
-                lambda route: (
-                    ad_script_requests.append(route.request.url),
-                    route.fulfill(
-                        status=200,
-                        content_type="application/javascript",
-                        body="window.adsbygoogle = window.adsbygoogle || [];",
-                    ),
-                ),
-            )
             page = context.new_page()
             page_errors: list[str] = []
             page.on("pageerror", lambda exc: page_errors.append(f"{page.url}: {exc}"))
@@ -387,12 +375,9 @@ def run_tests():
             except Exception as exc:
                 fail(errors, f"About page enterprise-profile check failed: {type(exc).__name__}: {exc}")
 
-            # Business & Support must expose the Udyam QR and explicitly disable advertising on this page only.
+            # Business & Support must expose the Udyam QR verification panel.
             try:
-                ads_requests_before_business = len(ad_script_requests)
                 page.goto(base_url + "/business/", wait_until="load")
-                if page.locator("body").get_attribute("data-ads-disabled") != "true":
-                    fail(errors, "Business & Support: explicit advertising opt-out is missing")
                 verification = page.locator("main .business-udyam-verification")
                 if verification.count() != 1:
                     fail(errors, f"Business & Support: expected one Udyam verification panel, found {verification.count()}")
@@ -412,14 +397,8 @@ def run_tests():
                         )
                     except Exception:
                         fail(errors, "Business & Support: Udyam QR image did not load")
-                if page.locator('meta[name="google-adsense-account"], [data-ad-position], .ad-zone, .adsbygoogle, script[src*="pagead/js/adsbygoogle.js"]').count():
-                    fail(errors, "Business & Support: advertising markup or provider script is present")
-                if page.evaluate("typeof window.adsbygoogle !== 'undefined'"):
-                    fail(errors, "Business & Support: AdSense runtime initialized despite page-level opt-out")
-                if len(ad_script_requests) != ads_requests_before_business:
-                    fail(errors, "Business & Support: AdSense provider script was requested")
             except Exception as exc:
-                fail(errors, f"Business & Support QR and advertising check failed: {type(exc).__name__}: {exc}")
+                fail(errors, f"Business & Support QR check failed: {type(exc).__name__}: {exc}")
 
             # Legal pages must reflect the actual public website features and the separate product terms boundary.
             try:
@@ -428,7 +407,7 @@ def run_tests():
                         "Privacy notice",
                         "Hosting and security records",
                         "Browser preferences and offline files",
-                        "Google AdSense advertising code",
+                        "Fonts and third-party services",
                         "Your choices and privacy requests",
                     ],
                     "/terms.html": [
@@ -599,26 +578,6 @@ def run_tests():
                 if visible != 1:
                     fail(errors, f"Project archive: expected one Rongmei result, found {visible}")
                 local_search.fill("")
-                page.wait_for_function(
-                    "document.querySelector('[data-ad-position=\"content-end\"]') !== null",
-                    timeout=5000,
-                )
-                ad_zone = page.locator('[data-ad-position="content-end"]')
-                if not ad_zone.evaluate("(node) => node.previousElementSibling?.tagName === 'MAIN'"):
-                    fail(errors, "Ad placement: content-end slot must sit after main, not inside it")
-                if ad_zone.evaluate("(node) => node.closest('main') !== null"):
-                    fail(errors, "Ad placement: content-end slot is still nested inside main")
-                if not ad_zone.evaluate("(node) => node.dataset.active === 'true' && node.getBoundingClientRect().height >= 96"):
-                    fail(errors, "Ad placement: active manual slot does not reserve its layout space")
-                if ad_script_requests:
-                    fail(errors, "Ad loading: provider script loaded before the content-end slot approached the viewport")
-                ad_zone.scroll_into_view_if_needed()
-                page.wait_for_function(
-                    "() => document.querySelector('script[src*=\"pagead/js/adsbygoogle.js\"]') !== null",
-                    timeout=5000,
-                )
-                if not ad_script_requests:
-                    fail(errors, "Ad loading: provider script did not load when the reserved slot entered the near viewport")
             except Exception as exc:
                 fail(errors, f"Project archive filtering failed: {type(exc).__name__}: {exc}")
 
