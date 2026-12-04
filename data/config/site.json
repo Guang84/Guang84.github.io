@@ -2,8 +2,8 @@
   "owner": "GLab Enterprise (GLab Ent.)",
   "name": "GLab Enterprise",
   "url": "https://guang84.github.io/",
-  "version": "16.2.0",
-  "description": "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise developing practical software, digital products and technical solutions, with a commitment to responsible innovation and harmony between technology and nature.",
+  "version": "16.3.0",
+  "description": "GLab develops practical software, digital products and engineering solutions while promoting environmental awareness, sustainability and nature protection.",
   "email": "he.3.glab.verse@gmail.com",
   "github": "https://github.com/Guang84",
   "ads": {
@@ -23,16 +23,16 @@
       "Innovation"
     ],
     "intro": [
-      "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise developing practical software, digital products and technical solutions. It brings together applied engineering, product development and technical services to address real-world needs with care, clarity and accountability.",
-      "Nature, Technology and Innovation are the three equally important pillars of GLab. Together, they guide how the enterprise understands its responsibilities, applies technical knowledge and develops new ideas. The pillars are distinct but interdependent: each contributes to a balanced approach to useful, responsible and lasting progress."
+      "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise focused on developing practical software, digital products, and engineering solutions that address real-world problems and meet practical needs. Driven by creativity, technological exploration, engineering and a spirit of innovation, GLab aims to turn ideas into meaningful solutions by exploring problems, conducting research, applying engineering principles, and adopting the most suitable approaches and technologies. Through this process, GLab seeks to develop useful solutions, explore new possibilities, and contribute to meaningful progress.",
+      "Beyond technological development, GLab values the natural environment and is committed to promoting environmental awareness, sustainability, and the protection of nature. It aspires to contribute to a future where technology and nature coexist in harmony. GLab believes that through innovative thinking, responsible engineering, environmental awareness, and nature conservation, we can build a better place for ourselves, present generations, and those yet to come."
     ],
-    "workLine": "Software, products, services and engineering projects developed by GLab Enterprise.",
-    "background": "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise developing practical software, digital products and technical solutions. It brings together applied engineering, product development and technical services to address real-world needs with care, clarity and accountability. Nature, Technology and Innovation are the three equally important pillars of GLab. Together, they guide how the enterprise understands its responsibilities, applies technical knowledge and develops new ideas. The pillars are distinct but interdependent: each contributes to a balanced approach to useful, responsible and lasting progress."
+    "workLine": "Practical software, digital products and engineering solutions developed through research, engineering and suitable approaches.",
+    "background": "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise focused on developing practical software, digital products, and engineering solutions that address real-world problems and meet practical needs. Driven by creativity, technological exploration, engineering and a spirit of innovation, GLab aims to turn ideas into meaningful solutions by exploring problems, conducting research, applying engineering principles, and adopting the most suitable approaches and technologies. Through this process, GLab seeks to develop useful solutions, explore new possibilities, and contribute to meaningful progress. Beyond technological development, GLab values the natural environment and is committed to promoting environmental awareness, sustainability, and the protection of nature. It aspires to contribute to a future where technology and nature coexist in harmony. GLab believes that through innovative thinking, responsible engineering, environmental awareness, and nature conservation, we can build a better place for ourselves, present generations, and those yet to come."
   },
   "importantLinks": [
     {
       "label": "Nature",
-      "description": "GLab's environmental philosophy, responsible practices, conservation interests and documented initiatives.",
+      "description": "Environmental awareness, responsible development, nature protection and documented conservation initiatives.",
       "url": "/nature/",
       "kind": "Pillar"
     },
