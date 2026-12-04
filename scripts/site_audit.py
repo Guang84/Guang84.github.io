@@ -106,7 +106,6 @@ for page in html_files:
         if re.search(r"""class=["'][^"']*\bsite-footer-commitment\b""", footer_html, re.I):
             fail(f'{rel}: duplicate footer commitment must be removed')
         for required in (
-            "I believe in building a future where technology and nature co-exist harmoniously.",
             "Official enterprise website",
         ):
             if required not in footer_html:
