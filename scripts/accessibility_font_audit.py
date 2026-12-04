@@ -28,8 +28,6 @@ ARTIFACTS = ROOT / "artifacts" / "a11y-font"
 ROUTES = (
     "/",
     "/about.html",
-    "/articles/",
-    "/articles/building-with-nature-in-mind/",
     "/projects/",
     "/projects/glabnetops/",
     "/services.html",

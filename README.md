@@ -19,7 +19,7 @@ The site audit checks that each staged page uses the canonical footer template.
 
 ## Website content and maintenance
 
-The site is a static GitHub Pages publication. Canonical article and project pages are stored as HTML; the build scripts generate the searchable catalogues, archives, RSS feed, sitemap and deployment copy.
+The site is a static GitHub Pages publication. Project and enterprise pages are stored as HTML; the build scripts generate searchable project catalogues, the sitemap and deployment copy. Articles and standalone project-guide pages are currently retired from the public site.
 
 For local content authoring and release checks, see [Website maintenance](docs/website-maintenance.md). The local site manager creates unpublished drafts; it is not a browser-based CMS. Do not place GitHub tokens or other credentials in browser-side code. A web CMS requires a separately configured authentication provider before it can write to the repository.
 

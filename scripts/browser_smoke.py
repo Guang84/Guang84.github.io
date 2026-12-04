@@ -69,7 +69,7 @@ def run_tests():
     # browser rendering for high-value entry points to stay within sandbox
     # Chromium's localhost navigation policy while retaining responsive coverage.
     critical_routes = {
-        "/", "/about.html", "/articles/", "/articles/building-with-nature-in-mind/",
+        "/", "/about.html",
         "/projects/", "/services.html", "/projects/glabnetops/", "/projects/noney-bsnl-broadband-nms/",
         "/nature/", "/technology/", "/innovation/", "/business/",
     }

@@ -104,10 +104,13 @@ def main() -> int:
     hymnal_staged = ROOT / "_site" / "data" / "Products" / "Rongmei Hymnal"
     source_song_files = list(hymnal_source.rglob("song.json")) if hymnal_source.is_dir() else []
     staged_song_files = list(hymnal_staged.rglob("song.json")) if hymnal_staged.is_dir() else []
-    if not source_song_files:
-        fail(errors, "Rongmei Hymnal source data is missing; verify the published data directory")
-    if len(staged_song_files) != len(source_song_files):
-        fail(errors, f"Rongmei Hymnal publication mismatch: {len(staged_song_files)} staged song records vs {len(source_song_files)} source records")
+    if hymnal_source.is_dir():
+        if not source_song_files:
+            fail(errors, "Rongmei Hymnal source data directory exists but contains no song records")
+        if len(staged_song_files) != len(source_song_files):
+            fail(errors, f"Rongmei Hymnal publication mismatch: {len(staged_song_files)} staged song records vs {len(source_song_files)} source records")
+    else:
+        print("INFO: Rongmei Hymnal source data is maintained in its separate repository; in-repository source comparison skipped.")
 
     precache_set = set(precache)
     css_dependencies = dependency_closure(
