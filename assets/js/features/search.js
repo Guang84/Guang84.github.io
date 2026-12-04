@@ -84,7 +84,7 @@ export function initSearch() {
       } else {
         const empty = document.createElement("p");
         empty.className = "empty-state";
-        empty.textContent = "No matching projects, articles or project guides.";
+        empty.textContent = "No matching projects or enterprise information.";
         results.replaceChildren(empty);
       }
     } catch {

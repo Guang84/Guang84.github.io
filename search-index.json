@@ -1,7 +1,7 @@
 [
   {
     "id": "glabnetops",
-    "summary": "ISP operations web app for customer and service workflows, broadband information, NetVision mapping, GIS fibre planning, network monitoring and staff administration.",
+    "summary": "GLabNetOps is GLab Enterprise’s ISP operations and network management web app. It brings customer and service workflows, broadband information, network mapping, fibre planning, device monitoring and staff administration into one operational platform.",
     "tags": [
       "GLabNetOps",
       "ISP Operations",
@@ -11,13 +11,15 @@
       "NMS",
       "OLT & ONU"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "GLabNetOps: ISP Operations & Network Management",
     "url": "/projects/glabnetops/"
   },
   {
     "id": "network-analyzer-v2026",
-    "summary": "A Linux terminal toolkit for authorized wireless discovery, passive monitoring, saved-scan analysis, reporting, and explainable anomaly detection.",
+    "summary": "A Linux toolkit for authorized wireless observation, passive monitoring, saved-scan analysis, and reporting. Software checks do not establish compatibility with every wireless adapter or operating environment.",
     "tags": [
       "Python",
       "Linux",
@@ -25,105 +27,60 @@
       "SQLite",
       "Anomaly detection"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "Network Analyzer v2026.08.21",
     "url": "/projects/network-analyzer-v2026/"
   },
   {
-    "id": "network-analyzer-v2026",
-    "summary": "Review scope, validate dependencies, start with passive observations or saved-data analysis, and inspect generated reports before using them to make decisions.",
-    "tags": [
-      "Python",
-      "Linux",
-      "Wireless security",
-      "SQLite",
-      "Anomaly detection"
-    ],
-    "type": "Project guide",
-    "title": "Authorized operator guide",
-    "url": "/projects/network-analyzer-v2026/#guide"
-  },
-  {
     "id": "noney-bsnl-broadband-nms",
-    "summary": "A retired rural broadband operations platform that brought service workflows, network visibility, infrastructure planning, mapping, and administration into one workspace.",
+    "summary": "A retired rural broadband operations system that connected service workflows, network visibility, infrastructure planning, mapping, and administration. The original production environment is retired; this page is a retrospective.",
     "tags": [
       "Broadband operations",
       "Network management",
       "Python",
       "JavaScript"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "Noney BSNL Broadband NMS",
     "url": "/projects/noney-bsnl-broadband-nms/"
   },
   {
-    "id": "noney-bsnl-broadband-nms",
-    "summary": "Understand the operational problem, system boundary, deployment model, and what can or cannot be inferred from the retired production implementation.",
-    "tags": [
-      "Broadband operations",
-      "Network management",
-      "Python",
-      "JavaScript"
-    ],
-    "type": "Project guide",
-    "title": "How to read this case study",
-    "url": "/projects/noney-bsnl-broadband-nms/#guide"
-  },
-  {
     "id": "rongmei-hymnal",
-    "summary": "An offline-first digital hymnal and preservation project bringing three Rongmei and community song collections into a searchable reading experience, with editorial review ongoing.",
+    "summary": "An offline-first digital library for Rongmei and community song collections. The application is deployed; content review, attribution, and correction remain ongoing editorial responsibilities.",
     "tags": [
       "Rongmei songs",
       "Digital preservation",
       "PWA",
       "Offline-first"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "Rongmei Hymnal",
     "url": "/projects/rongmei-hymnal/"
   },
   {
-    "id": "rongmei-hymnal",
-    "summary": "Run a local copy, inspect collection data, verify the offline workflow, and treat editorial correction and rights review as separate from technical validation.",
-    "tags": [
-      "Rongmei songs",
-      "Digital preservation",
-      "PWA",
-      "Offline-first"
-    ],
-    "type": "Project guide",
-    "title": "Run, maintain, and review Rongmei Hymnal",
-    "url": "/projects/rongmei-hymnal/#guide"
-  },
-  {
     "id": "ssh-fleet-doctor",
-    "summary": "An evolving SSH administration and server-health toolkit combining shell automation with a Python/Paramiko monitoring path for systems that the operator is authorized to manage.",
+    "summary": "An in-development SSH administration and server-health project intended for authorized hosts. Diagnostics, remediation, and safety controls have separate implementation and verification status.",
     "tags": [
       "SSH",
       "Python",
       "Bash",
       "Server monitoring"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "SSH Fleet Doctor",
     "url": "/projects/ssh-fleet-doctor/"
   },
   {
-    "id": "ssh-fleet-doctor",
-    "summary": "Start with a restricted test host, verify host identity and credentials, run read-only checks, and inspect logs before expanding the scope.",
-    "tags": [
-      "SSH",
-      "Python",
-      "Bash",
-      "Server monitoring"
-    ],
-    "type": "Project guide",
-    "title": "Set up SSH Fleet Doctor safely",
-    "url": "/projects/ssh-fleet-doctor/#guide"
-  },
-  {
     "id": "network-analyzer-v2024",
-    "summary": "An archived 2024 Bash-based wireless analysis toolkit, preserved for historical code review and authorized lab learning.",
+    "summary": "An archived Bash-based wireless analysis toolkit from 2024, retained for historical code review and comparison. It is not presented as a current release or as a recommendation to run unchanged.",
     "tags": [
       "Bash",
       "Linux",
@@ -131,171 +88,10 @@
       "Network monitoring",
       "Historical release"
     ],
+    "pillar": "Technology",
+    "relatedPillars": [],
     "type": "Project",
     "title": "Network Analyzer v2024.06.24",
     "url": "/projects/network-analyzer-v2024/"
-  },
-  {
-    "id": "network-analyzer-v2024",
-    "summary": "Review the archived code and its environment checks without treating this older workflow as a current recommendation.",
-    "tags": [
-      "Bash",
-      "Linux",
-      "Wireless security",
-      "Network monitoring",
-      "Historical release"
-    ],
-    "type": "Project guide",
-    "title": "Safe review of the 2024 release",
-    "url": "/projects/network-analyzer-v2024/#guide"
-  },
-  {
-    "type": "Practical Essay",
-    "id": "building-with-nature-in-mind",
-    "title": "Building with Nature in Mind: A Practical Technology Checklist",
-    "summary": "A practical checklist for choosing tools that fit local needs, use data responsibly, remain maintainable, and take environmental effects seriously—without treating every new device as progress.",
-    "tags": [
-      "Technology",
-      "Sustainability",
-      "Community",
-      "Engineering",
-      "Sustainable farming"
-    ],
-    "url": "/articles/building-with-nature-in-mind/"
-  },
-  {
-    "type": "Buying Guide",
-    "id": "buying-laptop-2026-specs-guide",
-    "title": "How to Choose a Laptop for Real Work in 2026",
-    "summary": "A workload-first laptop buying guide for trading, multitasking, development, Linux, virtual machines, cybersecurity labs, and networking—covering performance, thermals, battery, upgradeability, and value in India.",
-    "tags": [
-      "Laptop buying",
-      "Windows",
-      "Linux",
-      "Virtualization",
-      "India"
-    ],
-    "url": "/articles/buying-laptop-2026-specs-guide/"
-  },
-  {
-    "type": "Practical Guide",
-    "id": "repair-before-replace",
-    "title": "The Greenest Upgrade May Be the One You Do Not Buy",
-    "summary": "A decision guide for diagnosing slow electronics, protecting data, checking repairability, extending useful life, and choosing responsible reuse or recycling in India.",
-    "tags": [
-      "Repairability",
-      "E-waste",
-      "Sustainability"
-    ],
-    "url": "/articles/repair-before-replace/"
-  },
-  {
-    "type": "Practical Guide",
-    "id": "passkeys-and-the-human-side-of-security",
-    "title": "Passkeys, Recovery, and the Human Side of Security",
-    "summary": "A practical guide to phishing-resistant sign-in, account recovery, backup methods, and the habits that keep a stronger login system usable.",
-    "tags": [
-      "Cybersecurity",
-      "Passkeys",
-      "Account safety"
-    ],
-    "url": "/articles/passkeys-and-the-human-side-of-security/"
-  },
-  {
-    "type": "Practical Essay",
-    "id": "right-sized-ai",
-    "title": "Choosing the Right Tool: When AI Adds Value",
-    "summary": "A practical decision framework for choosing between AI, ordinary software, web research, and a person—with verification, privacy, and error cost built in.",
-    "tags": [
-      "AI",
-      "Decision-making",
-      "Responsible technology"
-    ],
-    "url": "/articles/right-sized-ai/"
-  },
-  {
-    "type": "Practical Guide",
-    "id": "better-light-better-night",
-    "title": "Better Light Begins by Protecting the Dark",
-    "summary": "A practical outdoor-lighting checklist: aim light where it is needed, use no more than necessary, choose warm light where suitable, add controls, and inspect spill after dark.",
-    "tags": [
-      "Sustainability",
-      "Outdoor lighting",
-      "Energy"
-    ],
-    "url": "/articles/better-light-better-night/"
-  },
-  {
-    "type": "Practical Guide",
-    "id": "soil-sensors-need-ground-truth",
-    "title": "A Soil Sensor Is a Question, Not an Answer",
-    "summary": "A field-ready framework for placing moisture sensors, checking readings against soil and crop conditions, keeping an irrigation log, and avoiding false precision.",
-    "tags": [
-      "Sustainable farming",
-      "Sensors",
-      "Soil moisture"
-    ],
-    "url": "/articles/soil-sensors-need-ground-truth/"
-  },
-  {
-    "type": "Field Note",
-    "id": "learning-from-soil",
-    "title": "What Soil Can Teach Us About Measurement",
-    "summary": "A short reflection on uncertainty, context, and why measurement tools should support local knowledge instead of pretending one number tells the whole story.",
-    "tags": [
-      "Sustainable farming",
-      "Measurement",
-      "Learning"
-    ],
-    "url": "/articles/learning-from-soil/"
-  },
-  {
-    "type": "Practical Essay",
-    "id": "responsible-ai",
-    "title": "Responsible AI Design: Who Carries the Risk?",
-    "summary": "A practical AI review checklist covering intended users, error costs, privacy, transparency, human override, and ways to challenge or correct outputs.",
-    "tags": [
-      "Responsible AI",
-      "Privacy",
-      "Product design"
-    ],
-    "url": "/articles/responsible-ai/"
-  },
-  {
-    "type": "Security Guide",
-    "id": "security-is-care",
-    "title": "Security Is a Form of Care",
-    "summary": "A practical, human-centred security guide to reducing risk, respecting consent, protecting identity, limiting privileged access, responding to incidents, and making safer behaviour easier.",
-    "tags": [
-      "Cybersecurity",
-      "Privacy",
-      "Identity",
-      "Operations"
-    ],
-    "url": "/articles/security-is-care/"
-  },
-  {
-    "type": "Guide",
-    "id": "start-here",
-    "title": "Start here",
-    "summary": "Choose a practical reading path through GLab articles and project case studies.",
-    "tags": [],
-    "url": "/start-here.html"
-  },
-  {
-    "type": "Guide",
-    "id": "project-checklist",
-    "title": "Before you run a project",
-    "summary": "Evaluate prerequisites, permissions, risks, verification, and rollback before trying a project.",
-    "tags": [],
-    "url": "/project-checklist.html"
-  },
-  {
-    "type": "Guide",
-    "id": "editorial-policy",
-    "title": "Editorial policy and corrections",
-    "summary": "How GLab Ent. handles sources, AI-assisted research, project status, technical claims, limitations and corrections.",
-    "tags": [],
-    "url": "/editorial-policy.html"
   }
 ]

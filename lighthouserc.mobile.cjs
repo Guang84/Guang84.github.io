@@ -5,7 +5,7 @@ module.exports = {
       url: [
         "http://localhost/",
         "http://localhost/projects/",
-        "http://localhost/articles/building-with-nature-in-mind/",
+        "http://localhost/projects/glabnetops/",
       ],
       numberOfRuns: 2,
       settings: {

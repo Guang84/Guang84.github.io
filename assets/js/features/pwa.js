@@ -85,7 +85,7 @@ export async function initPWA() {
         offer(registration?.waiting);
         return;
       }
-      toast("New content is available. Refresh when you finish reading.", {
+      toast("New project information is available. Refresh when you finish reading.", {
         label: "Refresh",
         run: () => location.reload(),
       });
@@ -94,7 +94,7 @@ export async function initPWA() {
       contentTimer = setTimeout(async () => {
         await initContent();
         if (registration?.waiting) offer(registration?.waiting);
-        else toast("Projects and articles updated.");
+        else toast("Project information updated.");
       }, 300);
     }
   });
