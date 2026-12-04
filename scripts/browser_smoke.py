@@ -297,7 +297,7 @@ def run_tests():
                     "Technology, innovation and respect for nature",
                     "Nature · Technology · Innovation",
                     "Nature and environmental responsibility",
-                    "nature-conservation initiatives, awareness events",
+                    "credible conservation initiatives, awareness events",
                     "GLabNetOps",
                     "AI tools and other technical resources may assist with research, planning and documentation",
                     "GLab aims to keep public project information accurate",
