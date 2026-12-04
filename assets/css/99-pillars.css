@@ -27,3 +27,41 @@
 @media (max-width: 860px) { .pillar-overview-grid, .pillar-value-grid, .pillar-content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pillar-process { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pillar-overview-grid, .pillar-value-grid, .pillar-content-grid, .pillar-process { grid-template-columns: 1fr; } .pillar-overview-card { min-height: 11rem; } }
 @media (prefers-reduced-motion: reduce) { .pillar-overview-card, .pillar-content-card { transition: none; } .pillar-overview-card:hover, .pillar-content-card:hover { transform: none; } }
+
+/* Business-page Udyam registration verification panel. */
+.business-udyam-verification {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  width: min(100%, 54rem);
+  margin: 1.25rem 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+.business-udyam-verification__qr {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  aspect-ratio: 1;
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+.business-udyam-verification__qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.business-udyam-verification__copy { display: grid; justify-items: start; gap: .65rem; min-width: 0; }
+.business-udyam-verification__copy h3,
+.business-udyam-verification__copy p { margin: 0; }
+.business-udyam-verification__copy p { color: var(--muted); }
+.business-udyam-verification__copy .content-meta { font-size: var(--text-xs); }
+@media (max-width: 600px) {
+  .business-udyam-verification { grid-template-columns: 1fr; justify-items: start; }
+}
