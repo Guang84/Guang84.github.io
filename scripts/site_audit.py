@@ -90,11 +90,14 @@ for page in html_files:
         elif re.sub(r"\s+", " ", footer_html).strip() != re.sub(r"\s+", " ", shared_footer_template).strip():
             fail(f"{rel}: footer differs from canonical data/templates/site-footer.html; run python scripts/stage_site.py")
         if not re.search(r"""<div\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-founder-card\b)""", footer_html, re.I):
-            fail(f"{rel}: founder statement is missing its bordered card")
+            fail(f"{rel}: founder statement is missing its minimal panel")
         if not re.search(r"""<mark\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-founder-highlight\b)""", footer_html, re.I):
-            fail(f"{rel}: founder statement is missing its green highlight")
+            fail(f"{rel}: founder statement is missing its quote wrapper")
+        for class_name in ("site-footer-highlight-technology", "site-footer-highlight-nature"):
+            if not re.search(rf"""<span\b(?=[^>]*\bclass=["'][^"']*\b{class_name}\b)""", footer_html, re.I):
+                fail(f"{rel}: founder statement is missing the {class_name} text highlight")
         if not re.search(r"""<span\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-founder-signature\b)[^>]*>\s*— Founder\s*</span>""", footer_html, re.I):
-            fail(f"{rel}: founder signature must appear as — Founder")
+            fail(f"{rel}: founder tag must appear as — Founder")
         motto_match = re.search(r"""<p\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-motto\b[^"']*["'])[^>]*>(.*?)</p>""", footer_html, re.I | re.S)
         motto_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", motto_match.group(1))).strip() if motto_match else ""
         expected_motto = "I believe in building a future where technology and nature co-exist harmoniously. — Founder"
