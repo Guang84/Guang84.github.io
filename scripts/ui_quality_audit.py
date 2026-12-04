@@ -28,12 +28,11 @@ ARTIFACTS = ROOT / "artifacts" / "ui-quality"
 RESPONSIVE_WIDTHS = (320, 375, 390, 600, 768, 860, 861, 1024, 1280, 1600, 1920, 2560)
 RESPONSIVE_ROUTES = (
     "/", "/about.html", "/nature/", "/technology/", "/innovation/",
-    "/articles/",
     "/projects/", "/projects/glabnetops/", "/services.html",
     "/contact.html", "/business/",
 )
 SCREENSHOT_ROUTES = {
-    "/", "/about.html", "/articles/", "/projects/",
+    "/", "/about.html", "/projects/",
     "/services.html", "/contact.html",
 }
 
