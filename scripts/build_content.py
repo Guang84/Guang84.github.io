@@ -178,7 +178,7 @@ def build_feed(articles: list[dict], config: dict) -> None:
         date=datetime.fromisoformat(article.get("date",datetime.now(timezone.utc).date().isoformat())).replace(tzinfo=timezone.utc)
         url=f"{SITE_URL}{detail_url('articles',article['id'])}"
         items.append("<item>"+f"<title>{escape(article['title'])}</title><link>{escape(url)}</link><guid>{escape(url)}</guid><description>{escape(article.get('excerpt',''))}</description><pubDate>{format_datetime(date)}</pubDate></item>")
-    feed='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>GLab articles</title>'+f"<link>{SITE_URL}/articles/</link><description>{escape(config.get('description',''))}</description>"+"".join(items)+"</channel></rss>\n"
+    feed='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>GLab Enterprise updates</title>'+f"<link>{SITE_URL}/</link><description>{escape(config.get('description',''))}</description>"+"".join(items)+"</channel></rss>\n"
     (ROOT/"feed.xml").write_text(feed,encoding="utf-8")
 
 def build_sitemap(projects: list[dict], articles: list[dict]) -> None:
