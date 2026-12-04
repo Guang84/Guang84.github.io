@@ -19,9 +19,45 @@ html {
 }
 .site-footer-grid {
   display: grid;
-  grid-template-columns: minmax(13rem, 1.4fr) repeat(3, minmax(8.5rem, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(15rem, 1.45fr) repeat(3, minmax(9rem, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
   align-items: start;
+}
+.site-footer-brand {
+  max-width: 25rem;
+}
+.site-footer-brand > p {
+  max-width: 23rem;
+}
+.site-footer-brand .footer-contact-link {
+  margin-top: 1.1rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.site-footer-brand .footer-contact-link small {
+  display: block;
+  margin-top: .15rem;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 500;
+}
+.site-footer .footer-column a {
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.site-footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+}
+.site-footer-bottom .footer-tagline {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: .035em;
 }
 .footer-wordmark {
   display: inline-flex;
@@ -187,10 +223,8 @@ html {
   .site-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .site-footer-brand {
-    grid-column: 1/-1;
-  }
-  .site-footer-brand > p {
+  .site-footer-brand { grid-column: 1 / -1; max-width: 42rem; }
+.site-footer-brand > p {
     max-width: 38rem;
   }
   .project-link-grid {
@@ -202,9 +236,12 @@ html {
     gap: 1.7rem 1rem;
   }
   .site-footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
+  .site-footer-bottom .footer-tagline { grid-column: 1; grid-row: 2; }
+  .site-footer-bottom nav { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .site-footer-bottom .back-to-top-link { grid-column: 2; grid-row: 2; justify-self: end; }
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 0.4rem;
@@ -609,20 +646,9 @@ html[data-theme="dark"] {
 }
 
 
-/* Enterprise identity refresh: footer principles and compact Udyam verification QR. */
-.site-footer-principles { display: grid; gap: .45rem; margin: 0 0 1.5rem; max-width: 70rem; }
+/* Enterprise identity refresh: restrained founder principle and clear footer hierarchy. */
+.site-footer-principles { display: grid; gap: .45rem; margin: 0 0 1.75rem; }
 .site-footer-principles .site-footer-motto { margin: 0; }
-.site-footer-commitment { margin: 0; max-width: 62rem; color: var(--muted, #667); font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.6; }
-.site-footer .udyam-verification-link { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; max-width: 100%; padding: .5rem .65rem .5rem .5rem; border: 1px solid var(--border, #ddd); border-radius: .65rem; text-decoration: none; }
-.site-footer .udyam-verification-link img { display: block; width: 7rem; height: 7.08rem; flex: 0 0 7rem; object-fit: contain; background: #fff; border-radius: .2rem; }
-.site-footer .udyam-verification-link span { display: grid; gap: .2rem; }
-.site-footer .udyam-verification-link strong { font-size: .86rem; }
-.site-footer .udyam-verification-link small { font-size: .75rem; }
-.site-footer .udyam-verification-link:hover { border-color: currentColor; }
-@media (max-width: 480px) { .site-footer .udyam-verification-link img { width: 5.5rem; height: 5.56rem; flex-basis: 5.5rem; } }
-
-
-
 /* Reference-style contents panel for project and publication detail pages. */
 .doc-toc {
   width: min(100%, 70rem);
