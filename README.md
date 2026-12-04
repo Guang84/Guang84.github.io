@@ -1,8 +1,8 @@
 # GLab Enterprise — Nature · Technology · Innovation
 
-The official website of **GLab Enterprise (GLab Ent.)**, an independent technology and engineering enterprise developing practical software, digital products, and technical solutions.
+The official website of **GLab Enterprise (GLab Ent.)**, an independent technology and engineering enterprise focused on practical software, digital products, and engineering solutions for real-world problems and needs.
 
-GLab is driven by creativity, technological exploration, and practical innovation. Alongside technological development, GLab values the natural environment and aspires to a future where **technology and nature co-exist in harmony**.
+GLab approaches challenges through creativity, technological exploration, research, engineering principles and suitable methods. Alongside technological development, GLab is committed to environmental awareness, sustainability and the protection of nature, aspiring to a future where **technology and nature coexist in harmony**.
 
 ## Current publishing scope
 
