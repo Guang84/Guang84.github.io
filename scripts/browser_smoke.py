@@ -130,7 +130,7 @@ def run_tests():
             # Static audit checks all generated routes and links. Keep browser
             # rendering focused on key entry points at multiple widths, then
             # exercise user-facing interactions on representative pages.
-            responsive_routes = ["/", "/nature/", "/technology/", "/innovation/", "/projects/", "/projects/glabnetops/"]
+            responsive_routes = ["/", "/nature/", "/technology/", "/innovation/", "/projects/", "/projects/glabnetops/", "/business/"]
             viewport_jobs = [("desktop", 1280, 900, urls)]
             for label, width, height in VIEWPORTS[1:]:
                 viewport_jobs.append((label, width, height, responsive_routes))
@@ -357,6 +357,36 @@ def run_tests():
                     fail(errors, "About page: Udyam disclosure should be located in the footer only")
             except Exception as exc:
                 fail(errors, f"About page enterprise-profile check failed: {type(exc).__name__}: {exc}")
+
+            # Business & Support must expose the Udyam QR and explicitly disable advertising on this page only.
+            try:
+                ads_requests_before_business = len(ad_script_requests)
+                page.goto(base_url + "/business/", wait_until="load")
+                if page.locator("body").get_attribute("data-ads-disabled") != "true":
+                    fail(errors, "Business & Support: explicit advertising opt-out is missing")
+                verification = page.locator("main .business-udyam-verification")
+                if verification.count() != 1:
+                    fail(errors, f"Business & Support: expected one Udyam verification panel, found {verification.count()}")
+                qr_image = verification.locator('img[src="/assets/brand/udyam-verification-qr.png"]')
+                if qr_image.count() != 1 or not (qr_image.get_attribute("alt") or "").strip():
+                    fail(errors, "Business & Support: Udyam QR image is missing accessible alternative text")
+                if verification.locator('a[href^="https://udyamregistration.gov.in/verifyudyambarcode.aspx?verifyudrn="]').count() < 1:
+                    fail(errors, "Business & Support: missing official Udyam verification link")
+                if verification.locator("text=Scan the QR code").count() != 1:
+                    fail(errors, "Business & Support: QR scan instructions are missing")
+                if qr_image.count() == 1:
+                    qr_image.scroll_into_view_if_needed()
+                    qr_image.evaluate("(img) => img.complete && img.naturalWidth > 0")
+                    if not qr_image.evaluate("(img) => img.complete && img.naturalWidth > 0"):
+                        fail(errors, "Business & Support: Udyam QR image did not load")
+                if page.locator('meta[name="google-adsense-account"], [data-ad-position], .ad-zone, .adsbygoogle, script[src*="pagead/js/adsbygoogle.js"]').count():
+                    fail(errors, "Business & Support: advertising markup or provider script is present")
+                if page.evaluate("typeof window.adsbygoogle !== 'undefined'"):
+                    fail(errors, "Business & Support: AdSense runtime initialized despite page-level opt-out")
+                if len(ad_script_requests) != ads_requests_before_business:
+                    fail(errors, "Business & Support: AdSense provider script was requested")
+            except Exception as exc:
+                fail(errors, f"Business & Support QR and advertising check failed: {type(exc).__name__}: {exc}")
 
             # Legal pages must reflect the actual public website features and the separate product terms boundary.
             try:
