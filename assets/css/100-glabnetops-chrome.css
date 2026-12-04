@@ -648,6 +648,14 @@ html[data-theme="dark"] {
   background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
   color: var(--glab-chrome-ink);
 }
+/* Keep the floating header's theme unchanged when the sticky scroll state activates.
+   The editorial layout has its own scroll-state surface rule; this shared chrome
+   declaration deliberately wins so light page surfaces never wash out the header. */
+.site-header.is-scrolled {
+  border-color: var(--glab-chrome-line);
+  background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
+  color: var(--glab-chrome-ink);
+}
 .site-header .brand,
 .site-header .brand-label,
 .site-header .nav a,

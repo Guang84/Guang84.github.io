@@ -217,6 +217,43 @@ def run_tests():
             }""")
             if chrome["position"] != "sticky" or chrome["radius"] < 24 or chrome["backdrop"] == "none":
                 fail(errors, f"Header: expected a rounded, sticky glass header; got {chrome}")
+            # Scrolling must preserve the same header surface in both reader themes.
+            try:
+                original_theme = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+                for theme in ("light", "dark"):
+                    page.evaluate(
+                        "(theme) => { document.documentElement.setAttribute('data-theme', theme); window.scrollTo(0, 0); }",
+                        theme,
+                    )
+                    page.wait_for_function("window.scrollY === 0", timeout=3000)
+                    before_background = page.locator(".site-header").evaluate(
+                        "(node) => getComputedStyle(node).backgroundColor"
+                    )
+                    page.evaluate("() => window.scrollTo(0, 420)")
+                    page.wait_for_function(
+                        "document.querySelector('.site-header')?.classList.contains('is-scrolled')",
+                        timeout=5000,
+                    )
+                    after_background = page.locator(".site-header").evaluate(
+                        "(node) => getComputedStyle(node).backgroundColor"
+                    )
+                    if before_background != after_background:
+                        fail(
+                            errors,
+                            f"Header: {theme} theme changed its background while scrolling "
+                            f"({before_background} → {after_background})",
+                        )
+                page.evaluate(
+                    """(theme) => {
+                      if (theme === null) document.documentElement.removeAttribute('data-theme');
+                      else document.documentElement.setAttribute('data-theme', theme);
+                      window.scrollTo(0, 0);
+                    }""",
+                    original_theme,
+                )
+                page.wait_for_function("window.scrollY === 0", timeout=3000)
+            except Exception as exc:
+                fail(errors, f"Header scroll-theme check failed: {type(exc).__name__}: {exc}")
             if page.locator(".glab-menu-group").count() != 3:
                 fail(errors, "Navigation: expected Discover, Work and Enterprise menu groups")
             footer_groups = page.locator("footer.site-footer nav.footer-column")
