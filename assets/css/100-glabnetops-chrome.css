@@ -643,7 +643,7 @@ html[data-theme="dark"] {
     --glab-chrome-accent: #a94321;
   }
 }
-.site-header {
+html .site-header {
   border-color: var(--glab-chrome-line);
   background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
   color: var(--glab-chrome-ink);
@@ -651,7 +651,7 @@ html[data-theme="dark"] {
 /* Keep the floating header's theme unchanged when the sticky scroll state activates.
    The editorial layout has its own scroll-state surface rule; this shared chrome
    declaration deliberately wins so light page surfaces never wash out the header. */
-.site-header.is-scrolled {
+html .site-header.is-scrolled {
   border-color: var(--glab-chrome-line);
   background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
   color: var(--glab-chrome-ink);
