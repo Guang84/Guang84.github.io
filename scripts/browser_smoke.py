@@ -346,11 +346,21 @@ def run_tests():
                 if footer_motto.count() != 1 or footer_motto_text != expected_footer_motto:
                     fail(errors, "About page: footer motto is not the approved founder statement")
                 if page.locator("footer.site-footer .site-footer-founder-card").count() != 1:
-                    fail(errors, "About page: founder statement is missing its bordered card")
+                    fail(errors, "About page: founder statement is missing its minimal panel")
                 if page.locator("footer.site-footer mark.site-footer-founder-highlight").count() != 1:
-                    fail(errors, "About page: founder statement is missing its green highlight")
-                if page.locator("footer.site-footer .site-footer-founder-signature").inner_text().strip() != "— Founder":
-                    fail(errors, "About page: founder signature is missing or incorrect")
+                    fail(errors, "About page: founder quote wrapper is missing")
+                for highlight in ("technology", "nature"):
+                    if page.locator(f"footer.site-footer .site-footer-highlight-{highlight}").count() != 1:
+                        fail(errors, f"About page: founder {highlight} highlight is missing")
+                signature = page.locator("footer.site-footer .site-footer-founder-signature")
+                if signature.inner_text().strip() != "— Founder":
+                    fail(errors, "About page: founder tag is missing or incorrect")
+                founder_style = signature.evaluate("(node) => ({background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color})")
+                panel_style = page.locator("footer.site-footer .site-footer-founder-card").evaluate("(node) => ({border: getComputedStyle(node).borderTopWidth, background: getComputedStyle(node).backgroundColor})")
+                if founder_style["background"] == "rgba(0, 0, 0, 0)" or founder_style["color"] == "rgba(0, 0, 0, 0)":
+                    fail(errors, "About page: founder tag must have a solid background and readable text")
+                if panel_style["border"] != "0px":
+                    fail(errors, "About page: founder panel must not display an outer border")
                 if page.locator("footer.site-footer .site-footer-commitment").count():
                     fail(errors, "About page: duplicate footer commitment remains")
                 if "Manipur" in about_text or "Northeast" in about_text:
