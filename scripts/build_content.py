@@ -32,7 +32,7 @@ PILLAR_PAGES = [("nature", "Nature"), ("technology", "Technology"), ("innovation
 STATIC_PAGES = [
     ("", "index.html"), ("nature/", "nature/index.html"), ("technology/", "technology/index.html"),
     ("innovation/", "innovation/index.html"), ("business/", "business/index.html"),
-    ("projects/", "projects/index.html"), ("articles/", "articles/index.html"),
+    ("projects/", "projects/index.html"),
     ("about.html", "about.html"), ("services.html", "services.html"), ("contact.html", "contact.html"), ("privacy.html", "privacy.html"),
     ("terms.html", "terms.html"),
 ]
@@ -224,7 +224,7 @@ def update_service_worker(config: dict) -> None:
             continue
         if rel == "/index.html": precache.append(rel);continue
         if rel.endswith((".html",".css",".js",".json",".webmanifest",".png",".xml",".svg",".ico")): precache.append(rel)
-    for folder in ["/projects/","/articles/"]:
+    for folder in ["/projects/"]:
         if folder not in precache:precache.append(folder)
     unique=list(dict.fromkeys(precache))
     h=hashlib.sha256()
@@ -744,7 +744,6 @@ def build(write: bool, stage: bool) -> list[str]:
     if write:
         write_catalog('articles',articles);write_catalog('projects',projects)
         config=json.loads((ROOT/'data/config/site.json').read_text(encoding='utf-8'))
-        update_archive(ROOT/'articles/index.html','articles',articles)
         update_archive(ROOT/'projects/index.html','projects',projects)
         errors.extend(update_project_filter_markup(projects))
         update_pillar_pages(articles, projects)
