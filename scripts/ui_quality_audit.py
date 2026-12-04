@@ -55,6 +55,20 @@ def fail(errors: list[str], message: str) -> None:
     errors.append(message)
     print("FAIL:", message)
 
+def wait_for_page_loader(page, route: str) -> None:
+    """Wait for the shared/local GLab loading overlay before taking screenshots."""
+    page.wait_for_load_state("load", timeout=15000)
+    page.wait_for_function(
+        """() => {
+          const root = document.documentElement;
+          return !root.classList.contains("glab-loader-active")
+            && !root.classList.contains("glab-loader-fallback-active")
+            && !document.querySelector(".glab-loader.is-visible, .glab-loader-fallback.is-visible");
+        }""",
+        timeout=12000,
+    )
+
+
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
@@ -192,6 +206,7 @@ def run() -> int:
                     if metrics["clippedComponents"]:
                         fail(errors, f"desktop {route}: clipped content in {metrics['clippedComponents']}")
                     if route in SCREENSHOT_ROUTES:
+                        wait_for_page_loader(page, route)
                         name = "desktop-" + (route.strip("/").replace("/", "-") or "home") + ".png"
                         destination = ARTIFACTS / name
                         page.screenshot(path=str(destination), full_page=True, animations="disabled")
@@ -273,6 +288,7 @@ def run() -> int:
                     page.wait_for_selector("main h1", state="visible", timeout=6000)
                     name = f"{'mobile' if width == 390 else 'desktop'}-home-viewport.png"
                     destination = ARTIFACTS / name
+                    wait_for_page_loader(page, route)
                     page.screenshot(path=str(destination), full_page=False, animations="disabled")
                     screenshots.append(str(destination.relative_to(ROOT)))
 
