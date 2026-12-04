@@ -112,7 +112,7 @@ for page in html_files:
                 fail(f'{rel}: footer missing required enterprise identity or Udyam verification element: {required}')
         outside_footer = text[:footer_match.start()] + text[footer_match.end():]
         if rel == "business/index.html":
-            main_match = re.search(r'<main\\b[^>]*>[\\s\\S]*?</main>', text, re.I)
+            main_match = re.search(r"<main\b[^>]*>[\s\S]*?</main>", text, re.I)
             business_main = main_match.group(0) if main_match else ""
             for required in (
                 'business-udyam-verification',
@@ -122,9 +122,13 @@ for page in html_files:
             ):
                 if required not in business_main:
                     fail(f'{rel}: business-page Udyam verification panel is missing: {required}')
-            if not re.search(r'<body\\b(?=[^>]*\\bdata-ads-disabled=[\"\\']true[\"\\'])', text, re.I):
+            if 'data-ads-disabled="true"' not in text and "data-ads-disabled='true'" not in text:
                 fail(f'{rel}: explicit page-level advertising opt-out is missing')
-            if re.search(r'google-adsense-account|data-ad-position|adsbygoogle|pagead/js/adsbygoogle\\.js|class=[\"\\'][^\"\\']*\\bad-zone\\b', text, re.I):
+            ad_markers = (
+                'google-adsense-account', 'data-ad-position', 'adsbygoogle',
+                'pagead/js/adsbygoogle.js', 'class="ad-zone"', "class='ad-zone'",
+            )
+            if any(marker in text.lower() for marker in ad_markers):
                 fail(f'{rel}: advertising markup or provider references must not appear on Business & Support')
         elif re.search(r"Udyam", outside_footer, re.I):
             fail(f'{rel}: Udyam registration disclosure must remain in the footer')
