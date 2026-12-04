@@ -225,23 +225,43 @@ def run_tests():
                         "(theme) => { document.documentElement.setAttribute('data-theme', theme); window.scrollTo(0, 0); }",
                         theme,
                     )
-                    page.wait_for_function("window.scrollY === 0", timeout=3000)
-                    before_background = page.locator(".site-header").evaluate(
-                        "(node) => getComputedStyle(node).backgroundColor"
+                    page.wait_for_function(
+                        "(theme) => document.documentElement.getAttribute('data-theme') === theme && window.scrollY === 0",
+                        arg=theme,
+                        timeout=3000,
+                    )
+                    before_state = page.locator(".site-header").evaluate(
+                        """(node) => ({
+                          background: getComputedStyle(node).backgroundColor,
+                          theme: document.documentElement.getAttribute('data-theme'),
+                          chromeBackground: getComputedStyle(document.documentElement).getPropertyValue('--glab-chrome-bg').trim(),
+                          scrolled: node.classList.contains('is-scrolled'),
+                        })"""
                     )
                     page.evaluate("() => window.scrollTo(0, 420)")
                     page.wait_for_function(
                         "document.querySelector('.site-header')?.classList.contains('is-scrolled')",
                         timeout=5000,
                     )
-                    after_background = page.locator(".site-header").evaluate(
-                        "(node) => getComputedStyle(node).backgroundColor"
+                    after_state = page.locator(".site-header").evaluate(
+                        """(node) => ({
+                          background: getComputedStyle(node).backgroundColor,
+                          theme: document.documentElement.getAttribute('data-theme'),
+                          chromeBackground: getComputedStyle(document.documentElement).getPropertyValue('--glab-chrome-bg').trim(),
+                          scrolled: node.classList.contains('is-scrolled'),
+                        })"""
                     )
-                    if before_background != after_background:
+                    if before_state["theme"] != after_state["theme"]:
+                        fail(
+                            errors,
+                            f"Header: {theme} theme attribute changed while scrolling "
+                            f"({before_state} → {after_state})",
+                        )
+                    if before_state["background"] != after_state["background"]:
                         fail(
                             errors,
                             f"Header: {theme} theme changed its background while scrolling "
-                            f"({before_background} → {after_background})",
+                            f"({before_state} → {after_state})",
                         )
                 page.evaluate(
                     """(theme) => {
@@ -273,15 +293,18 @@ def run_tests():
                 required_content = [
                     "GLab Enterprise",
                     "GLab Ent.",
-                    "GLab Enterprise is proprietor-led.",
-                    "AI tools and other technical resources may assist with research, planning and documentation",
-                    "GLabNetOps",
+                    "independent technology and engineering enterprise",
+                    "three equally important pillars",
                     "Nature · Technology · Innovation",
-                    "Nature, technology & innovation",
-                    "GLab Enterprise (GLab Ent.) is an independent technology and engineering enterprise developing practical software, digital products, and technical solutions.",
-                    "GLab builds software for network operations and broadband workflows",
-                    "Alongside technological development, GLab values the natural environment and aspires to contribute to a future where technology and nature co-exist in harmony.",
+                    "Three equally important pillars",
+                    "GLabNetOps",
+                    "AI tools and other technical resources may assist with research, planning and documentation",
+                    "GLab aims to keep public project information accurate",
+                    "Nature",
+                    "Technology",
+                    "Innovation",
                     "How we work",
+                    "Understand the need",
                     "Choose the right approach",
                     "repair and reuse",
                     "open the web app",
@@ -290,7 +313,7 @@ def run_tests():
                     "Open the archived site",
                     "On This Page",
                     "Browse products and projects",
-                    "GLab aspires to a future where technology and nature co-exist in harmony, guided by thoughtful and responsible innovation.",
+                    "Useful progress, pursued responsibly",
                 ]
                 for phrase in required_content:
                     if phrase not in about_text:
