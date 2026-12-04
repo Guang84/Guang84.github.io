@@ -226,9 +226,20 @@ def run_tests():
                         theme,
                     )
                     page.wait_for_function(
-                        "(theme) => document.documentElement.getAttribute('data-theme') === theme && window.scrollY === 0",
+                        """(theme) => {
+                          const root = document.documentElement;
+                          const header = document.querySelector('.site-header');
+                          if (root.getAttribute('data-theme') !== theme || window.scrollY !== 0 || !header) return false;
+                          const probe = document.createElement('div');
+                          probe.style.backgroundColor = 'color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent)';
+                          document.body.append(probe);
+                          const expected = getComputedStyle(probe).backgroundColor;
+                          const actual = getComputedStyle(header).backgroundColor;
+                          probe.remove();
+                          return actual === expected;
+                        }""",
                         arg=theme,
-                        timeout=3000,
+                        timeout=5000,
                     )
                     before_state = page.locator(".site-header").evaluate(
                         """(node) => ({
@@ -240,7 +251,17 @@ def run_tests():
                     )
                     page.evaluate("() => window.scrollTo(0, 420)")
                     page.wait_for_function(
-                        "document.querySelector('.site-header')?.classList.contains('is-scrolled')",
+                        """() => {
+                          const header = document.querySelector('.site-header');
+                          if (!header?.classList.contains('is-scrolled')) return false;
+                          const probe = document.createElement('div');
+                          probe.style.backgroundColor = 'color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent)';
+                          document.body.append(probe);
+                          const expected = getComputedStyle(probe).backgroundColor;
+                          const actual = getComputedStyle(header).backgroundColor;
+                          probe.remove();
+                          return actual === expected;
+                        }""",
                         timeout=5000,
                     )
                     after_state = page.locator(".site-header").evaluate(
