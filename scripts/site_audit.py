@@ -111,7 +111,22 @@ for page in html_files:
             if required not in footer_html:
                 fail(f'{rel}: footer missing required enterprise identity or Udyam verification element: {required}')
         outside_footer = text[:footer_match.start()] + text[footer_match.end():]
-        if re.search(r"Udyam", outside_footer, re.I):
+        if rel == "business/index.html":
+            main_match = re.search(r'<main\\b[^>]*>[\\s\\S]*?</main>', text, re.I)
+            business_main = main_match.group(0) if main_match else ""
+            for required in (
+                'business-udyam-verification',
+                '/assets/brand/udyam-verification-qr.png',
+                'https://udyamregistration.gov.in/verifyudyambarcode.aspx?verifyudrn=',
+                'Scan the QR code',
+            ):
+                if required not in business_main:
+                    fail(f'{rel}: business-page Udyam verification panel is missing: {required}')
+            if not re.search(r'<body\\b(?=[^>]*\\bdata-ads-disabled=[\"\\']true[\"\\'])', text, re.I):
+                fail(f'{rel}: explicit page-level advertising opt-out is missing')
+            if re.search(r'google-adsense-account|data-ad-position|adsbygoogle|pagead/js/adsbygoogle\\.js|class=[\"\\'][^\"\\']*\\bad-zone\\b', text, re.I):
+                fail(f'{rel}: advertising markup or provider references must not appear on Business & Support')
+        elif re.search(r"Udyam", outside_footer, re.I):
             fail(f'{rel}: Udyam registration disclosure must remain in the footer')
     if re.search(r'\{\{[A-Z][A-Z0-9_ -]*\}\}',text): fail(f'{rel}: published page contains an unreplaced template placeholder')
     map_match = re.search(
