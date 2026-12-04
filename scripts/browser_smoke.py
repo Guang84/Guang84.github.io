@@ -281,8 +281,8 @@ def run_tests():
                 fail(errors, f"Footer: expected three grouped link columns, found {footer_groups.count()}")
             if page.locator("footer.site-footer .footer-contact-link").count() != 1:
                 fail(errors, "Footer: missing the GLab business contact block")
-            if page.locator("footer.site-footer .udyam-verification-link").count() != 1:
-                fail(errors, "Footer: missing Udyam verification card")
+            if page.locator("footer.site-footer .udyam-verification-link, footer.site-footer img[src*='udyam-verification']").count():
+                fail(errors, "Footer: Udyam verification must be removed from the shared footer")
             if page.locator("footer.site-footer .site-footer-bottom nav[aria-label='Legal policies'] a").count() < 2:
                 fail(errors, "Footer: legal links are missing from the bottom information row")
 
@@ -349,12 +349,10 @@ def run_tests():
                     fail(errors, "About page: private GLabNetOps repository link must not be public")
                 if page.locator('a[href="https://guang84.github.io/RongmeiHymnal/"]').count() < 1:
                     fail(errors, "About page: missing deployed Rongmei Hymnal app link")
-                if page.locator('footer.site-footer a.udyam-verification-link[href^="https://udyamregistration.gov.in/verifyudyambarcode.aspx"]').count() < 1:
-                    fail(errors, "Footer: missing official Udyam verification link")
-                if page.locator('footer.site-footer .udyam-verification-link img[src="/assets/brand/udyam-verification-qr.png"]').count() < 1:
-                    fail(errors, "Footer: missing Udyam QR image")
+                if page.locator("footer.site-footer a[href*='udyamregistration.gov.in'], footer.site-footer img[src*='udyam-verification']").count():
+                    fail(errors, "About page: Udyam verification content remains in the shared footer")
                 if "Udyam" in about_text:
-                    fail(errors, "About page: Udyam disclosure should be located in the footer only")
+                    fail(errors, "About page: Udyam disclosure should remain on Business & Support only")
             except Exception as exc:
                 fail(errors, f"About page enterprise-profile check failed: {type(exc).__name__}: {exc}")
 

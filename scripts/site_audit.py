@@ -104,12 +104,12 @@ for page in html_files:
             fail(f'{rel}: duplicate footer commitment must be removed')
         for required in (
             "I believe in building a future where technology and nature co-exist harmoniously.",
-            "/assets/brand/udyam-verification-qr.png",
-            "https://udyamregistration.gov.in/verifyudyambarcode.aspx?verifyudrn=",
             "Official enterprise website",
         ):
             if required not in footer_html:
-                fail(f'{rel}: footer missing required enterprise identity or Udyam verification element: {required}')
+                fail(f'{rel}: footer missing required enterprise identity element: {required}')
+        if re.search(r"Udyam|udyam-verification|udyamregistration", footer_html, re.I):
+            fail(f'{rel}: Udyam verification must not appear in the shared footer')
         outside_footer = text[:footer_match.start()] + text[footer_match.end():]
         if rel == "business/index.html":
             main_match = re.search(r"<main\b[^>]*>[\s\S]*?</main>", text, re.I)
@@ -130,8 +130,8 @@ for page in html_files:
             )
             if any(marker in text.lower() for marker in ad_markers):
                 fail(f'{rel}: advertising markup or provider references must not appear on Business & Support')
-        elif re.search(r"Udyam", outside_footer, re.I):
-            fail(f'{rel}: Udyam registration disclosure must remain in the footer')
+        elif rel != "business/index.html" and re.search(r"Udyam", outside_footer, re.I):
+            fail(f'{rel}: Udyam registration disclosure must remain on the Business & Support page')
     if re.search(r'\{\{[A-Z][A-Z0-9_ -]*\}\}',text): fail(f'{rel}: published page contains an unreplaced template placeholder')
     map_match = re.search(
         r"""<nav\b[^>]*class=["'][^"']*\b(?:doc-toc|page-map)\b[^"']*["'][^>]*>(.*?)</nav>""",
