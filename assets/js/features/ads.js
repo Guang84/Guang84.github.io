@@ -140,13 +140,8 @@ export async function initAds() {
   // Keep ads on publishing pages, not utility, policy, error, or catalogue screens.
   const path = location.pathname;
   const home = path === "/" || path === "/index.html";
-  const archive = /^\/(?:articles|projects)\/$/.test(path);
-  const staticContent =
-    /^\/(?:articles|projects)\/[a-z0-9-]+\/$/.test(path) ||
-    (/^\/(?:content|data\/content)\/(?:articles|projects)\/[a-z0-9-]+\.html$/.test(
-      path,
-    ) &&
-      !path.endsWith("/index.html"));
+  const archive = path === "/projects/";
+  const staticContent = /^\/projects\/[a-z0-9-]+\/$/.test(path);
   if (!home && !archive && !staticContent) return;
 
   if (ads.mode === "auto") {

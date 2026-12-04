@@ -62,37 +62,12 @@ function renderProfile(profile = {}) {
   const workLine = document.querySelector("[data-site-work-line]");
   if (workLine && profile.workLine) workLine.textContent = profile.workLine;
 
-  const interestLine = document.querySelector("[data-site-interest-line]");
-  if (interestLine && profile.interestLine)
-    interestLine.textContent = profile.interestLine;
 
-  const interests = document.querySelector("[data-site-interests]");
-  if (interests && Array.isArray(profile.interests)) {
-    const cards = profile.interests
-      .filter((item) => item?.title)
-      .map((item, index) =>
-        el(
-          "article",
-          {
-            className: "interest-card",
-          },
-          [
-            el("span", {
-              className: "interest-index",
-              text: String(index + 1).padStart(2, "0"),
-            }),
-            el("h3", { text: item.title }),
-            item.description ? el("p", { text: item.description }) : null,
-          ],
-        ),
-      );
-    if (cards.length) interests.replaceChildren(...cards);
-  }
 }
 
 export async function initSiteConfig() {
   const needsConfig = document.querySelector(
-    "[data-site-important-links], [data-site-greeting], [data-site-interests]",
+    "[data-site-important-links], [data-site-greeting]",
   );
   if (!needsConfig) return;
   const response = await fetch("/data/config/site.json", {

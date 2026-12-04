@@ -130,7 +130,7 @@ def run_tests():
             # Static audit checks all generated routes and links. Keep browser
             # rendering focused on key entry points at multiple widths, then
             # exercise user-facing interactions on representative pages.
-            responsive_routes = ["/", "/nature/", "/technology/", "/innovation/", "/articles/", "/projects/glabnetops/"]
+            responsive_routes = ["/", "/nature/", "/technology/", "/innovation/", "/projects/", "/projects/glabnetops/"]
             viewport_jobs = [("desktop", 1280, 900, urls)]
             for label, width, height in VIEWPORTS[1:]:
                 viewport_jobs.append((label, width, height, responsive_routes))
@@ -199,7 +199,7 @@ def run_tests():
                 fail(errors, "Home page: enterprise identity or introduction did not render from site configuration")
 
             # Shared navigation must expose the three pillars and main destinations.
-            expected_navigation = ["Nature", "Technology", "Innovation", "Projects", "Insights", "About", "Services", "Contact", "Business & Support"]
+            expected_navigation = ["Nature", "Technology", "Innovation", "Projects", "About", "Services", "Contact", "Business & Support"]
             for selector in ("nav.nav", "[data-mobile-menu] nav"):
                 nav_text = page.locator(selector).text_content() or ""
                 for label in expected_navigation:
@@ -226,7 +226,7 @@ def run_tests():
                 fail(errors, "Footer: missing the GLab business contact block")
             if page.locator("footer.site-footer .udyam-verification-link").count() != 1:
                 fail(errors, "Footer: missing Udyam verification card")
-            if page.locator("footer.site-footer .site-footer-bottom nav[aria-label='Legal policies'] a").count() < 3:
+            if page.locator("footer.site-footer .site-footer-bottom nav[aria-label='Legal policies'] a").count() < 2:
                 fail(errors, "Footer: legal links are missing from the bottom information row")
 
             # The About page must represent the enterprise and retain its explicit guiding statements.
@@ -326,15 +326,15 @@ def run_tests():
             except Exception as exc:
                 fail(errors, f"Legal policy page check failed: {type(exc).__name__}: {exc}")
 
-            # The project/article contents panel must be visible, single-column and link to real sections.
+            # Project contents maps must be visible and link to real sections.
             try:
-                for route in ("/articles/right-sized-ai/", "/projects/glabnetops/"):
+                for route in ("/projects/glabnetops/", "/projects/network-analyzer-v2026/"):
                     page.goto(base_url + route, wait_until="load")
-                    toc = page.locator("nav.doc-toc")
+                    toc = page.locator("nav.doc-toc, nav.page-map")
                     if toc.count() != 1:
                         fail(errors, f"{route}: expected one Content panel")
                         continue
-                    heading = toc.locator(".doc-toc-title")
+                    heading = toc.locator(".doc-toc-title, .page-map-title")
                     if heading.count() != 1 or heading.text_content().strip() != "On This Page":
                         fail(errors, f"{route}: missing visible On This Page heading")
                     if toc.locator("details, summary").count() != 0:
@@ -347,7 +347,7 @@ def run_tests():
                         if not href.startswith("#") or page.locator(f'[id="{href[1:]}"]').count() != 1:
                             fail(errors, f"{route}: broken Content link {href!r}")
             except Exception as exc:
-                fail(errors, f"Project/article Content panel check failed: {type(exc).__name__}: {exc}")
+                fail(errors, f"Project contents map check failed: {type(exc).__name__}: {exc}")
 
             # Static page maps cover major enterprise pages and resolve to real headings.
             try:
@@ -370,19 +370,19 @@ def run_tests():
             except Exception as exc:
                 fail(errors, f"Generated page-map check failed: {type(exc).__name__}: {exc}")
 
-            # Search should return the ChatGPT guide through the generated index.
+            # Search should return a currently published project through the generated index.
             try:
                 page.locator("[data-search-toggle]").first.click()
                 page.locator("[data-search-dialog]").wait_for(state="visible", timeout=2000)
                 search = page.locator("[data-global-search]")
-                search.fill("soil sensor")
+                search.fill("network analyzer")
                 page.wait_for_function(
                     "() => document.querySelectorAll('.search-result').length > 0",
                     timeout=5000,
                 )
                 result_text = page.locator(".search-results").inner_text()
-                if "Soil Sensor" not in result_text:
-                    fail(errors, "Search: query soil sensor did not return the published soil-sensor guide")
+                if "Network Analyzer" not in result_text:
+                    fail(errors, "Search: query network analyzer did not return a published project")
                 page.locator("[data-search-close]").click()
             except Exception as exc:
                 fail(errors, f"Search interaction failed: {type(exc).__name__}: {exc}")
@@ -418,23 +418,28 @@ def run_tests():
             except Exception as exc:
                 fail(errors, f"System theme matching failed: {type(exc).__name__}: {exc}")
 
-            # The mobile homepage article eyebrow must stay in a readable text column.
+            # The mobile project archive must keep readable cards without horizontal overflow.
             try:
                 page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(base_url + "/", wait_until="load")
-                page.wait_for_selector(".writing-item .eyebrow", timeout=5000)
-                label_metrics = page.locator(".writing-item").first.locator(".eyebrow").first.evaluate("""(label) => {
-                  const rect = label.getBoundingClientRect();
-                  const style = getComputedStyle(label);
-                  const lineHeight = parseFloat(style.lineHeight) || 16;
-                  return {width: rect.width, height: rect.height, lines: Math.ceil(rect.height / lineHeight), text: label.textContent.trim(), cardWidth: label.closest('.writing-item').getBoundingClientRect().width};
+                page.goto(base_url + "/projects/", wait_until="load")
+                page.wait_for_selector(".project-card .project-copy", timeout=5000)
+                metrics = page.locator(".project-card").first.evaluate("""(card) => {
+                  const copy = card.querySelector('.project-copy');
+                  const cardRect = card.getBoundingClientRect();
+                  const copyRect = copy.getBoundingClientRect();
+                  return {
+                    cardWidth: cardRect.width,
+                    copyWidth: copyRect.width,
+                    copyScrollWidth: copy.scrollWidth,
+                    text: copy.textContent.trim().slice(0, 80),
+                  };
                 }""")
-                if label_metrics["width"] < 150 or label_metrics["cardWidth"] < 300:
-                    fail(errors, f"Mobile article card has a collapsed text column: {label_metrics}")
-                if label_metrics["lines"] > 3:
-                    fail(errors, f"Mobile article eyebrow wraps into too many lines: {label_metrics}")
+                if metrics["cardWidth"] < 300 or metrics["copyWidth"] < 220:
+                    fail(errors, f"Mobile project card has a collapsed content column: {metrics}")
+                if metrics["copyScrollWidth"] > metrics["copyWidth"] + 2:
+                    fail(errors, f"Mobile project card content overflows horizontally: {metrics}")
             except Exception as exc:
-                fail(errors, f"Mobile article layout check failed: {type(exc).__name__}: {exc}")
+                fail(errors, f"Mobile project card layout check failed: {type(exc).__name__}: {exc}")
 
             # Restore a desktop viewport: text-size controls are intentionally hidden on phones.
             page.set_viewport_size({"width": 1280, "height": 900})

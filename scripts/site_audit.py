@@ -341,13 +341,13 @@ else:
             fail(f"detail-section content-column regression guard: missing CSS rule {required_rule}")
 
 # Required generated formats.
-for file in ('data/config/site.json','data/articles/index.json','data/projects/index.json','search-index.json','manifest.webmanifest'):
+for file in ('data/config/site.json','data/projects/index.json','search-index.json','manifest.webmanifest'):
     p=SITE/file
     if not p.exists(): fail(f'Missing generated file: {file}')
     elif file.endswith('.json') or file.endswith('.webmanifest'):
         try: json.loads(p.read_text(encoding='utf-8'))
         except Exception as ex: fail(f'{file}: invalid JSON: {ex}')
-for file in ('sitemap.xml','feed.xml'):
+for file in ('sitemap.xml',):
     p=SITE/file
     if not p.exists(): fail(f'Missing generated file: {file}')
     else:
@@ -355,7 +355,7 @@ for file in ('sitemap.xml','feed.xml'):
         except Exception as ex: fail(f'{file}: invalid XML: {ex}')
 
 # Catalogue and output consistency.
-for kind in ('articles','projects'):
+for kind in ('projects',):
     p=SITE/f'data/{kind}/index.json'
     if p.exists():
         try:
@@ -363,8 +363,26 @@ for kind in ('articles','projects'):
             for item in items:
                 slug=item.get('id','')
                 if item.get('publicationStatus') != 'published': fail(f'{kind}/{slug}: non-published item appears in public catalogue')
+                if 'guide' in item: fail(f'{kind}/{slug}: retired project-guide metadata remains in public catalogue')
                 if not (SITE/kind/slug/'index.html').exists(): fail(f'{kind}/{slug}: canonical HTML page missing')
         except Exception as ex: fail(f'{p.relative_to(SITE)}: {ex}')
+
+# Articles and standalone project guides are intentionally unpublished.
+if (SITE / "articles").exists():
+    fail("Retired article directory is still present in the public deployment")
+if (SITE / "data" / "articles").exists():
+    fail("Retired article catalogue is still present in the public deployment")
+if (SITE / "feed.xml").exists():
+    fail("Retired publication RSS feed is still present in the public deployment")
+retired_links = ("/articles/", "/feed.xml", "/editorial-policy.html", "/start-here.html", "/project-checklist.html")
+for rel, (page, parser) in parsed_pages.items():
+    raw = page.read_text(encoding="utf-8", errors="replace")
+    for target in retired_links:
+        pattern = re.compile(r"""(?:href|src)=["']""" + re.escape(target) + r"""["']""", re.I)
+        if pattern.search(raw):
+            fail(f"{rel}: retired public link remains: {target}")
+    if rel.startswith("projects/") and re.search(r"glab:project-guide-(?:title|summary)", raw, re.I):
+        fail(f"{rel}: retired project-guide metadata remains")
 
 # Repository maintenance documents and the repository licence belong in source, not the public website deployment.
 for unwanted in ("README.md", "requirements.txt", "LICENSE.txt", "CHANGELOG-QUALITY-UPDATE.md", "CHANGELOG.md"):
@@ -381,4 +399,4 @@ if errors:
     print(f'FAILED with {len(errors)} issue(s):')
     for e in errors: print(' -',e)
     raise SystemExit(1)
-print('PASS: local links/fragments, page metadata and structure, canonical-host consistency, image alt attributes, sitemap/RSS, search index, HTML-first service-worker catalogue refresh, catalogue status, navigation, GitHub footer link, and public screenshot boundary.')
+print('PASS: local links/fragments, page metadata and structure, canonical-host consistency, image alt attributes, sitemap, project-only search index, HTML-first service-worker catalogue refresh, catalogue status, navigation, GitHub footer link, and public screenshot boundary.')

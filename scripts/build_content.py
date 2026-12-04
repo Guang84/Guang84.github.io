@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build GLab archives and deployment artifacts from canonical full-page HTML."""
+"""Build GLab project catalogues and deployment artifacts from canonical full-page HTML."""
 from __future__ import annotations
 import argparse, hashlib, json, re, shutil
 from datetime import datetime, timezone
-from email.utils import format_datetime
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -75,80 +74,74 @@ def page_info(path: Path) -> MetaParser:
     parser.feed(path.read_text(encoding="utf-8"))
     return parser
 
-def meta_item(path: Path, kind: str) -> dict | None:
+def meta_item(path: Path) -> dict | None:
+    """Read and validate one published project page."""
     info = page_info(path)
-    prefix = "glab:article-" if kind == "articles" else "glab:project-"
-    m = info.meta
-    if "noindex" in m.get("robots", "").lower():
+    meta = info.meta
+    prefix = "glab:project-"
+    if "noindex" in meta.get("robots", "").lower():
         return None
-    status = m.get(prefix + ("status" if kind == "articles" else "publication-status"), "draft" if kind == "articles" else "published").lower()
-    if status != "published":
+    if meta.get(prefix + "publication-status", "published").lower() != "published":
         return None
     slug = path.parent.name
     if not SLUG_RE.fullmatch(slug):
-        raise ValueError(f"Invalid {kind[:-1]} slug: {slug}")
-    title = m.get(prefix + "title", "")
-    summary = m.get(prefix + ("excerpt" if kind == "articles" else "summary"), "")
+        raise ValueError(f"Invalid project slug: {slug}")
+    title = meta.get(prefix + "title", "").strip()
+    summary = meta.get(prefix + "summary", "").strip()
     if not title or not summary:
-        raise ValueError(f"{path.relative_to(ROOT)} needs {prefix}title and {prefix}{'excerpt' if kind == 'articles' else 'summary'} metadata")
-    expected = f"{SITE_URL}/{kind}/{slug}/"
+        raise ValueError(f"{path.relative_to(ROOT)} needs project title and summary metadata")
+    expected = f"{SITE_URL}/projects/{slug}/"
     if info.canonical != expected:
         raise ValueError(f"{path.relative_to(ROOT)} canonical must be {expected}")
     if info.h1 != 1 or info.main != 1 or info.body != 1:
         raise ValueError(f"{path.relative_to(ROOT)} must have one h1, one main, and one body")
-    text = path.read_text(encoding="utf-8")
-    if re.search(r"\{\{[A-Z][A-Z0-9_ -]*\}\}", text):
+    source = path.read_text(encoding="utf-8")
+    if re.search(r"\{\{[A-Z][A-Z0-9_ -]*\}\}", source):
         raise ValueError(f"Published page {path.relative_to(ROOT)} contains template placeholders")
-    pillar = m.get(prefix + "pillar", "").strip()
+    pillar = meta.get(prefix + "pillar", "").strip()
     if pillar not in PILLARS:
-        raise ValueError(f"{path.relative_to(ROOT)} needs a valid {prefix}pillar: Nature, Technology, or Innovation")
-    related = list(dict.fromkeys(x.strip() for x in m.get(prefix + "related-pillars", "").split(",") if x.strip()))
+        raise ValueError(f"{path.relative_to(ROOT)} needs a valid project pillar")
+    related = list(dict.fromkeys(x.strip() for x in meta.get(prefix + "related-pillars", "").split(",") if x.strip()))
     if any(value not in PILLARS for value in related):
         raise ValueError(f"{path.relative_to(ROOT)} contains an invalid related pillar")
     related = [value for value in related if value != pillar]
-    tags = [x.strip() for x in m.get(prefix + "tags", "General").split(",") if x.strip()]
-    featured = m.get(prefix + "featured", "false").lower() == "true"
-    updated = m.get(prefix + "updated", m.get(prefix + "date", ""))
-    if kind == "articles":
-        date = m.get(prefix + "date", "")
-        if not DATE_RE.fullmatch(date):
-            raise ValueError(f"{path.relative_to(ROOT)} has invalid glab:article-date")
-        if not DATE_RE.fullmatch(updated):
-            raise ValueError(f"{path.relative_to(ROOT)} has invalid glab:article-updated")
-        category = m.get(prefix + "category", pillar)
-        return {
-            "id": slug, "title": title, "date": date, "updated": updated,
-            "excerpt": summary, "kind": m.get(prefix + "kind", "Article"),
-            "readTime": m.get(prefix + "read-time", ""), "tags": tags,
-            "publicationStatus": "published", "featured": featured,
-            "category": category, "categoryLabel": pillar,
-            "pillar": pillar, "relatedPillars": related,
-        }
-    year = m.get(prefix + "year", "")
+    year = meta.get(prefix + "year", "")
     if not year.isdigit():
         raise ValueError(f"{path.relative_to(ROOT)} needs numeric glab:project-year")
-    if not m.get(prefix + "category") or not m.get(prefix + "status"):
+    category = meta.get(prefix + "category", "").strip()
+    status = meta.get(prefix + "status", "").strip()
+    if not category or not status:
         raise ValueError(f"{path.relative_to(ROOT)} needs project category and status metadata")
+    tags = [x.strip() for x in meta.get(prefix + "tags", "General").split(",") if x.strip()]
+    featured = meta.get(prefix + "featured", "false").lower() == "true"
+    updated = meta.get(prefix + "updated", "") or f"{year}-01-01"
     return {
-        "id": slug, "title": title, "category": m[prefix + "category"],
-        "year": int(year), "status": m[prefix + "status"], "summary": summary,
-        "updated": updated or f"{year}-01-01", "tags": tags,
-        "repository": {"url": m.get(prefix + "repository", "")},
-        "demoUrl": m.get(prefix + "demo", ""), "featured": featured,
+        "id": slug,
+        "title": title,
+        "category": category,
+        "year": int(year),
+        "status": status,
+        "summary": summary,
+        "updated": updated,
+        "tags": tags,
+        "repository": {"url": meta.get(prefix + "repository", "")},
+        "demoUrl": meta.get(prefix + "demo", ""),
+        "featured": featured,
         "publicationStatus": "published",
-        "guide": {"title": m.get(prefix + "guide-title", ""), "summary": m.get(prefix + "guide-summary", "")},
-        "pillar": pillar, "relatedPillars": related,
+        "pillar": pillar,
+        "relatedPillars": related,
     }
 
-
-def load_records(kind: str) -> list[dict]:
-    base = ROOT / kind
-    rows=[]
-    for path in sorted(base.glob("*/index.html")):
-        item = meta_item(path, kind)
-        if item is not None: rows.append(item)
-    if kind == "articles": rows.sort(key=lambda x:(x.get("date",""),x.get("title","")), reverse=True)
-    else: rows.sort(key=lambda x:(not x.get("featured",False),x.get("year",0),x.get("title","")))
+def load_records(kind: str = "projects") -> list[dict]:
+    """Load the only public catalogue: project portfolio records."""
+    if kind != "projects":
+        raise ValueError("Only project records are supported by the public catalogue.")
+    rows = []
+    for path in sorted((ROOT / "projects").glob("*/index.html")):
+        item = meta_item(path)
+        if item is not None:
+            rows.append(item)
+    rows.sort(key=lambda item: (not item.get("featured", False), item.get("year", 0), item.get("title", "")))
     return rows
 
 def file_hash(items: list[dict]) -> str:
@@ -163,31 +156,43 @@ def write_catalog(kind: str, items: list[dict]) -> None:
 def detail_url(kind: str, item_id: str, fragment: str = "") -> str:
     return f"/{kind}/{item_id}/{fragment}"
 
-def build_search_index(projects: list[dict], articles: list[dict]) -> None:
-    rows=[]
+def build_search_index(projects: list[dict]) -> None:
+    """Generate a project-only search index."""
+    rows = []
     for item in projects:
-        base={"id":item["id"],"summary":item.get("summary",""),"tags":item.get("tags",[]),"pillar":item.get("pillar","Technology"),"relatedPillars":item.get("relatedPillars",[])}
-        rows.append({**base,"type":"Project","title":item["title"],"url":detail_url("projects",item["id"])})
-    rows.extend([
-    ])
-    (ROOT/"search-index.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        rows.append({
+            "id": item["id"],
+            "summary": item.get("summary", ""),
+            "tags": item.get("tags", []),
+            "pillar": item.get("pillar", "Technology"),
+            "relatedPillars": item.get("relatedPillars", []),
+            "type": "Project",
+            "title": item["title"],
+            "url": detail_url("projects", item["id"]),
+        })
+    (ROOT / "search-index.json").write_text(
+        json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
-def build_feed(articles: list[dict], config: dict) -> None:
-    items=[]
-    for article in articles:
-        date=datetime.fromisoformat(article.get("date",datetime.now(timezone.utc).date().isoformat())).replace(tzinfo=timezone.utc)
-        url=f"{SITE_URL}{detail_url('articles',article['id'])}"
-        items.append("<item>"+f"<title>{escape(article['title'])}</title><link>{escape(url)}</link><guid>{escape(url)}</guid><description>{escape(article.get('excerpt',''))}</description><pubDate>{format_datetime(date)}</pubDate></item>")
-    feed='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>GLab Enterprise updates</title>'+f"<link>{SITE_URL}/</link><description>{escape(config.get('description',''))}</description>"+"".join(items)+"</channel></rss>\n"
-    (ROOT/"feed.xml").write_text(feed,encoding="utf-8")
 
-def build_sitemap(projects: list[dict], articles: list[dict]) -> None:
-    entries=[];today=datetime.now(timezone.utc).date().isoformat()
-    for loc,_ in STATIC_PAGES: entries.append((f"{SITE_URL}/{loc}",today))
-    for item in projects: entries.append((f"{SITE_URL}{detail_url('projects',item['id'])}",item.get("updated",today)))
-    for item in articles: entries.append((f"{SITE_URL}{detail_url('articles',item['id'])}",item.get("updated",item.get("date",today))))
-    body="\n".join(f"  <url><loc>{escape(url)}</loc><lastmod>{escape(date)}</lastmod></url>" for url,date in entries)
-    (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+body+'\n</urlset>\n',encoding="utf-8")
+def build_sitemap(projects: list[dict]) -> None:
+    entries = []
+    today = datetime.now(timezone.utc).date().isoformat()
+    for loc, _ in STATIC_PAGES:
+        entries.append((f"{SITE_URL}/{loc}", today))
+    for item in projects:
+        entries.append((f"{SITE_URL}{detail_url('projects', item['id'])}", item.get("updated", today)))
+    body = "\n".join(
+        f"  <url><loc>{escape(url)}</loc><lastmod>{escape(date_value)}</lastmod></url>"
+        for url, date_value in entries
+    )
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + body + '\n</urlset>\n',
+        encoding="utf-8",
+    )
 
 def public_files() -> list[str]:
     files=[]
@@ -197,13 +202,10 @@ def public_files() -> list[str]:
         if not rel.parts: continue
         if rel.parts[0] in PUBLIC_SKIP_DIRS or rel.name in PUBLIC_SKIP_FILES or rel.name.startswith(".env.") or rel.suffix.lower() in PUBLIC_SKIP_SUFFIXES: continue
         if rel.parts[0] == "data" and len(rel.parts)>1 and rel.parts[1] in {"content","templates","schemas"}: continue
-        if rel.parts[0] in {"articles", "projects"} and len(rel.parts)>2 and rel.parts[-1] == "index.html":
-            info=page_info(path)
-            if rel.parts[0] == "articles":
-                publication_status = info.meta.get("glab:article-status", "draft").lower()
-            else:
-                publication_status = info.meta.get("glab:project-publication-status", "published").lower()
-            if publication_status != "published": continue
+        if rel.parts[0] == "projects" and len(rel.parts) > 2 and rel.parts[-1] == "index.html":
+            info = page_info(path)
+            if info.meta.get("glab:project-publication-status", "published").lower() != "published":
+                continue
         if rel.parts[0] == "content": continue
         files.append("/"+rel.as_posix())
     return files
@@ -238,40 +240,46 @@ def update_service_worker(config: dict) -> None:
     text=re.sub(r"// Build fingerprint: .*",f"// Build fingerprint: {fingerprint}",text)
     path.write_text(text,encoding="utf-8")
 
-def update_archive(root_path: Path, kind: str, items: list[dict]) -> None:
-    if not root_path.exists(): raise ValueError(f"Missing archive page: {root_path}")
-    # HTMLParser-based boundary replacement avoids a nested-div regex truncating the card list.
-    text=root_path.read_text(encoding="utf-8")
-    tag='div'
-    marker='data-content-root'
-    start_re=re.compile(r'<div\b(?=[^>]*\b'+marker+r'\b)[^>]*>',re.I)
-    match=start_re.search(text)
-    if not match: raise ValueError(f"{root_path.relative_to(ROOT)} does not contain data-content-root")
-    start=match.start(); open_end=match.end(); depth=1
-    token_re=re.compile(r'<div\b[^>]*>|</div\s*>',re.I)
-    for tok in token_re.finditer(text,open_end):
-        if tok.group(0).lower().startswith('<div'): depth+=1
-        else: depth-=1
-        if depth==0:
-            end=tok.end();break
-    else: raise ValueError(f"Unclosed archive root in {root_path.relative_to(ROOT)}")
-    cards=[]
-    if kind=='articles':
-        for item in items:
-            query=' '.join([item['id'],item['title'],item.get('excerpt',''),item.get('pillar',''),item.get('category',''),*item.get('relatedPillars',[]),*item.get('tags',[])]).lower()
-            tags=escape(query,quote=True)
-            pillar = item.get("pillar", "Technology")
-            card=f'<a class="writing-item" data-project-card data-category="{escape(pillar,quote=True)}" data-pillar="{escape(pillar,quote=True)}" data-search="{tags}" href="{detail_url("articles",item["id"])}"><time class="writing-date" datetime="{escape(item.get("date",""))}">{escape(item.get("date",""))}</time><div><p class="eyebrow">{escape(item.get("kind","Article"))} · {escape(pillar)} · {escape(item.get("readTime",""))}</p><h2>{escape(item["title"])}</h2></div><p class="writing-excerpt">{escape(item.get("excerpt",""))}</p><span aria-hidden="true">↗</span></a>'
-            cards.append(card)
-    else:
-        for index,item in enumerate(items):
-            query=' '.join([item['id'],item['title'],item.get('summary',''),item.get('category',''),*item.get('tags',[])]).lower()
-            tags_html = ''.join(f"<li>{escape(t)}</li>" for t in item.get("tags", []))
-            card = f"""<article class="project-card" data-project-card data-category="{escape(item.get('category','Other'), quote=True)}" data-pillar="{escape(item.get('pillar','Technology'), quote=True)}" data-search="{escape(query, quote=True)}"><div class="project-card-head"><span class="project-number">{index+1:02}</span><span class="project-status">{escape(item.get('status',''))}</span></div><div class="project-copy"><p class="eyebrow">{escape(item.get('category','Project'))} · {escape(str(item.get('year','')))}</p><h2>{escape(item['title'])}</h2><p>{escape(item.get('summary',''))}</p><ul>{tags_html}</ul><a href="{detail_url('projects', item['id'])}">Explore project →</a></div></article>"""
-            cards.append(card)
-    replacement=text[start:open_end]+"\n"+"\n".join(cards)+"\n      </div>"
-    root_path.write_text(text[:start]+replacement+text[end:],encoding="utf-8")
-
+def update_archive(root_path: Path, items: list[dict]) -> None:
+    """Render the published project catalogue into the static project archive."""
+    if not root_path.exists():
+        raise ValueError(f"Missing project archive page: {root_path}")
+    source = root_path.read_text(encoding="utf-8")
+    match = re.search(r'<div\b(?=[^>]*\bdata-content-root\b)[^>]*>', source, re.I)
+    if not match:
+        raise ValueError(f"{root_path.relative_to(ROOT)} does not contain data-content-root")
+    start, open_end, depth, end = match.start(), match.end(), 1, None
+    for token in re.finditer(r'<div\b[^>]*>|</div\s*>', source[open_end:], re.I):
+        if token.group(0).lower().startswith("<div"):
+            depth += 1
+        else:
+            depth -= 1
+        if depth == 0:
+            end = open_end + token.end()
+            break
+    if end is None:
+        raise ValueError(f"Unclosed project archive root in {root_path.relative_to(ROOT)}")
+    cards = []
+    for index, item in enumerate(items, start=1):
+        query = " ".join([
+            item["id"], item["title"], item.get("summary", ""),
+            item.get("category", ""), *item.get("tags", []),
+        ]).lower()
+        tags_html = "".join(f"<li>{escape(tag)}</li>" for tag in item.get("tags", []))
+        cards.append(
+            f'<article class="project-card" data-project-card '
+            f'data-category="{escape(item.get("category", "Other"), quote=True)}" '
+            f'data-pillar="{escape(item.get("pillar", "Technology"), quote=True)}" '
+            f'data-search="{escape(query, quote=True)}">'
+            f'<div class="project-card-head"><span class="project-number">{index:02}</span>'
+            f'<span class="project-status">{escape(item.get("status", ""))}</span></div>'
+            f'<div class="project-copy"><p class="eyebrow">{escape(item.get("category", "Project"))} · {escape(str(item.get("year", "")))}</p>'
+            f'<h2>{escape(item["title"])}</h2><p>{escape(item.get("summary", ""))}</p>'
+            f'<ul>{tags_html}</ul><a href="{detail_url("projects", item["id"])}">Explore project →</a>'
+            f'</div></article>'
+        )
+    replacement = source[start:open_end] + "\n" + "\n".join(cards) + "\n      </div>"
+    root_path.write_text(source[:start] + replacement + source[end:], encoding="utf-8")
 
 def update_project_filter_markup(items: list[dict]) -> list[str]:
     """Render project archive filters in HTML so they reserve their final layout before JavaScript runs."""
@@ -306,52 +314,35 @@ def update_project_filter_markup(items: list[dict]) -> list[str]:
 
 
 
-def update_pillar_pages(articles: list[dict], projects: list[dict]) -> None:
-    """Build the live article and project selections for each editorial pillar."""
-    def card(item: dict, kind: str) -> str:
-        if kind == "article":
-            href = detail_url("articles", item["id"])
-            summary = item.get("excerpt", "")
-            marker = f"Insight · {item.get('kind', 'Article')} · {item.get('date', '')}"
-        else:
-            href = detail_url("projects", item["id"])
-            summary = item.get("summary", "")
-            marker = f"Project · {item.get('status', '')}"
-        return (
-            f'<a class="pillar-content-card" href="{escape(href, quote=True)}">'
-            f'<span class="eyebrow">{escape(marker)}</span>'
-            f'<h4>{escape(item.get("title", ""))}</h4>'
-            f'<p>{escape(summary)}</p>'
-            f'<span class="pillar-card-link">Explore {kind} →</span></a>'
-        )
-
+def update_pillar_pages(projects: list[dict]) -> None:
+    """Render project-only portfolio selections on the three enterprise pillars."""
     for slug, pillar in PILLAR_PAGES:
         page = ROOT / slug / "index.html"
         if not page.is_file():
             raise ValueError(f"Missing pillar page: {page.relative_to(ROOT)}")
         source = page.read_text(encoding="utf-8")
-        article_items = [item for item in articles if item.get("pillar") == pillar or pillar in item.get("relatedPillars", [])]
-        project_items = [item for item in projects if item.get("pillar") == pillar or pillar in item.get("relatedPillars", [])]
-        article_html = "".join(card(item, "article") for item in article_items)
-        project_html = "".join(card(item, "project") for item in project_items)
-        if not article_html:
-            article_html = '<p class="empty-state">No publications are currently listed in this pillar.</p>'
-        if project_html:
-            project_section = '<section class="pillar-dynamic-group"><h3>Related projects</h3><div class="pillar-content-grid">' + project_html + '</div></section>'
-        elif pillar == "Nature":
-            project_section = (
-                '<section class="pillar-dynamic-group"><h3>Related projects</h3>'
-                '<p class="empty-state">No Nature-related projects are currently listed in the portfolio. Future work will be added when it is documented.</p></section>'
+        project_items = [
+            item for item in projects
+            if item.get("pillar") == pillar or pillar in item.get("relatedPillars", [])
+        ]
+        cards = []
+        for item in project_items:
+            href = detail_url("projects", item["id"])
+            cards.append(
+                f'<a class="pillar-content-card" href="{escape(href, quote=True)}">'
+                f'<span class="eyebrow">Project · {escape(item.get("status", ""))}</span>'
+                f'<h4>{escape(item.get("title", ""))}</h4>'
+                f'<p>{escape(item.get("summary", ""))}</p>'
+                f'<span class="pillar-card-link">Explore project →</span></a>'
             )
-        else:
-            project_section = '<section class="pillar-dynamic-group"><h3>Related projects</h3><p class="empty-state">No projects are currently listed in this pillar.</p></section>'
-        rendered = project_section
+        if not cards:
+            cards.append('<p class="empty-state">No projects are currently listed in this pillar.</p>')
+        rendered = '<section class="pillar-dynamic-group"><h3>Related projects</h3><div class="pillar-content-grid">' + "".join(cards) + '</div></section>'
         marker = re.compile(r'<!-- PILLAR_ITEMS_START -->[\s\S]*?<!-- PILLAR_ITEMS_END -->')
         updated, count = marker.subn(lambda _: rendered, source, count=1)
         if count != 1:
             raise ValueError(f"{page.relative_to(ROOT)} must contain one pair of pillar content markers")
         page.write_text(updated, encoding="utf-8")
-
 
 def sync_shared_navigation() -> list[str]:
     """Render one GLabNetOps-inspired public header and grouped menu on every page."""
@@ -488,7 +479,6 @@ def validate_links() -> list[str]:
     for page in sorted(ROOT.rglob("*.html")):
         rel=page.relative_to(ROOT)
         if rel.parts[0] in PUBLIC_SKIP_DIRS or rel.parts[0] == "data": continue
-        if page.name=='index.html' and page.parent.name in {'articles','projects'}: pass
         source=page.read_text(encoding="utf-8")
         for _,raw in local_re.findall(source):
             value=raw.strip()
@@ -577,9 +567,9 @@ def validate_site_config() -> list[str]:
 
 
 class PageContentsParser(HTMLParser):
-    """Collect meaningful H2 headings inside main, excluding hero, cards and footer UI."""
+    """Collect meaningful H2 headings inside main, excluding cards and footer UI."""
     VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-    SKIP_CLASSES = {"doc-toc", "page-map", "project-card", "writing-item", "archive-card", "guide-card", "important-link-card", "interest-card", "project-grid", "writing-list", "archive-grid", "interest-grid", "important-links-grid", "guide-stack"}
+    SKIP_CLASSES = {"doc-toc", "page-map", "project-card", "writing-item", "archive-card", "important-link-card", "interest-card", "project-grid", "writing-list", "archive-grid", "interest-grid", "important-links-grid"}
 
     def __init__(self, source: str):
         super().__init__(convert_charrefs=True)
@@ -664,7 +654,7 @@ def generate_page_contents() -> int:
         if re.search(r"""<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*noindex)""", source, re.I):
             continue
 
-        # Curated article and project maps keep their authored section ordering.
+        # Curated project contents maps keep their authored section ordering.
         if re.search(r"""<nav\b(?=[^>]*\bclass=["'][^"']*\bdoc-toc\b[^"']*["'])""", source, re.I):
             updated = re.sub(
                 r'(<h2\b[^>]*class=["\'][^"\']*doc-toc-title[^"\']*["\'][^>]*>).*?(</h2>)',
@@ -734,45 +724,48 @@ def generate_page_contents() -> int:
     return changed
 
 def build(write: bool, stage: bool) -> list[str]:
-    errors=[]
+    errors = []
     errors.extend(validate_site_config())
     try:
-        articles=load_records('articles')
-        projects=load_records('projects')
+        projects = load_records("projects")
     except Exception as ex:
-        return [f"Content metadata validation failed: {ex}"]
+        return [f"Project metadata validation failed: {ex}"]
     if write:
-        write_catalog('articles',articles);write_catalog('projects',projects)
-        config=json.loads((ROOT/'data/config/site.json').read_text(encoding='utf-8'))
-        update_archive(ROOT/'projects/index.html','projects',projects)
+        write_catalog("projects", projects)
+        config = json.loads((ROOT / "data/config/site.json").read_text(encoding="utf-8"))
+        update_archive(ROOT / "projects/index.html", projects)
         errors.extend(update_project_filter_markup(projects))
-        update_pillar_pages(articles, projects)
+        update_pillar_pages(projects)
         errors.extend(sync_shared_navigation())
         errors.extend(sync_shared_footer())
         generate_page_contents()
-        build_search_index(projects,articles)
-        build_feed(articles,config)
-        build_sitemap(projects,articles)
+        build_search_index(projects)
+        build_sitemap(projects)
         update_service_worker(config)
-    errors.extend(validate_catalog({'articles':articles,'projects':projects}))
-    errors.extend(validate_content_pillars({'articles': articles, 'projects': projects}))
+    errors.extend(validate_catalog({"projects": projects}))
+    errors.extend(validate_content_pillars({"projects": projects}))
     errors.extend(validate_layout_css())
-    for loc,rel in STATIC_PAGES:
-        if not (ROOT/rel).exists():errors.append(f"Missing required static page: {rel}")
-    if not (ROOT/'ads.txt').exists():errors.append('Missing ads.txt')
+    for _, relative in STATIC_PAGES:
+        if not (ROOT / relative).exists():
+            errors.append(f"Missing required static page: {relative}")
+    if not (ROOT / "ads.txt").exists():
+        errors.append("Missing ads.txt")
+    for retired in ("articles", "data/articles", "feed.xml", "editorial-policy.html", "start-here.html", "project-checklist.html"):
+        if (ROOT / retired).exists():
+            errors.append(f"Retired public content remains in the repository: {retired}")
     errors.extend(validate_links())
     if stage:
-        dest=ROOT/'_site'
-        if dest.exists():shutil.rmtree(dest)
-        for rel in public_files():
-            src=ROOT/rel.lstrip('/')
-            target=dest/rel.lstrip('/')
-            target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(src,target)
-        # Every sitemap URL for an article/project should resolve to staged HTML.
-        for kind,items in [('articles',articles),('projects',projects)]:
-            for item in items:
-                if not (dest/kind/item['id']/'index.html').is_file():errors.append(f"Staged page missing: {kind}/{item['id']}/index.html")
+        destination = ROOT / "_site"
+        if destination.exists():
+            shutil.rmtree(destination)
+        for relative in public_files():
+            source = ROOT / relative.lstrip("/")
+            target = destination / relative.lstrip("/")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        for item in projects:
+            if not (destination / "projects" / item["id"] / "index.html").is_file():
+                errors.append(f"Staged project page missing: projects/{item['id']}/index.html")
     return errors
 
 def main() -> int:

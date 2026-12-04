@@ -29,12 +29,7 @@
       type="image/png"
     />
     <link href="/assets/icons/apple-touch-180.png" rel="apple-touch-icon" />
-    <link
-      href="/feed.xml"
-      rel="alternate"
-      title="GLab articles"
-      type="application/rss+xml"
-    />
+    
     <link href="/assets/css/main.css" rel="stylesheet" />
     <meta content="website" property="og:type" />
     <meta content="GLab Enterprise" property="og:site_name" />
@@ -84,21 +79,15 @@
       content="https://guang84.github.io/RongmeiHymnal/"
       name="glab:project-demo"
     />
-    <meta
-      content="Run, maintain, and review Rongmei Hymnal"
-      name="glab:project-guide-title"
-    />
-    <meta
-      content="Run the app locally if needed, then review text provenance, attribution and community corrections separately from the app’s technical checks."
-      name="glab:project-guide-summary"
-    />
+    
+    
     <meta content="Apache-2.0 software license" name="glab:project-license" />
     <meta content="Rongmei Hymnal — GLab" name="twitter:title" />
     <meta name="twitter:description" content="An offline-first digital library for Rongmei and community song collections. The application is deployed; content review, attribution, and correction remain ongoing editorial responsibilities." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
+        "@type": "WebPage",
         "headline": "Rongmei Hymnal",
         "name": "Rongmei Hymnal",
         "description": "An offline-first digital library for Rongmei and community song collections. The application is deployed; content review, attribution, and correction remain ongoing editorial responsibilities.",
@@ -118,62 +107,39 @@
 </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a aria-label="GLab home" class="brand" href="/"
-        ><img
-          alt=""
-          class="brand-logo"
-          height="41"
-          src="/assets/brand/glab-mark-64.png"
-          width="41"
-        /><span class="brand-label">GLab Enterprise</span></a
-      >
-      <nav class="nav" aria-label="Primary"><a href="/projects/">Products &amp; Projects</a><a href="/services.html">Services</a><a href="/articles/">Publications</a><a href="/about.html">About GLab</a><a href="/contact.html">Contact</a></nav>
-      <div class="header-actions">
-        <button
-          aria-controls="search-dialog"
-          aria-label="Search GLab"
-          class="icon-button search-toggle"
-          data-search-toggle=""
-          type="button"
-        >
-          ⌕</button
-        ><button
-          aria-label="Decrease text size"
-          class="icon-button font-control"
-          data-font-step="-1"
-          type="button"
-        >
-          A−</button
-        ><button
-          aria-label="Increase text size"
-          class="icon-button font-control"
-          data-font-step="1"
-          type="button"
-        >
-          A+</button
-        ><button
-          aria-label="Switch color theme"
-          aria-pressed="false"
-          class="icon-button theme-toggle"
-          data-theme-toggle=""
-          type="button"
-        >
-          <span data-theme-icon="">◐</span></button
-        ><button
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-          class="menu-toggle"
-          data-menu-toggle=""
-          type="button"
-        >
-          Menu
-        </button>
-      </div>
-    </header>
-    <div class="mobile-menu" data-mobile-menu="" hidden="" id="mobile-menu">
-      <nav aria-label="Mobile"><a href="/projects/">Products &amp; Projects</a><a href="/services.html">Services</a><a href="/articles/">Publications</a><a href="/about.html">About GLab</a><button class="button-secondary" type="button" aria-controls="search-dialog" aria-haspopup="dialog" data-search-toggle>Search</button><a href="/contact.html">Contact</a></nav>
-    </div>
+    <header class="site-header" data-site-header>
+  <a aria-label="GLab Enterprise home" class="brand" href="/">
+    <img alt="" class="brand-logo" decoding="async" height="41" src="/assets/brand/glab-mark-64.png" width="41">
+    <span class="brand-label">GLab Enterprise</span>
+  </a>
+  <div class="header-actions">
+    <button aria-controls="search-dialog" aria-haspopup="dialog" aria-label="Search GLab" class="icon-button search-toggle" data-search-toggle title="Search GLab" type="button">
+      <svg class="glab-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    </button>
+    <button aria-label="Decrease text size" class="icon-button font-control" data-font-step="-1" title="Decrease text size" type="button">A−</button>
+    <button aria-label="Increase text size" class="icon-button font-control" data-font-step="1" title="Increase text size" type="button">A+</button>
+    <button aria-label="Switch color theme" aria-pressed="false" class="icon-button theme-toggle" data-theme-toggle title="Switch color theme" type="button"><span aria-hidden="true" data-theme-icon>◐</span></button>
+    <button aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="true" class="menu-toggle" data-menu-toggle title="Open site menu" type="button"><span aria-hidden="true">☰</span><span>Menu</span></button>
+  </div>
+</header>
+    <div class="mobile-menu glab-menu-panel" data-mobile-menu hidden id="mobile-menu">
+<section class="glab-menu-intro"><p class="eyebrow">GLAB ENTERPRISE</p><h2>Explore GLab</h2><p>Find our enterprise vision, projects and business information.</p></section>
+<nav class="nav glab-menu-nav" aria-label="Primary">
+<section class="glab-menu-group" aria-labelledby="glab-menu-group-1"><h3 id="glab-menu-group-1">Discover</h3>
+<a class="glab-menu-item" href="/nature/"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-16Z"/><path d="M5 19c3-5 6-8 11-11"/></svg></span><span class="glab-menu-copy"><strong>Nature</strong><small>Nature, responsibility and conservation</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+<a class="glab-menu-item" href="/technology/"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></svg></span><span class="glab-menu-copy"><strong>Technology</strong><small>Engineering, systems and research</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+<a class="glab-menu-item" href="/innovation/"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></span><span class="glab-menu-copy"><strong>Innovation</strong><small>Ideas, experimentation and development</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+</section>
+<section class="glab-menu-group" aria-labelledby="glab-menu-group-2"><h3 id="glab-menu-group-2">Work</h3>
+<a class="glab-menu-item" href="/projects/"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M3 10h18M10 10v2h4v-2"/></svg></span><span class="glab-menu-copy"><strong>Projects</strong><small>Products and engineering work</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+</section>
+<section class="glab-menu-group" aria-labelledby="glab-menu-group-3"><h3 id="glab-menu-group-3">Enterprise</h3>
+<a class="glab-menu-item" href="/about.html"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="glab-menu-copy"><strong>About</strong><small>Identity, philosophy and principles</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+<a class="glab-menu-item" href="/services.html"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="17" r="2"/></svg></span><span class="glab-menu-copy"><strong>Services</strong><small>Capabilities and ways to work with GLab</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+<a class="glab-menu-item" href="/business/"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span class="glab-menu-copy"><strong>Business &amp; Support</strong><small>Business information and support</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+<a class="glab-menu-item" href="/contact.html"><span class="glab-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span class="glab-menu-copy"><strong>Contact</strong><small>Business enquiries and communication</small></span><span class="glab-menu-arrow" aria-hidden="true">↗</span></a>
+</section>
+</nav></div>
     <dialog
       aria-labelledby="search-title"
       class="search-dialog"
@@ -187,7 +153,7 @@
             ><input
               autocomplete="off"
               data-global-search=""
-              placeholder="Search projects, articles and guides…"
+              placeholder="Search GLab projects and enterprise information…"
               type="search" /></label
           ><button
             aria-label="Close search"
@@ -235,48 +201,6 @@
           <div><span>Year</span><strong>2026</strong></div>
         </div>
       </header>
-
-      <nav class="doc-toc" aria-label="Content">
-              <h2 class="doc-toc-title">Content:</h2>
-<ol>
-            <li><a href="#quick-reference">Project snapshot</a></li>
-            <li>
-              <a href="#background"
-                >Preserving songs without separating them from their community
-                context</a
-              >
-            </li>
-            <li>
-              <a href="#collections"
-                >Three registered collections; 1,271 records in the documented
-                snapshot</a
-              >
-            </li>
-            <li>
-              <a href="#architecture"
-                >Separate the application shell from the song data</a
-              >
-            </li>
-            <li><a href="#run-locally">Run the project locally</a></li>
-            <li>
-              <a href="#editorial-process"
-                >Correct text from a source, not from assumption</a
-              >
-            </li>
-            <li>
-              <a href="#offline-and-rights"
-                >Offline availability does not grant redistribution rights</a
-              >
-            </li>
-            <li>
-              <a href="#validation"
-                >Technical checks and editorial checks answer different
-                questions</a
-              >
-            </li>
-            <li><a href="#project-links">Explore the project</a></li>
-          </ol>
-</nav>
 
       <section class="detail-section quick-reference" id="quick-reference">
         <p class="eyebrow">Quick reference</p>
@@ -379,87 +303,9 @@
           </li>
         </ul>
       </section>
-      <span id="guide" aria-hidden="true"></span>
-      <section class="detail-section" id="run-locally">
-        <p class="eyebrow">Practical guide</p>
-        <h2>Run the project locally</h2>
-        <h3>Prerequisites</h3>
-        <ul>
-          <li>A current browser.</li>
-          <li>Git and Python 3 (or another static HTTP server).</li>
-          <li>
-            Access to the repository and appropriate source material for any
-            editorial correction.
-          </li>
-        </ul>
-        <h3>Steps</h3>
-        <pre
-          class="copyable-code"
-        ><code>git clone https://github.com/Guang84/RongmeiHymnal.git
-cd RongmeiHymnal
-python3 -m http.server 8000</code></pre>
-        <ol>
-          <li>
-            Open <code>http://localhost:8000</code> and check that the
-            registered collections load.
-          </li>
-          <li>
-            Search several terms across collections and open individual records.
-          </li>
-          <li>
-            Test reading controls, favourites, history, and local preferences.
-          </li>
-          <li>
-            For offline testing, use the application’s own download action and
-            wait for completion before disconnecting.
-          </li>
-          <li>
-            Reconnect and inspect how application or collection version changes
-            are detected.
-          </li>
-        </ol>
-        <p>
-          Use HTTP for local testing; opening files directly through
-          <code>file://</code> does not reproduce service-worker and offline
-          behaviour reliably.
-        </p>
-      </section>
-      <section class="detail-section" id="editorial-process">
-        <p class="eyebrow">Editorial workflow</p>
-        <h2>Correct text from a source, not from assumption</h2>
-        <ol>
-          <li>
-            Identify the collection, record identifier, title, number, and
-            current text.
-          </li>
-          <li>
-            Find the best available source scan, printed edition, or approved
-            reference.
-          </li>
-          <li>
-            Compare the proposed change carefully, including punctuation,
-            spelling, line breaks, and alternate numbering.
-          </li>
-          <li>
-            Preserve enough provenance and notes to explain an uncertain
-            correction.
-          </li>
-          <li>
-            Run JSON/schema and count validation, then test search and reading
-            behaviour.
-          </li>
-          <li>
-            Ask an appropriate community reviewer to resolve cultural or
-            linguistic uncertainties when needed.
-          </li>
-        </ol>
-        <p>
-          Do not silently “correct” unfamiliar wording just because a
-          spellchecker or language model suggests a more familiar phrase. A
-          structurally valid record can still contain a transcription or rights
-          error.
-        </p>
-      </section>
+      
+      
+      
       <section class="detail-section" id="offline-and-rights">
         <p class="eyebrow">Offline use and rights</p>
         <h2>Offline availability does not grant redistribution rights</h2>
@@ -477,31 +323,7 @@ python3 -m http.server 8000</code></pre>
           users to report mistakes and rights concerns.
         </p>
       </section>
-      <section class="detail-section" id="validation">
-        <p class="eyebrow">Validation snapshot</p>
-        <h2>
-          Technical checks and editorial checks answer different questions
-        </h2>
-        <p>
-          The recorded snapshot dated 20 September 2026 documents three registry
-          entries resolving to 305, 930, and 36 records, with core JavaScript
-          syntax and public JSON parsing checks. Those checks support
-          consistency of the data shape and counts. They do not certify the
-          spelling, wording, attribution, or rights status of each hymn.
-        </p>
-        <p>
-          For current status, source and contribution details, use the
-          <a
-            href="https://github.com/Guang84/RongmeiHymnal"
-            rel="noopener noreferrer"
-            target="_blank"
-            >Rongmei Hymnal repository</a
-          >
-          and the deployed application linked from the repository. The project
-          remains a living digital edition rather than a claim that every record
-          is a final authoritative edition.
-        </p>
-      </section>
+      
       <section class="detail-section" id="project-links">
         <p class="eyebrow">Source and current status</p>
         <h2>Explore the project</h2>
@@ -535,20 +357,66 @@ python3 -m http.server 8000</code></pre>
 
     <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
-    <div class="site-footer-principles"><p class="site-footer-motto"><mark class="site-footer-founder-highlight">I believe in building a future where technology and nature co-exist in harmony.</mark><span class="site-footer-founder-signature">— Founder</span></p></div>
-    <div class="site-footer-grid">
-      <div class="site-footer-brand">
-        <a class="footer-wordmark" href="/" aria-label="GLab Enterprise home"><img src="/assets/brand/glab-mark-48.png" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>GLab Enterprise</span></a>
-        <p>GLab Enterprise develops practical software, digital products and technical solutions through thoughtful innovation and respect for the natural world.</p>
-        <p class="footer-small">Official enterprise website</p>
-        <a class="footer-contact-link" href="https://wa.me/916009875232?text=Hello%20GLab%20Enterprise%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">WhatsApp Business · +91 60098 75232 ↗</a>
-        <a class="udyam-verification-link" href="https://udyamregistration.gov.in/verifyudyambarcode.aspx?verifyudrn=vcnnHB8HWcxCbjaRjc3VvgRaWym4zkbV8HkDB/mLZjU=" target="_blank" rel="noopener noreferrer"><img src="/assets/brand/udyam-verification-qr.png" width="112" height="113" alt="" loading="lazy" decoding="async" /><span><strong>Udyam registration</strong><small>Scan to verify</small></span></a>
+    <section class="site-footer-principles" aria-label="GLab guiding principle">
+      <div class="site-footer-founder-card">
+        <p class="site-footer-motto"><mark class="site-footer-founder-highlight">I believe in building a future where technology and nature co-exist harmoniously.</mark> <span class="site-footer-founder-signature">— Founder</span></p>
       </div>
-      <nav class="footer-column" aria-label="About GLab"><h2>About GLab</h2><a href="/">Home</a><a href="/about.html">About GLab</a><a href="/services.html">Services</a><a href="/contact.html">Business enquiries</a><a href="/editorial-policy.html">Editorial standards</a></nav>
-      <nav class="footer-column" aria-label="Products and projects"><h2>Products &amp; Projects</h2><a href="/projects/glabnetops/">GLabNetOps product overview</a><a href="/projects/">Project portfolio</a><a href="/projects/network-analyzer-v2026/">Network Analyzer</a><a href="/projects/noney-bsnl-broadband-nms/">Noney Broadband NMS</a></nav>
-      <nav class="footer-column" aria-label="Publications and source repositories"><h2>Publications &amp; Resources</h2><a href="/articles/">Technical publications</a><a href="/feed.xml">RSS feed</a><a href="https://github.com/Guang84" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></nav>
+    </section>
+
+    <div class="site-footer-grid">
+      <section class="site-footer-brand" aria-label="GLab Enterprise information">
+        <a class="footer-wordmark" href="/" aria-label="GLab Enterprise home">
+          <img src="/assets/brand/glab-mark-48.png" width="36" height="36" alt="" loading="lazy" decoding="async">
+          <span>GLab Enterprise</span>
+        </a>
+        <p>GLab Enterprise develops practical software, digital products and technical solutions through thoughtful innovation and respect for the natural world.</p>
+        <p class="footer-small">Independent enterprise · Official enterprise website</p>
+        <a class="footer-contact-link" href="https://wa.me/916009875232?text=Hello%20GLab%20Enterprise%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">
+          <span class="footer-contact-icon" aria-hidden="true">↗</span>
+          <span><strong>WhatsApp Business</strong><small>+91 60098 75232</small></span>
+        </a>
+        <div class="footer-verification-label">Business verification</div>
+        <a class="udyam-verification-link" href="https://udyamregistration.gov.in/verifyudyambarcode.aspx?verifyudrn=vcnnHB8HWcxCbjaRjc3VvgRaWym4zkbV8HkDB/mLZjU=" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/brand/udyam-verification-qr.png" width="96" height="97" alt="" loading="lazy" decoding="async">
+          <span><strong>Udyam registration</strong><small>Scan to verify</small></span>
+        </a>
+      </section>
+
+      <nav class="footer-column" aria-label="Explore GLab">
+        <h2>Explore GLab</h2>
+        <a href="/nature/">Nature</a>
+        <a href="/technology/">Technology</a>
+        <a href="/innovation/">Innovation</a>
+        <a href="/about.html">About GLab</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="Products and projects">
+        <h2>Products &amp; Projects</h2>
+        <a href="/projects/">Project portfolio</a>
+        <a href="/projects/glabnetops/">GLabNetOps</a>
+        <a href="/projects/network-analyzer-v2026/">Network Analyzer</a>
+        <a href="/projects/noney-bsnl-broadband-nms/">Noney Broadband NMS</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="Business and resources">
+        <h2>Business &amp; Resources</h2>
+        <a href="/business/">Business &amp; Support</a>
+        <a href="/services.html">Services</a>
+        <a href="/contact.html">Business enquiries</a>
+        <a href="https://github.com/Guang84?tab=repositories" target="_blank" rel="noopener noreferrer">Public repositories ↗</a>
+        <a href="https://github.com/Guang84" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+      </nav>
     </div>
-    <div class="site-footer-bottom"><span>© <span data-current-year>2026</span> GLab Ent. · GLab Enterprise</span><nav aria-label="Legal policies"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/editorial-policy.html">Editorial standards</a></nav><a class="back-to-top-link" href="#top">Back to top ↑</a></div>
+
+    <div class="site-footer-bottom">
+      <span class="footer-copyright">© <span data-current-year>2026</span> GLab Ent. · GLab Enterprise</span>
+      <span class="footer-tagline">Nature · Technology · Innovation</span>
+      <nav aria-label="Legal policies">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+      <a class="back-to-top-link" href="#top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
     <script src="/assets/js/main.js" type="module"></script>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "contentVersion": "c0cd1d5c33492589",
-  "updated": "2026-11-02",
+  "contentVersion": "project-catalogue-16.1.0",
+  "updated": "2026-12-04",
   "items": [
     {
       "id": "glabnetops",
@@ -22,11 +22,7 @@
       ],
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "",
-        "summary": ""
-      }
+      "publicationStatus": "published"
     },
     {
       "id": "network-analyzer-v2026",
@@ -48,11 +44,7 @@
       },
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "Authorized operator guide",
-        "summary": "Use an authorized test setup, start with saved data or passive scans, and check each reported finding against its source evidence before acting on it."
-      }
+      "publicationStatus": "published"
     },
     {
       "id": "noney-bsnl-broadband-nms",
@@ -73,11 +65,7 @@
       },
       "demoUrl": "https://guang84.github.io/Noney-BSNL-Broadband-NMS/",
       "featured": true,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "How to read this case study",
-        "summary": "Use this as a retrospective on the workflow and boundaries. Production has been retired, and the public repository is not the former operational application."
-      }
+      "publicationStatus": "published"
     },
     {
       "id": "rongmei-hymnal",
@@ -98,11 +86,7 @@
       },
       "demoUrl": "https://guang84.github.io/RongmeiHymnal/",
       "featured": true,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "Run, maintain, and review Rongmei Hymnal",
-        "summary": "Run the app locally if needed, then review text provenance, attribution and community corrections separately from the app’s technical checks."
-      }
+      "publicationStatus": "published"
     },
     {
       "id": "ssh-fleet-doctor",
@@ -123,11 +107,7 @@
       },
       "demoUrl": "",
       "featured": true,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "Set up SSH Fleet Doctor safely",
-        "summary": "Use one authorized test host. Start with verified SSH host identity and read-only diagnostics; test each remediation command independently with approval, logging, and rollback."
-      }
+      "publicationStatus": "published"
     },
     {
       "id": "network-analyzer-v2024",
@@ -149,11 +129,7 @@
       },
       "demoUrl": "https://guang84.github.io/Network-Analyzer/",
       "featured": false,
-      "publicationStatus": "published",
-      "guide": {
-        "title": "Safe review of the 2024 release",
-        "summary": "Review the archived Bash code and its environment assumptions as historical material; don’t assume it is suitable to run unmodified today."
-      }
+      "publicationStatus": "published"
     }
   ]
 }
