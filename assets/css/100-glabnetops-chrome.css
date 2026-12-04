@@ -675,6 +675,21 @@ html[data-theme="light"] .site-header.is-scrolled {
     color: var(--glab-chrome-ink);
   }
 }
+
+/* Keep the inverse chrome surface authoritative before and after sticky-state changes.
+   Explicit priority prevents earlier editorial header surfaces from reappearing in dark mode. */
+html[data-theme="dark"] body .site-header,
+html[data-theme="dark"] body .site-header.is-scrolled,
+html[data-theme="light"] body .site-header,
+html[data-theme="light"] body .site-header.is-scrolled {
+  background-color: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body .site-header,
+  html:not([data-theme]) body .site-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent) !important;
+  }
+}
 .site-header .brand,
 .site-header .brand-label,
 .site-header .nav a,
