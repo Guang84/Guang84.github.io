@@ -112,6 +112,8 @@ def run_tests():
             context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
             page = context.new_page()
             page_errors: list[str] = []
+            unexpected_ad_requests: list[str] = []
+            page.on("request", lambda request: unexpected_ad_requests.append(request.url) if any(host in request.url.lower() for host in ("googlesyndication.com", "doubleclick.net", "googleadservices.com")) else None)
             page.on("pageerror", lambda exc: page_errors.append(f"{page.url}: {exc}"))
 
             page_view_checks = 0
@@ -595,6 +597,9 @@ def run_tests():
                     fail(errors, "Mobile menu did not close on Escape")
             except Exception as exc:
                 fail(errors, f"Mobile menu interaction failed: {type(exc).__name__}: {exc}")
+
+            if unexpected_ad_requests:
+                fail(errors, "Ad-free site made unexpected advertising-provider request(s): " + ", ".join(unexpected_ad_requests[:5]))
 
             if page_errors:
                 for error in page_errors[:20]:
