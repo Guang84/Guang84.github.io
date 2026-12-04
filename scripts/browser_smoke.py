@@ -409,7 +409,7 @@ def run_tests():
                         "Privacy notice",
                         "Hosting and security records",
                         "Browser preferences and offline files",
-                        "Fonts and third-party services",
+                        "Fonts and external resources",
                         "Your choices and privacy requests",
                     ],
                     "/terms.html": [
