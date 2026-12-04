@@ -376,7 +376,12 @@ def run_tests():
                     fail(errors, "Business & Support: QR scan instructions are missing")
                 if qr_image.count() == 1:
                     qr_image.scroll_into_view_if_needed()
-                    if not qr_image.evaluate("(img) => img.complete && img.naturalWidth > 0"):
+                    try:
+                        page.wait_for_function(
+                            "() => { const img = document.querySelector('main .business-udyam-verification img'); return Boolean(img && img.complete && img.naturalWidth > 0); }",
+                            timeout=5000,
+                        )
+                    except Exception:
                         fail(errors, "Business & Support: Udyam QR image did not load")
                 if page.locator('meta[name="google-adsense-account"], [data-ad-position], .ad-zone, .adsbygoogle, script[src*="pagead/js/adsbygoogle.js"]').count():
                     fail(errors, "Business & Support: advertising markup or provider script is present")

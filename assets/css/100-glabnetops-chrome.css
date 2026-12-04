@@ -656,6 +656,25 @@ html .site-header.is-scrolled {
   background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
   color: var(--glab-chrome-ink);
 }
+
+/* Resolve legacy page-level .site-header background rules explicitly for each theme.
+   Both the resting and scrolled states use one chrome surface, independent of --bg/--surface. */
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .site-header.is-scrolled,
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .site-header.is-scrolled {
+  border-color: var(--glab-chrome-line);
+  background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
+  color: var(--glab-chrome-ink);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .site-header,
+  html:not([data-theme]) .site-header.is-scrolled {
+    border-color: var(--glab-chrome-line);
+    background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
+    color: var(--glab-chrome-ink);
+  }
+}
 .site-header .brand,
 .site-header .brand-label,
 .site-header .nav a,
