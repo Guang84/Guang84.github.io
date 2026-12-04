@@ -125,14 +125,6 @@ for page in html_files:
             ):
                 if required not in business_main:
                     fail(f'{rel}: business-page Udyam verification panel is missing: {required}')
-            if 'data-ads-disabled="true"' not in text and "data-ads-disabled='true'" not in text:
-                fail(f'{rel}: explicit page-level advertising opt-out is missing')
-            ad_markers = (
-                'google-adsense-account', 'data-ad-position', 'adsbygoogle',
-                'pagead/js/adsbygoogle.js', 'class="ad-zone"', "class='ad-zone'",
-            )
-            if any(marker in text.lower() for marker in ad_markers):
-                fail(f'{rel}: advertising markup or provider references must not appear on Business & Support')
         elif rel != "business/index.html" and re.search(r"Udyam", outside_footer, re.I):
             fail(f'{rel}: Udyam registration disclosure must remain on the Business & Support page')
     if re.search(r'\{\{[A-Z][A-Z0-9_ -]*\}\}',text): fail(f'{rel}: published page contains an unreplaced template placeholder')
@@ -160,6 +152,21 @@ for page in html_files:
     if 'assets/projects/noney-bsnl-broadband-nms/dashboard.png' in text or 'assets/projects/noney-bsnl-broadband-nms/admin-tools.png' in text:
         fail(f'{rel}: refers to removed operational screenshot')
 
+
+# The public website is ad-free: reject advertising markup and provider integrations on every route.
+ADVERTISING_MARKERS = (
+    "google-adsense-account", "adsbygoogle", "pagead2.googlesyndication.com",
+    "pagead/js/adsbygoogle.js", "googlesyndication.com", "doubleclick.net",
+    "data-ad-position", "data-ad-client", "data-ad-slot", 'class="ad-zone"',
+)
+for public_file in SITE.rglob("*"):
+    if not public_file.is_file() or public_file.suffix.lower() not in {".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".txt", ".xml"}:
+        continue
+    content = public_file.read_text(encoding="utf-8", errors="replace").lower()
+    for marker in ADVERTISING_MARKERS:
+        if marker in content:
+            fail(f"{public_file.relative_to(SITE)}: advertising integration remains ({marker})")
+            break
 
 # Canonical-host consistency: the JSON site configuration is the single source of truth.
 config_path = SITE / "data/config/site.json"
