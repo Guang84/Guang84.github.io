@@ -127,6 +127,10 @@ export async function initAds() {
     document.documentElement.dataset.palette = appearance.palette;
     document.dispatchEvent(new CustomEvent("glab:appearance-updated"));
   }
+  // Some pages explicitly exclude advertising. Keep the appearance settings above,
+  // but do not add ad zones, provider scripts, or ad units on those pages.
+  if (document.body?.dataset.adsDisabled === "true") return;
+
   if (
     !ads?.enabled ||
     !/^ca-pub-\d{16}$/.test(ads.publisherId) ||
