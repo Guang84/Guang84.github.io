@@ -83,6 +83,8 @@ export function initPreferences() {
     root.removeAttribute("data-theme");
     updateThemeButton(themeButton, effectiveTheme(root));
   };
-  media.addEventListener?.("change", restoreSystemTheme);
-  media.addListener?.(restoreSystemTheme);
+  if (typeof media.addEventListener === "function")
+    media.addEventListener("change", restoreSystemTheme);
+  else
+    media.addListener?.(restoreSystemTheme);
 }
