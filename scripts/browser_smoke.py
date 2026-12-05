@@ -178,9 +178,12 @@ def run_tests():
                       const response = await fetch('/data/config/site.json', { cache: 'no-cache' });
                       if (!response.ok) return false;
                       const config = await response.json();
-                      const greeting = document.querySelector('[data-site-greeting]')?.textContent.trim();
+                      const greetingNode = document.querySelector('[data-site-greeting]');
+                      const greeting = greetingNode?.textContent.trim();
                       const paragraphs = [...document.querySelectorAll('[data-site-intro] p')].map(p => p.textContent.trim());
                       return greeting === config.profile.greeting
+                        && greetingNode?.dataset.typingComplete === 'true'
+                        && document.querySelector('.home-identity-symbol img')?.naturalWidth > 0
                         && JSON.stringify(paragraphs) === JSON.stringify(config.profile.intro);
                     }""",
                     timeout=5000,
