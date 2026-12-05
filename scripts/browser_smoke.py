@@ -207,20 +207,27 @@ def run_tests():
                   const before = getComputedStyle(symbol, '::before');
                   const after = getComputedStyle(symbol, '::after');
                   const cursor = getComputedStyle(title, '::after');
+                  const logoStyle = getComputedStyle(logo);
                   const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
+                  const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
                   return {
                     kickerCount: document.querySelectorAll('.home-identity-card .hero-kicker').length,
                     title: title?.textContent.trim(),
                     titleComplete: title?.dataset.typingComplete === 'true',
                     cursorAnimation: cursor.animationName,
                     cursorIterations: cursor.animationIterationCount,
-                    logoAnimation: getComputedStyle(logo).animationName,
+                    logoAnimation: logoStyle.animationName,
+                    logoBorder: logoStyle.borderTopWidth,
+                    logoRadius: logoStyle.borderTopLeftRadius,
                     symbolBorder: getComputedStyle(symbol).borderTopWidth,
                     beforeBorder: before.borderTopWidth,
-                    beforeBackground: before.backgroundImage,
+                    glowAnimation: before.animationName,
                     afterContent: after.content,
                     roleCount: words.length,
                     roleNames: words.map(node => node.textContent.trim()),
+                    roleAnimations: words.map(node => getComputedStyle(node).animationName),
+                    roleDelays: words.map(node => getComputedStyle(node).animationDelay),
+                    separatorCount: roleSeparators.length,
                   };
                 }""")
                 if identity["kickerCount"]:
@@ -229,12 +236,12 @@ def run_tests():
                     fail(errors, f"Home identity: title typing did not complete correctly: {identity}")
                 if identity["cursorAnimation"] != "glab-identity-caret" or identity["cursorIterations"] != "infinite":
                     fail(errors, f"Home identity: title cursor is not continuously blinking: {identity}")
-                if identity["logoAnimation"] != "glab-logo-heartbeat":
-                    fail(errors, f"Home identity: logo heartbeat animation is missing: {identity}")
-                if identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
+                if identity["logoAnimation"] != "glab-logo-heartbeat" or identity["glowAnimation"] != "glab-symbol-glow":
+                    fail(errors, f"Home identity: logo heartbeat or glow effect is missing: {identity}")
+                if identity["logoBorder"] != "0px" or identity["logoRadius"] != "0px" or identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
                     fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
-                if identity["roleNames"] != ["Nature", "Technology", "Innovation"]:
-                    fail(errors, f"Home identity: pillar words are not in the approved order: {identity}")
+                if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleAnimations"] != ["glab-role-drop"] * 3 or identity["roleDelays"] != ["1.25s", "1.55s", "1.85s"] or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: pillar words are not staggered in the approved order: {identity}")
                 page.set_viewport_size({"width": 320, "height": 780})
                 narrow_identity = page.locator(".home-identity-card").evaluate("""card => {
                   const title = card.querySelector('.home-identity-title');
