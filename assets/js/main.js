@@ -9,7 +9,6 @@ import { initMenu } from "./ui/menu.js";
 import { initPreferences } from "./ui/preferences.js";
 import { initReading } from "./ui/reading.js";
 import { initReveal } from "./ui/reveal.js";
-import { initAds } from "./features/ads.js";
 import { initSearch } from "./features/search.js";
 import { initSiteConfig } from "./features/site-config.js";
 import { initPWA } from "./features/pwa.js";
@@ -276,7 +275,6 @@ const FEATURES = [
   ["code-copy", initCodeCopy],
   ["support-copy", initSupportCopy],
   ["page-map", initPageMap],
-  ["ads", initAds],
 ];
 
 async function boot() {
@@ -287,7 +285,7 @@ async function boot() {
     .finally(() => loaderState.contentReady());
   for (const [name, initializer] of FEATURES) {
     try {
-      if (["reading", "reveal", "share", "code-copy", "ads"].includes(name)) {
+      if (["reading", "reveal", "share", "code-copy"].includes(name)) {
         contentReady
           .then(initializer)
           .catch((error) => console.warn(`GLab ${name} feature failed`, error));

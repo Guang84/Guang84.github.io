@@ -748,8 +748,6 @@ def build(write: bool, stage: bool) -> list[str]:
     for _, relative in STATIC_PAGES:
         if not (ROOT / relative).exists():
             errors.append(f"Missing required static page: {relative}")
-    if not (ROOT / "ads.txt").exists():
-        errors.append("Missing ads.txt")
     for retired in ("articles", "data/articles", "feed.xml", "editorial-policy.html", "start-here.html", "project-checklist.html"):
         if (ROOT / retired).exists():
             errors.append(f"Retired public content remains in the repository: {retired}")

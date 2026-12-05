@@ -1,4 +1,5 @@
 import { el } from "../core/dom.js";
+import { getPref } from "../core/storage.js";
 import { safeUrl } from "./content.js";
 
 const isExternal = (url) => /^https?:\/\//.test(url);
@@ -66,10 +67,6 @@ function renderProfile(profile = {}) {
 }
 
 export async function initSiteConfig() {
-  const needsConfig = document.querySelector(
-    "[data-site-important-links], [data-site-greeting]",
-  );
-  if (!needsConfig) return;
   const response = await fetch("/data/config/site.json", {
     cache: "no-cache",
     credentials: "same-origin",
@@ -77,6 +74,14 @@ export async function initSiteConfig() {
   });
   if (!response.ok) return;
   const site = await response.json();
+  const palette = site.appearance?.palette;
+  if (
+    ["cobalt", "forest", "terracotta", "sage", "ocean", "orchid", "ember"].includes(palette) &&
+    !getPref("glab-palette", "")
+  ) {
+    document.documentElement.dataset.palette = palette;
+    document.dispatchEvent(new CustomEvent("glab:appearance-updated"));
+  }
   renderImportantLinks(site.importantLinks);
   renderProfile(site.profile);
 }
