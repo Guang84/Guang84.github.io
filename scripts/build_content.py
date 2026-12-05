@@ -439,6 +439,55 @@ def sync_shared_navigation() -> list[str]:
     return errors
 
 
+def sync_theme_bootstrap() -> list[str]:
+    """Keep the first paint on the OS theme instead of restoring stale manual theme choices."""
+    bootstrap_pattern = re.compile(
+        r'<script>\\s*\\(function\\s*\\(\\)\\s*\\{\\s*try\\s*\\{'
+        r'\\s*var\\s+t\\s*=\\s*localStorage\\.getItem\\("glab-theme"\\),'
+        r'\\s*s\\s*=\\s*localStorage\\.getItem\\("glab-font-size"\\);'
+        r'\\s*if\\s*\\(t\\s*===\\s*"light"\\s*\\|\\|\\s*t\\s*===\\s*"dark"\\)'
+        r'\\s*document\\.documentElement\\.dataset\\.theme\\s*=\\s*t;'
+        r'\\s*if\\s*\\(\\["small",\\s*"medium",\\s*"large"\\]\\.includes\\(s\\)\\)'
+        r'\\s*document\\.documentElement\\.dataset\\.fontSize\\s*=\\s*s;'
+        r'\\s*\\}\\s*catch\\s*\\(e\\)\\s*\\{\\}\\s*\\}\\)\\(\\);\\s*</script>',
+        re.I,
+    )
+    replacement = '''<script>
+      (function () {
+        try {
+          var s = localStorage.getItem("glab-font-size");
+          if (["small", "medium", "large"].includes(s))
+            document.documentElement.dataset.fontSize = s;
+        } catch (e) {}
+      })();
+    </script>'''
+    errors: list[str] = []
+    matched = 0
+    updated_count = 0
+
+    for public_path in public_files():
+        if not public_path.lower().endswith(".html"):
+            continue
+        page = ROOT / public_path.lstrip("/")
+        if not page.is_file():
+            continue
+        source = page.read_text(encoding="utf-8")
+        updated, count = bootstrap_pattern.subn(lambda _: replacement, source, count=1)
+        if count == 0:
+            if re.search(r'localStorage\\.getItem\\(["\\']glab-theme["\\']\\)', source):
+                errors.append(f"{public_path}: unsupported saved-theme bootstrap; expected the canonical theme bootstrap")
+            continue
+        matched += 1
+        if updated != source:
+            page.write_text(updated, encoding="utf-8")
+            updated_count += 1
+
+    if matched == 0:
+        errors.append("No public pages matched the saved-theme bootstrap; check the canonical bootstrap format")
+    print(f"System-theme bootstrap synchronized across {matched} public HTML pages ({updated_count} changed).")
+    return errors
+
+
 def sync_shared_footer() -> list[str]:
     """Apply the canonical footer partial to every HTML page included in the public site."""
     template_path = ROOT / "data" / "templates" / "site-footer.html"
@@ -737,6 +786,7 @@ def build(write: bool, stage: bool) -> list[str]:
         errors.extend(update_project_filter_markup(projects))
         update_pillar_pages(projects)
         errors.extend(sync_shared_navigation())
+        errors.extend(sync_theme_bootstrap())
         errors.extend(sync_shared_footer())
         generate_page_contents()
         build_search_index(projects)
