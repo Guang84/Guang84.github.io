@@ -42,7 +42,7 @@ function renderProfile(profile = {}) {
     const greeting = String(profile.greeting);
     heading.setAttribute("aria-label", greeting);
     heading.dataset.typingComplete = "false";
-    heading.classList.remove("is-typing");
+    heading.classList.remove("is-typing", "is-typed");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       heading.textContent = greeting;
       heading.dataset.typingComplete = "true";
@@ -54,13 +54,14 @@ function renderProfile(profile = {}) {
         position += 1;
         heading.textContent = greeting.slice(0, position);
         if (position < greeting.length) {
-          window.setTimeout(typeNext, 62);
+          window.setTimeout(typeNext, 142);
         } else {
           heading.classList.remove("is-typing");
+          heading.classList.add("is-typed");
           heading.dataset.typingComplete = "true";
         }
       };
-      window.setTimeout(typeNext, 140);
+      window.setTimeout(typeNext, 220);
     }
   }
 
@@ -69,8 +70,19 @@ function renderProfile(profile = {}) {
     roles.replaceChildren(
       ...profile.roles
         .flatMap((role, index) => [
-          index ? el("i", { "aria-hidden": "true", text: "•" }) : null,
-          el("span", { text: role }),
+          index
+            ? el("i", {
+                className: "home-role-separator",
+                "aria-hidden": "true",
+                "data-role-order": String(index),
+                text: "•",
+              })
+            : null,
+          el("span", {
+            className: "home-role-word",
+            "data-role-order": String(index + 1),
+            text: role,
+          }),
         ])
         .filter(Boolean),
     );
