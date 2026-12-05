@@ -29,20 +29,6 @@ html {
 .site-footer-brand > p {
   max-width: 23rem;
 }
-.site-footer-brand .footer-contact-link {
-  margin-top: 1.1rem;
-  padding: .65rem .8rem;
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-}
-.site-footer-brand .footer-contact-link small {
-  display: block;
-  margin-top: .15rem;
-  color: var(--muted);
-  font-size: .78rem;
-  font-weight: 500;
-}
 .site-footer .footer-column a {
   width: fit-content;
   max-width: 100%;
@@ -338,7 +324,7 @@ html[data-palette="forest"] {
   --ink: #172b21;
   --muted: #52665a;
   --blue: #176da5;
-  --aqua: #32865f;
+  --aqua: #28734a;
   --button-bg: #17628f;
   --lime: #d8edda;
   --forest: #162e25;
@@ -918,26 +904,24 @@ main :is(h2[id], section[id]) {
   .doc-toc a, .page-map a { font-size: 0.94rem; }
 }
 
-/* Navigation refinement (2026-11-04): use the GLab forest palette for visible
-   page contents markers in light mode; retain the high-contrast blue accent
-   already defined for dark mode. */
-html:not([data-theme="dark"]) .page-map {
-  border-inline-start-color: var(--forest-2);
+/* Page contents navigation uses semantic tokens so contrast follows OS theme. */
+.page-map {
+  border-inline-start-color: var(--aqua);
   background: color-mix(in srgb, var(--surface) 92%, var(--aqua) 8%);
 }
-html:not([data-theme="dark"]) .page-map-title {
-  color: var(--forest-2);
+.page-map-title {
+  color: var(--ink);
 }
-html:not([data-theme="dark"]) .page-map a {
-  color: var(--forest-2);
+.page-map a {
+  color: var(--blue);
 }
-html:not([data-theme="dark"]) .page-map a::before {
+.page-map a::before {
   color: var(--aqua);
 }
-html:not([data-theme="dark"]) .page-map a:hover,
-html:not([data-theme="dark"]) .page-map a:focus-visible,
-html:not([data-theme="dark"]) .page-map a[aria-current="location"] {
-  color: var(--forest);
+.page-map a:hover,
+.page-map a:focus-visible,
+.page-map a[aria-current="location"] {
+  color: var(--ink);
 }
 
 /* Founder statement: a restrained green highlight that follows the site theme. */
@@ -1267,7 +1251,7 @@ html.glab-loader-fallback-active body {
 }
 
 
-/* Homepage identity card: nature-led, engineering-focused brand presentation. */
+/* Homepage identity card: forest-led, engineering-focused brand presentation. */
 body#top .profile-hero .hero-copy {
   grid-column: 1 / -1;
   width: 100%;
@@ -1297,14 +1281,11 @@ body#top .home-identity-copy {
   position: relative;
   z-index: 1;
 }
-body#top .home-identity-card .hero-kicker {
-  margin: 0 0 clamp(.8rem, 2vw, 1.4rem);
-}
 body#top .home-identity-title {
   width: fit-content;
   max-width: 100%;
   margin: 0;
-  overflow: hidden;
+  overflow: visible;
   white-space: nowrap;
   font-family: Newsreader, Georgia, serif;
   font-size: clamp(2.2rem, 5.4vw, 5.6rem);
@@ -1313,7 +1294,8 @@ body#top .home-identity-title {
   letter-spacing: -.055em;
   color: var(--ink);
 }
-body#top .home-identity-title.is-typing::after {
+body#top .home-identity-title.is-typing::after,
+body#top .home-identity-title.is-typed::after {
   content: "";
   display: inline-block;
   width: 2px;
@@ -1321,7 +1303,7 @@ body#top .home-identity-title.is-typing::after {
   margin-left: .12em;
   vertical-align: -.02em;
   background: var(--aqua);
-  animation: glab-identity-caret 720ms steps(2, end) 3;
+  animation: glab-identity-caret 950ms steps(2, end) infinite;
 }
 body#top .home-identity-card .hero-roles {
   display: flex;
@@ -1333,35 +1315,56 @@ body#top .home-identity-card .hero-roles {
   font-size: clamp(.9rem, 1.2vw, 1.05rem);
   letter-spacing: .025em;
 }
-body#top .home-identity-card .hero-roles strong {
-  color: color-mix(in srgb, var(--aqua) 72%, var(--ink));
+body#top .home-identity-card .hero-roles strong,
+body#top .home-identity-card .home-role-word {
+  color: var(--blue);
   font-weight: 650;
 }
-body#top .home-identity-card .hero-roles i {
-  color: var(--lime);
+body#top .home-identity-card .hero-roles i,
+body#top .home-identity-card .home-role-separator {
+  color: var(--aqua);
   font-style: normal;
 }
+body#top .home-identity-card .home-role-word {
+  opacity: 1;
+  transform: none;
+  animation: glab-role-drop 780ms cubic-bezier(.18,.82,.22,1.08) both;
+}
+body#top .home-identity-card .home-role-separator {
+  opacity: 1;
+  transform: none;
+  animation: glab-role-drop 640ms cubic-bezier(.18,.82,.22,1.08) both;
+}
+body#top .home-identity-card [data-role-order="1"] { animation-delay: 1.25s; }
+body#top .home-identity-card [data-role-order="2"] { animation-delay: 1.55s; }
+body#top .home-identity-card [data-role-order="3"] { animation-delay: 1.85s; }
 body#top .home-identity-symbol {
   position: relative;
   display: grid;
   place-items: center;
+  width: 100%;
+  max-width: 15rem;
   min-width: 0;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--lime) 15%, transparent), transparent 70%);
+  justify-self: center;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
-body#top .home-identity-symbol::before,
-body#top .home-identity-symbol::after {
+body#top .home-identity-symbol::before {
   content: "";
   position: absolute;
-  inset: 7%;
-  border: 1px solid color-mix(in srgb, var(--aqua) 26%, transparent);
+  inset: 12%;
+  border: 0;
   border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--aqua) 22%, transparent), color-mix(in srgb, var(--lime) 12%, transparent) 42%, transparent 72%);
+  filter: blur(18px);
+  opacity: .5;
   pointer-events: none;
+  animation: glab-symbol-glow 3.2s ease-in-out 1.2s infinite;
 }
 body#top .home-identity-symbol::after {
-  inset: 17%;
-  border-color: color-mix(in srgb, var(--lime) 32%, transparent);
+  content: none;
 }
 body#top .home-identity-symbol img {
   position: relative;
@@ -1370,8 +1373,11 @@ body#top .home-identity-symbol img {
   width: min(78%, 13rem);
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 24px rgb(0 0 0 / .18));
-  animation: glab-identity-float 7s ease-in-out 900ms infinite;
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--ink) 18%, transparent));
+  transform-origin: center;
+  animation: glab-logo-heartbeat 3.2s ease-in-out 1.2s infinite;
 }
 @keyframes glab-identity-enter {
   from { opacity: 0; transform: translateY(16px); }
@@ -1381,33 +1387,54 @@ body#top .home-identity-symbol img {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
-@keyframes glab-identity-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+@keyframes glab-role-drop {
+  from { opacity: 0; transform: translateY(-2.2rem) rotate(-2deg); }
+  72% { opacity: 1; transform: translateY(.18rem) rotate(.35deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes glab-logo-heartbeat {
+  0%, 8%, 18%, 100% { transform: scale(1); }
+  12% { transform: scale(1.055); }
+  24% { transform: scale(1.035); }
+  32% { transform: scale(1); }
+}
+@keyframes glab-symbol-glow {
+  0%, 8%, 18%, 100% { opacity: .42; transform: scale(.96); }
+  12% { opacity: .82; transform: scale(1.04); }
+  24% { opacity: .65; transform: scale(1.015); }
+  32% { opacity: .42; transform: scale(.96); }
 }
 @media (max-width: 640px) {
   body#top .home-identity-card {
-    grid-template-columns: minmax(0, 1fr) minmax(4.8rem, 6.4rem);
+    grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 17vw, 6.4rem);
     gap: .65rem;
     padding: 1.1rem;
   }
-  body#top .home-identity-card .hero-kicker {
-    max-width: 30ch;
-    font-size: .62rem;
-  }
   body#top .home-identity-title {
-    font-size: clamp(1.8rem, 7.2vw, 2.8rem);
+    font-size: clamp(1.3rem, 6.2vw, 2.4rem);
     letter-spacing: -.06em;
   }
   body#top .home-identity-card .hero-roles {
     gap: .2rem .35rem;
     font-size: .78rem;
   }
+  body#top .home-identity-symbol {
+    max-width: 6.4rem;
+  }
+  body#top .home-identity-symbol img {
+    width: 90%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   body#top .home-identity-card,
+  body#top .home-identity-symbol::before,
   body#top .home-identity-symbol img,
-  body#top .home-identity-title.is-typing::after {
+  body#top .home-identity-title.is-typing::after,
+  body#top .home-identity-title.is-typed::after,
+  body#top .home-identity-card .home-role-word,
+  body#top .home-identity-card .home-role-separator {
     animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 }

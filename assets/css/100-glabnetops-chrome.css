@@ -257,13 +257,13 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Footer: GLabNetOps dark-forest / light-paper treatment with enterprise content. */
+/* Footer surfaces follow the same light/dark system theme as the page. */
 .site-footer {
-  --glab-footer-bg: #0d1c15;
-  --glab-footer-ink: #edf2ec;
-  --glab-footer-muted: #c2cec5;
-  --glab-footer-link: #f1a17e;
-  --glab-footer-line: rgb(237 242 236 / 20%);
+  --glab-footer-bg: var(--surface-2);
+  --glab-footer-ink: var(--ink);
+  --glab-footer-muted: var(--muted);
+  --glab-footer-link: var(--blue);
+  --glab-footer-line: var(--line);
   width: min(calc(100% - 2rem), 82rem);
   max-width: 82rem;
   margin: clamp(3.5rem, 7vw, 6rem) auto 0;
@@ -271,24 +271,7 @@
   border-radius: 1.4rem 1.4rem 0 0;
   background: var(--glab-footer-bg);
   color: var(--glab-footer-ink);
-  box-shadow: 0 -10px 40px rgb(10 35 35 / 5%);
-}
-html[data-theme="dark"] .site-footer,
-html[data-theme="midnight"] .site-footer {
-  --glab-footer-bg: #f6f3ec;
-  --glab-footer-ink: #102019;
-  --glab-footer-muted: #56625b;
-  --glab-footer-link: #a94321;
-  --glab-footer-line: rgb(16 32 25 / 18%);
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .site-footer {
-    --glab-footer-bg: #f6f3ec;
-    --glab-footer-ink: #102019;
-    --glab-footer-muted: #56625b;
-    --glab-footer-link: #a94321;
-    --glab-footer-line: rgb(16 32 25 / 18%);
-  }
+  box-shadow: 0 -10px 40px color-mix(in srgb, var(--ink) 5%, transparent);
 }
 .site-footer-inner {
   width: 100%;
@@ -369,85 +352,6 @@ html[data-theme="midnight"] .site-footer {
 }
 .site-footer-brand .footer-small {
   font-size: .76rem;
-}
-.site-footer .footer-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  max-width: 100%;
-  padding: .6rem .8rem;
-  border: 1px solid var(--glab-footer-line);
-  border-radius: 999px;
-  color: var(--glab-footer-ink);
-  background: color-mix(in srgb, var(--glab-footer-ink) 5%, transparent);
-  text-decoration: none;
-}
-.footer-contact-icon {
-  display: grid;
-  flex: 0 0 1.9rem;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--glab-footer-link) 16%, transparent);
-  color: var(--glab-footer-link);
-  font-weight: 800;
-}
-.site-footer .footer-contact-link > span:last-child {
-  display: grid;
-  gap: .08rem;
-}
-.site-footer .footer-contact-link strong {
-  color: inherit;
-  font-size: .78rem;
-}
-.site-footer .footer-contact-link small {
-  color: var(--glab-footer-muted);
-  font-size: .72rem;
-}
-.site-footer .footer-contact-link:hover {
-  border-color: color-mix(in srgb, var(--glab-footer-link) 55%, var(--glab-footer-line));
-  text-decoration: none;
-}
-.footer-verification-label {
-  margin-top: .35rem;
-  color: var(--glab-footer-muted);
-  font: 750 .65rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.site-footer .udyam-verification-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  width: fit-content;
-  max-width: 100%;
-  padding: .45rem .65rem .45rem .45rem;
-  border: 1px solid var(--glab-footer-line);
-  border-radius: .85rem;
-  color: var(--glab-footer-ink);
-  background: color-mix(in srgb, var(--glab-footer-ink) 5%, transparent);
-  text-decoration: none;
-}
-.site-footer .udyam-verification-link img {
-  display: block;
-  width: 5rem;
-  height: 5rem;
-  object-fit: contain;
-  border-radius: .35rem;
-  background: #fff;
-}
-.site-footer .udyam-verification-link span {
-  display: grid;
-  gap: .2rem;
-}
-.site-footer .udyam-verification-link strong {
-  color: inherit;
-  font-size: .8rem;
-}
-.site-footer .udyam-verification-link small {
-  color: var(--glab-footer-muted);
-  font-size: .72rem;
 }
 .site-footer .footer-column {
   display: grid;
@@ -615,80 +519,20 @@ html[data-theme="midnight"] .site-footer {
 }
 
 
-/* Inverse-colour navigation chrome. The body retains its own light/dark theme;
-   the header and contained menu deliberately use the opposite surface. */
+/* Shared header and menu use the active page tokens, including OS dark mode. */
 :root {
-  --glab-chrome-bg: #0d1c15;
-  --glab-chrome-surface: #183528;
-  --glab-chrome-ink: #edf2ec;
-  --glab-chrome-muted: #c2cec5;
-  --glab-chrome-line: rgb(237 242 236 / 22%);
-  --glab-chrome-accent: #c9e7a2;
+  --glab-chrome-bg: var(--surface);
+  --glab-chrome-surface: var(--surface-2);
+  --glab-chrome-ink: var(--ink);
+  --glab-chrome-muted: var(--muted);
+  --glab-chrome-line: var(--line);
+  --glab-chrome-accent: var(--aqua);
 }
-html[data-theme="dark"] {
-  --glab-chrome-bg: #f6f3ec;
-  --glab-chrome-surface: #e9e4d9;
-  --glab-chrome-ink: #102019;
-  --glab-chrome-muted: #56625b;
-  --glab-chrome-line: rgb(16 32 25 / 18%);
-  --glab-chrome-accent: #a94321;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) {
-    --glab-chrome-bg: #f6f3ec;
-    --glab-chrome-surface: #e9e4d9;
-    --glab-chrome-ink: #102019;
-    --glab-chrome-muted: #56625b;
-    --glab-chrome-line: rgb(16 32 25 / 18%);
-    --glab-chrome-accent: #a94321;
-  }
-}
-html .site-header {
-  border-color: var(--glab-chrome-line);
-  background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
-  color: var(--glab-chrome-ink);
-}
-/* Keep the floating header's theme unchanged when the sticky scroll state activates.
-   The editorial layout has its own scroll-state surface rule; this shared chrome
-   declaration deliberately wins so light page surfaces never wash out the header. */
+html .site-header,
 html .site-header.is-scrolled {
   border-color: var(--glab-chrome-line);
   background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
   color: var(--glab-chrome-ink);
-}
-
-/* Resolve legacy page-level .site-header background rules explicitly for each theme.
-   Both the resting and scrolled states use one chrome surface, independent of --bg/--surface. */
-html[data-theme="dark"] .site-header,
-html[data-theme="dark"] .site-header.is-scrolled,
-html[data-theme="light"] .site-header,
-html[data-theme="light"] .site-header.is-scrolled {
-  border-color: var(--glab-chrome-line);
-  background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
-  color: var(--glab-chrome-ink);
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .site-header,
-  html:not([data-theme]) .site-header.is-scrolled {
-    border-color: var(--glab-chrome-line);
-    background: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent);
-    color: var(--glab-chrome-ink);
-  }
-}
-
-/* Keep the inverse chrome surface authoritative before and after sticky-state changes.
-   Explicit priority prevents earlier editorial header surfaces from reappearing in dark mode. */
-html[data-theme="dark"] body .site-header,
-html[data-theme="dark"] body .site-header.is-scrolled,
-html[data-theme="light"] body .site-header,
-html[data-theme="light"] body .site-header.is-scrolled {
-  background-color: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent) !important;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) body .site-header,
-  html:not([data-theme]) body .site-header.is-scrolled {
-    background-color: color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent) !important;
-  }
 }
 .site-header .brand,
 .site-header .brand-label,

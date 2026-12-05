@@ -191,6 +191,79 @@ def run_tests():
             except PlaywrightTimeoutError:
                 fail(errors, "Home page: enterprise identity or introduction did not render from site configuration")
 
+            # The identity card must retain its full title, falling pillar sequence and borderless heartbeat logo.
+            try:
+                page.wait_for_function(
+                    """() => {
+                      const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
+                      return words.length === 3 && words.every(node => getComputedStyle(node).animationName.includes('glab-role-drop'));
+                    }""",
+                    timeout=5000,
+                )
+                identity = page.evaluate("""() => {
+                  const title = document.querySelector('.home-identity-title');
+                  const symbol = document.querySelector('.home-identity-symbol');
+                  const logo = symbol?.querySelector('img');
+                  const before = getComputedStyle(symbol, '::before');
+                  const after = getComputedStyle(symbol, '::after');
+                  const cursor = getComputedStyle(title, '::after');
+                  const logoStyle = getComputedStyle(logo);
+                  const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
+                  const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
+                  return {
+                    kickerCount: document.querySelectorAll('.home-identity-card .hero-kicker').length,
+                    title: title?.textContent.trim(),
+                    titleComplete: title?.dataset.typingComplete === 'true',
+                    cursorAnimation: cursor.animationName,
+                    cursorIterations: cursor.animationIterationCount,
+                    logoAnimation: logoStyle.animationName,
+                    logoBorder: logoStyle.borderTopWidth,
+                    logoRadius: logoStyle.borderTopLeftRadius,
+                    symbolBorder: getComputedStyle(symbol).borderTopWidth,
+                    beforeBorder: before.borderTopWidth,
+                    glowAnimation: before.animationName,
+                    afterContent: after.content,
+                    roleCount: words.length,
+                    roleNames: words.map(node => node.textContent.trim()),
+                    roleAnimations: words.map(node => getComputedStyle(node).animationName),
+                    roleDelays: words.map(node => getComputedStyle(node).animationDelay),
+                    separatorCount: roleSeparators.length,
+                  };
+                }""")
+                if identity["kickerCount"]:
+                    fail(errors, "Home identity: redundant enterprise descriptor kicker should not be displayed")
+                if identity["title"] != "GLab Enterprise" or not identity["titleComplete"]:
+                    fail(errors, f"Home identity: title typing did not complete correctly: {identity}")
+                if identity["cursorAnimation"] != "glab-identity-caret" or identity["cursorIterations"] != "infinite":
+                    fail(errors, f"Home identity: title cursor is not continuously blinking: {identity}")
+                if identity["logoAnimation"] != "glab-logo-heartbeat" or identity["glowAnimation"] != "glab-symbol-glow":
+                    fail(errors, f"Home identity: logo heartbeat or glow effect is missing: {identity}")
+                if identity["logoBorder"] != "0px" or identity["logoRadius"] != "0px" or identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
+                    fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
+                if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleAnimations"] != ["glab-role-drop"] * 3 or identity["roleDelays"] != ["1.25s", "1.55s", "1.85s"] or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: pillar words are not staggered in the approved order: {identity}")
+                page.set_viewport_size({"width": 320, "height": 780})
+                narrow_identity = page.locator(".home-identity-card").evaluate("""card => {
+                  const title = card.querySelector('.home-identity-title');
+                  const symbol = card.querySelector('.home-identity-symbol');
+                  const rect = card.getBoundingClientRect();
+                  const titleRect = title.getBoundingClientRect();
+                  const symbolRect = symbol.getBoundingClientRect();
+                  return {
+                    cardWidth: rect.width,
+                    cardScrollWidth: card.scrollWidth,
+                    titleRight: titleRect.right,
+                    symbolLeft: symbolRect.left,
+                    symbolWidth: symbolRect.width,
+                    viewportWidth: innerWidth,
+                  };
+                }""")
+                if narrow_identity["cardScrollWidth"] > narrow_identity["cardWidth"] + 1 or narrow_identity["titleRight"] > narrow_identity["symbolLeft"] + 2 or narrow_identity["symbolWidth"] < 40:
+                    fail(errors, f"Home identity: title and logo do not fit a narrow phone viewport: {narrow_identity}")
+                page.set_viewport_size({"width": 1280, "height": 900})
+            except Exception as exc:
+                fail(errors, f"Home identity animation and responsive check failed: {type(exc).__name__}: {exc}")
+
             # Shared navigation must expose the three pillars and main destinations.
             expected_navigation = ["Nature", "Technology", "Innovation", "Projects", "About", "Services", "Contact", "Business & Support"]
             for selector in ("nav.nav", "[data-mobile-menu] nav"):
@@ -226,10 +299,30 @@ def run_tests():
                           const probe = document.createElement('div');
                           probe.style.backgroundColor = 'color-mix(in srgb, var(--glab-chrome-bg) 94%, transparent)';
                           document.body.append(probe);
-                          const expected = getComputedStyle(probe).backgroundColor;
-                          const actual = getComputedStyle(header).backgroundColor;
+                          const expectedHeader = getComputedStyle(probe).backgroundColor;
+                          probe.style.backgroundColor = 'var(--surface)';
+                          const expectedSurface = getComputedStyle(probe).backgroundColor;
+                          probe.style.backgroundColor = 'var(--surface-2)';
+                          const expectedSurface2 = getComputedStyle(probe).backgroundColor;
+                          probe.style.color = 'var(--ink)';
+                          const expectedInk = getComputedStyle(probe).color;
+                          probe.style.color = 'var(--blue)';
+                          const expectedBlue = getComputedStyle(probe).color;
+                          const actualHeader = getComputedStyle(header).backgroundColor;
+                          const menu = document.querySelector('.mobile-menu');
+                          const footer = document.querySelector('footer.site-footer');
+                          const pageMap = document.querySelector('.page-map');
+                          const menuStyle = getComputedStyle(menu);
+                          const footerStyle = getComputedStyle(footer);
+                          const mapLink = pageMap?.querySelector('a');
+                          const mapLinkColor = mapLink ? getComputedStyle(mapLink).color : '';
                           probe.remove();
-                          return actual === expected;
+                          return actualHeader === expectedHeader
+                            && menuStyle.backgroundColor === expectedSurface
+                            && menuStyle.color === expectedInk
+                            && footerStyle.backgroundColor === expectedSurface2
+                            && footerStyle.color === expectedInk
+                            && mapLinkColor === expectedBlue;
                         }""",
                         arg=theme,
                         timeout=5000,
@@ -518,9 +611,15 @@ def run_tests():
                 }""")
                 if auto_dark["tokens"] != explicit_dark:
                     fail(errors, "System dark mode does not match the app's explicit dark palette")
-                page.evaluate("document.documentElement.removeAttribute('data-theme')")
+                # A device-theme change must also clear any temporary manual toggle override.
+                page.evaluate("document.documentElement.dataset.theme = 'light'")
                 page.emulate_media(color_scheme="light")
-                auto_light = page.evaluate("""() => ({theme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()})""")
+                page.wait_for_function("!document.documentElement.hasAttribute('data-theme')", timeout=3000)
+                auto_light = page.evaluate("""() => ({
+                  theme: document.documentElement.getAttribute('data-theme'),
+                  bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),
+                  footer: getComputedStyle(document.querySelector('footer.site-footer')).backgroundColor,
+                })""")
                 if auto_light["theme"] is not None or auto_light["bg"] == auto_dark["tokens"]["--bg"]:
                     fail(errors, "System theme: light preference did not restore the app's light palette automatically")
             except Exception as exc:
