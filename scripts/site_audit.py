@@ -112,6 +112,8 @@ for page in html_files:
                 fail(f'{rel}: footer missing required enterprise identity element: {required}')
         if re.search(r"Udyam|udyam-verification|udyamregistration", footer_html, re.I):
             fail(f'{rel}: Udyam verification must not appear in the shared footer')
+        if re.search(r"WhatsApp|wa\.me|60098\s*75232|footer-contact-link", footer_html, re.I):
+            fail(f'{rel}: WhatsApp contact details must not appear in the shared footer')
         outside_footer = text[:footer_match.start()] + text[footer_match.end():]
         if rel == "business/index.html":
             main_match = re.search(r"<main\b[^>]*>[\s\S]*?</main>", text, re.I)

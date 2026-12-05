@@ -290,8 +290,8 @@ def run_tests():
             footer_groups = page.locator("footer.site-footer nav.footer-column")
             if footer_groups.count() != 3:
                 fail(errors, f"Footer: expected three grouped link columns, found {footer_groups.count()}")
-            if page.locator("footer.site-footer .footer-contact-link").count() != 1:
-                fail(errors, "Footer: missing the GLab business contact block")
+            if page.locator("footer.site-footer .footer-contact-link, footer.site-footer a[href*='wa.me'], footer.site-footer a:has-text('WhatsApp')").count():
+                fail(errors, "Footer: WhatsApp contact must be absent from the shared footer")
             if page.locator("footer.site-footer .udyam-verification-link, footer.site-footer img[src*='udyam-verification']").count():
                 fail(errors, "Footer: Udyam verification must be removed from the shared footer")
             if page.locator("footer.site-footer .site-footer-bottom nav[aria-label='Legal policies'] a").count() < 2:
