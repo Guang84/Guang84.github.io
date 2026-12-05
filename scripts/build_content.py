@@ -452,6 +452,14 @@ def sync_theme_bootstrap() -> list[str]:
         r'\s*\}\s*catch\s*\(e\)\s*\{\}\s*\}\)\(\);\s*</script>',
         re.I,
     )
+    font_size_bootstrap_pattern = re.compile(
+        r'<script>\s*\(function\s*\(\)\s*\{\s*try\s*\{'
+        r'\s*var\s+s\s*=\s*localStorage\.getItem\("glab-font-size"\);'
+        r'\s*if\s*\(\["small",\s*"medium",\s*"large"\]\.includes\(s\)\)'
+        r'\s*document\.documentElement\.dataset\.fontSize\s*=\s*s;'
+        r'\s*\}\s*catch\s*\(e\)\s*\{\}\s*\}\)\(\);\s*</script>',
+        re.I,
+    )
     replacement = '''<script>
       (function () {
         try {
@@ -476,6 +484,8 @@ def sync_theme_bootstrap() -> list[str]:
         if count == 0:
             if re.search(r'localStorage\.getItem\(["\']glab-theme["\']\)', source):
                 errors.append(f"{public_path}: unsupported saved-theme bootstrap; expected the canonical theme bootstrap")
+            elif font_size_bootstrap_pattern.search(source):
+                matched += 1
             continue
         matched += 1
         if updated != source:
