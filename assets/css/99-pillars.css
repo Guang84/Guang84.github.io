@@ -1,7 +1,7 @@
 /* GLab pillar pages and enterprise navigation */
 .pillar-overview { width: min(var(--max), calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 2rem 0 3rem; }
 .pillar-overview-grid, .pillar-value-grid, .pillar-content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.pillar-overview-card, .pillar-value-card, .pillar-content-card { display: flex; flex-direction: column; gap: .65rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); color: var(--text); text-decoration: none; }
+.pillar-overview-card, .pillar-value-card, .pillar-content-card { display: flex; flex-direction: column; gap: .65rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); color: var(--ink); text-decoration: none; }
 .pillar-overview-card { min-height: 14rem; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .pillar-overview-card:hover, .pillar-content-card:hover { transform: translateY(-2px); border-color: var(--accent, var(--clay)); box-shadow: var(--shadow); }
 .pillar-overview-card h3, .pillar-value-card h3, .pillar-content-card h3, .pillar-content-card h4 { margin: 0; }
