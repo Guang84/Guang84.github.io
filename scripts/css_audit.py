@@ -226,6 +226,10 @@ def main() -> int:
         try:
             source = strip_comments(path.read_text(encoding="utf-8"))
             rows = collect_rules(source)
+            if re.search(r"\\b(?:color|border-color|background-color)\\s*:\\s*var\\(\\s*--text\\s*\\)", source, re.I):
+                errors.append(f"{path.relative_to(ROOT)}: --text is a typography scale token, not a colour; use --ink or --muted")
+            if re.search(r"""html\\s*:not\\(\\s*\\[\\s*data-theme\\s*=\\s*["']dark["']\\s*\\]\\s*\\)\\s*\\.page-map""", source, re.I):
+                errors.append(f"{path.relative_to(ROOT)}: light-mode-only page-map selector also matches system dark mode")
         except (OSError, ValueError) as error:
             parse_errors.append(f"{path.relative_to(ROOT)}: {error}")
             continue
@@ -253,6 +257,23 @@ def main() -> int:
             if len(owners) > 1:
                 repeated_properties.append((selector, property_name, sorted(owners)))
 
+    chrome_path = CSS_DIR / "100-glabnetops-chrome.css"
+    if chrome_path.is_file():
+        chrome_source = strip_comments(chrome_path.read_text(encoding="utf-8"))
+        for declaration in (
+            "--glab-chrome-bg: var(--surface);",
+            "--glab-chrome-surface: var(--surface-2);",
+            "--glab-chrome-ink: var(--ink);",
+            "--glab-footer-bg: var(--surface-2);",
+            "--glab-footer-ink: var(--ink);",
+        ):
+            if declaration not in chrome_source:
+                errors.append(f"100-glabnetops-chrome.css: shared chrome is not bound to the active theme tokens ({declaration})")
+        if re.search(r"html\\[data-theme\\s*=\\s*[\"']dark[\"']\\]\\s*\\.site-footer|html\\s*:not\\(\\[data-theme\\]\\)\\s*\\.site-footer", chrome_source):
+            errors.append("100-glabnetops-chrome.css: footer must not invert its colours when the OS theme changes")
+    else:
+        errors.append("Missing shared theme stylesheet: assets/css/100-glabnetops-chrome.css")
+
     print(
         f"CSS architecture audit: {len(css_files)} files, {len(imported)} imported modules, "
         f"{total_rules} rules, {important_count} !important declarations."
@@ -270,6 +291,7 @@ def main() -> int:
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
         return 1
+    print("Theme-token checks passed for readable text, page map, shared header, menu and footer.")
     print("CSS audit completed (overlaps are informational; no CSS was rewritten).")
     return 0
 
