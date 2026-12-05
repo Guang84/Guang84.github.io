@@ -604,9 +604,15 @@ def run_tests():
                 }""")
                 if auto_dark["tokens"] != explicit_dark:
                     fail(errors, "System dark mode does not match the app's explicit dark palette")
-                page.evaluate("document.documentElement.removeAttribute('data-theme')")
+                # A device-theme change must also clear any temporary manual toggle override.
+                page.evaluate("document.documentElement.dataset.theme = 'light'")
                 page.emulate_media(color_scheme="light")
-                auto_light = page.evaluate("""() => ({theme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()})""")
+                page.wait_for_function("!document.documentElement.hasAttribute('data-theme')", timeout=3000)
+                auto_light = page.evaluate("""() => ({
+                  theme: document.documentElement.getAttribute('data-theme'),
+                  bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),
+                  footer: getComputedStyle(document.querySelector('footer.site-footer')).backgroundColor,
+                })""")
                 if auto_light["theme"] is not None or auto_light["bg"] == auto_dark["tokens"]["--bg"]:
                     fail(errors, "System theme: light preference did not restore the app's light palette automatically")
             except Exception as exc:
