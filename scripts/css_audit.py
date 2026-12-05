@@ -269,7 +269,7 @@ def main() -> int:
         ):
             if declaration not in chrome_source:
                 errors.append(f"100-glabnetops-chrome.css: shared chrome is not bound to the active theme tokens ({declaration})")
-        if re.search(r"html\\[data-theme\\s*=\\s*[\"']dark[\"']\\]\\s*\\.site-footer|html\\s*:not\\(\\[data-theme\\]\\)\\s*\\.site-footer", chrome_source):
+        if re.search(r"""html\[data-theme\s*=\s*["']dark["']\]\s*\.site-footer|html\s*:not\(\[data-theme\]\)\s*\.site-footer""", chrome_source):
             errors.append("100-glabnetops-chrome.css: footer must not invert its colours when the OS theme changes")
     else:
         errors.append("Missing shared theme stylesheet: assets/css/100-glabnetops-chrome.css")
