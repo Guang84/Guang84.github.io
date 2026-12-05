@@ -42,9 +42,12 @@ function updateThemeButton(button, theme) {
 
 export function initPreferences() {
   const root = document.documentElement;
-  // GLab uses one forest palette. Light/dark changes contrast, not the brand palette.
+  // Keep GLab's forest accent palette while allowing surfaces and text to follow
+  // the operating system's light/dark preference.
   root.dataset.palette = "forest";
   setPref("glab-palette", "forest");
+  root.removeAttribute("data-theme");
+  setPref("glab-theme", "system");
 
   const storedSize = getPref("glab-font-size", "medium");
   applySize(root, storedSize);
@@ -64,22 +67,22 @@ export function initPreferences() {
   const themeButton = document.querySelector("[data-theme-toggle]");
   if (!themeButton) return;
 
-  const storedTheme = getPref("glab-theme", "");
-  if (storedTheme === "dark" || storedTheme === "light")
-    root.dataset.theme = storedTheme;
   updateThemeButton(themeButton, effectiveTheme(root));
 
+  // The device theme is the default and persistent source of truth. The button
+  // provides a temporary per-page override; a device theme change resets it.
   themeButton.addEventListener("click", () => {
     const current = effectiveTheme(root);
     const next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
-    setPref("glab-theme", next);
     updateThemeButton(themeButton, next);
   });
 
   const media = matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener?.("change", () => {
-    if (!root.dataset.theme)
-      updateThemeButton(themeButton, effectiveTheme(root));
-  });
+  const restoreSystemTheme = () => {
+    root.removeAttribute("data-theme");
+    updateThemeButton(themeButton, effectiveTheme(root));
+  };
+  media.addEventListener?.("change", restoreSystemTheme);
+  media.addListener?.(restoreSystemTheme);
 }
