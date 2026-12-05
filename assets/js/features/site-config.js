@@ -38,7 +38,31 @@ function renderImportantLinks(links = []) {
 
 function renderProfile(profile = {}) {
   const heading = document.querySelector("[data-site-greeting]");
-  if (heading && profile.greeting) heading.textContent = profile.greeting;
+  if (heading && profile.greeting) {
+    const greeting = String(profile.greeting);
+    heading.setAttribute("aria-label", greeting);
+    heading.dataset.typingComplete = "false";
+    heading.classList.remove("is-typing");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heading.textContent = greeting;
+      heading.dataset.typingComplete = "true";
+    } else {
+      heading.textContent = "";
+      heading.classList.add("is-typing");
+      let position = 0;
+      const typeNext = () => {
+        position += 1;
+        heading.textContent = greeting.slice(0, position);
+        if (position < greeting.length) {
+          window.setTimeout(typeNext, 62);
+        } else {
+          heading.classList.remove("is-typing");
+          heading.dataset.typingComplete = "true";
+        }
+      };
+      window.setTimeout(typeNext, 140);
+    }
+  }
 
   const roles = document.querySelector("[data-site-roles]");
   if (roles && Array.isArray(profile.roles)) {

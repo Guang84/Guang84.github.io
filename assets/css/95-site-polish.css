@@ -1265,3 +1265,149 @@ html.glab-loader-fallback-active body {
 @media print {
   .site-footer-founder-card { background: #edf5f3; }
 }
+
+
+/* Homepage identity card: nature-led, engineering-focused brand presentation. */
+body#top .profile-hero .hero-copy {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: var(--max);
+}
+body#top .home-identity-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 15rem);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  width: 100%;
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+  padding: clamp(1.35rem, 3.4vw, 3rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--lime) 25%, var(--line));
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background:
+    radial-gradient(circle at 82% 48%, color-mix(in srgb, var(--lime) 12%, transparent), transparent 34%),
+    linear-gradient(125deg, color-mix(in srgb, var(--surface-2) 92%, var(--lime) 8%), var(--surface));
+  box-shadow: var(--shadow);
+  animation: glab-identity-enter 760ms cubic-bezier(.2,.75,.25,1) both;
+}
+body#top .home-identity-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+body#top .home-identity-card .hero-kicker {
+  margin: 0 0 clamp(.8rem, 2vw, 1.4rem);
+}
+body#top .home-identity-title {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: Newsreader, Georgia, serif;
+  font-size: clamp(2.2rem, 5.4vw, 5.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  color: var(--ink);
+}
+body#top .home-identity-title.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .78em;
+  margin-left: .12em;
+  vertical-align: -.02em;
+  background: var(--aqua);
+  animation: glab-identity-caret 720ms steps(2, end) 3;
+}
+body#top .home-identity-card .hero-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .55rem;
+  margin: clamp(.8rem, 1.8vw, 1.2rem) 0 0;
+  color: var(--muted);
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  letter-spacing: .025em;
+}
+body#top .home-identity-card .hero-roles strong {
+  color: color-mix(in srgb, var(--aqua) 72%, var(--ink));
+  font-weight: 650;
+}
+body#top .home-identity-card .hero-roles i {
+  color: var(--lime);
+  font-style: normal;
+}
+body#top .home-identity-symbol {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lime) 15%, transparent), transparent 70%);
+}
+body#top .home-identity-symbol::before,
+body#top .home-identity-symbol::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px solid color-mix(in srgb, var(--aqua) 26%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body#top .home-identity-symbol::after {
+  inset: 17%;
+  border-color: color-mix(in srgb, var(--lime) 32%, transparent);
+}
+body#top .home-identity-symbol img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(78%, 13rem);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / .18));
+  animation: glab-identity-float 7s ease-in-out 900ms infinite;
+}
+@keyframes glab-identity-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glab-identity-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes glab-identity-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (max-width: 640px) {
+  body#top .home-identity-card {
+    grid-template-columns: minmax(0, 1fr) minmax(4.8rem, 6.4rem);
+    gap: .65rem;
+    padding: 1.1rem;
+  }
+  body#top .home-identity-card .hero-kicker {
+    max-width: 30ch;
+    font-size: .62rem;
+  }
+  body#top .home-identity-title {
+    font-size: clamp(1.8rem, 7.2vw, 2.8rem);
+    letter-spacing: -.06em;
+  }
+  body#top .home-identity-card .hero-roles {
+    gap: .2rem .35rem;
+    font-size: .78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body#top .home-identity-card,
+  body#top .home-identity-symbol img,
+  body#top .home-identity-title.is-typing::after {
+    animation: none !important;
+  }
+}
