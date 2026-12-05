@@ -442,14 +442,14 @@ def sync_shared_navigation() -> list[str]:
 def sync_theme_bootstrap() -> list[str]:
     """Keep the first paint on the OS theme instead of restoring stale manual theme choices."""
     bootstrap_pattern = re.compile(
-        r'<script>\\s*\\(function\\s*\\(\\)\\s*\\{\\s*try\\s*\\{'
-        r'\\s*var\\s+t\\s*=\\s*localStorage\\.getItem\\("glab-theme"\\),'
-        r'\\s*s\\s*=\\s*localStorage\\.getItem\\("glab-font-size"\\);'
-        r'\\s*if\\s*\\(t\\s*===\\s*"light"\\s*\\|\\|\\s*t\\s*===\\s*"dark"\\)'
-        r'\\s*document\\.documentElement\\.dataset\\.theme\\s*=\\s*t;'
-        r'\\s*if\\s*\\(\\["small",\\s*"medium",\\s*"large"\\]\\.includes\\(s\\)\\)'
-        r'\\s*document\\.documentElement\\.dataset\\.fontSize\\s*=\\s*s;'
-        r'\\s*\\}\\s*catch\\s*\\(e\\)\\s*\\{\\}\\s*\\}\\)\\(\\);\\s*</script>',
+        r'<script>\s*\(function\s*\(\)\s*\{\s*try\s*\{'
+        r'\s*var\s+t\s*=\s*localStorage\.getItem\("glab-theme"\),'
+        r'\s*s\s*=\s*localStorage\.getItem\("glab-font-size"\);'
+        r'\s*if\s*\(t\s*===\s*"light"\s*\|\|\s*t\s*===\s*"dark"\)'
+        r'\s*document\.documentElement\.dataset\.theme\s*=\s*t;'
+        r'\s*if\s*\(\["small",\s*"medium",\s*"large"\]\.includes\(s\)\)'
+        r'\s*document\.documentElement\.dataset\.fontSize\s*=\s*s;'
+        r'\s*\}\s*catch\s*\(e\)\s*\{\}\s*\}\)\(\);\s*</script>',
         re.I,
     )
     replacement = '''<script>
@@ -474,7 +474,7 @@ def sync_theme_bootstrap() -> list[str]:
         source = page.read_text(encoding="utf-8")
         updated, count = bootstrap_pattern.subn(lambda _: replacement, source, count=1)
         if count == 0:
-            if re.search(r'localStorage\\.getItem\\(["\\']glab-theme["\\']\\)', source):
+            if re.search(r'localStorage\.getItem\(["\']glab-theme["\']\)', source):
                 errors.append(f"{public_path}: unsupported saved-theme bootstrap; expected the canonical theme bootstrap")
             continue
         matched += 1
