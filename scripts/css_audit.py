@@ -226,9 +226,9 @@ def main() -> int:
         try:
             source = strip_comments(path.read_text(encoding="utf-8"))
             rows = collect_rules(source)
-            if re.search(r"\\b(?:color|border-color|background-color)\\s*:\\s*var\\(\\s*--text\\s*\\)", source, re.I):
+            if re.search(r"\b(?:color|border-color|background-color)\s*:\s*var\(\s*--text\s*\)", source, re.I):
                 errors.append(f"{path.relative_to(ROOT)}: --text is a typography scale token, not a colour; use --ink or --muted")
-            if re.search(r"""html\\s*:not\\(\\s*\\[\\s*data-theme\\s*=\\s*["']dark["']\\s*\\]\\s*\\)\\s*\\.page-map""", source, re.I):
+            if re.search(r"""html\s*:not\(\s*\[\s*data-theme\s*=\s*["']dark["']\s*\]\s*\)\s*\.page-map""", source, re.I):
                 errors.append(f"{path.relative_to(ROOT)}: light-mode-only page-map selector also matches system dark mode")
         except (OSError, ValueError) as error:
             parse_errors.append(f"{path.relative_to(ROOT)}: {error}")
