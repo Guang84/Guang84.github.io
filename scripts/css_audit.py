@@ -274,6 +274,38 @@ def main() -> int:
     else:
         errors.append("Missing shared theme stylesheet: assets/css/100-glabnetops-chrome.css")
 
+    # Functional modules keep mobile-menu rules and reusable motion definitions isolated.
+    module_expectations = {
+        "menu.css": (".mobile-menu.glab-menu-panel", ".glab-menu-intro", ".menu-backdrop", ".menu-toggle"),
+        "animations.css": ("@keyframes wave-hello", "@keyframes orbit-spin", "@keyframes glab-menu-enter", ".reveal-ready"),
+    }
+    module_paths = {}
+    for filename, required_content in module_expectations.items():
+        module_path = CSS_DIR / filename
+        module_paths[filename] = module_path.resolve()
+        if not module_path.is_file():
+            errors.append(f"Missing functional stylesheet: assets/css/{filename}")
+            continue
+        if module_path.resolve() not in imported:
+            errors.append(f"assets/css/main.css must import {filename}")
+        module_source = strip_comments(module_path.read_text(encoding="utf-8"))
+        for required in required_content:
+            if required not in module_source:
+                errors.append(f"assets/css/{filename}: missing expected module rule: {required}")
+
+    if all(name in module_paths for name in ("menu.css", "animations.css")):
+        if module_paths["menu.css"] in imported and module_paths["animations.css"] in imported:
+            if imported.index(module_paths["menu.css"]) > imported.index(module_paths["animations.css"]):
+                errors.append("main.css must load menu.css before animations.css")
+
+    legacy_menu_markers = (".mobile-menu", ".menu-toggle", ".menu-backdrop", ".glab-menu", "html.menu-open")
+    for filename in ("30-navigation.css", "46-refresh.css", "70-responsive.css", "75-editorial.css", "100-glabnetops-chrome.css"):
+        legacy_path = CSS_DIR / filename
+        if legacy_path.is_file():
+            legacy_source = strip_comments(legacy_path.read_text(encoding="utf-8"))
+            if any(marker in legacy_source for marker in legacy_menu_markers):
+                errors.append(f"{filename}: menu component rules belong in menu.css")
+
     print(
         f"CSS architecture audit: {len(css_files)} files, {len(imported)} imported modules, "
         f"{total_rules} rules, {important_count} !important declarations."
