@@ -229,6 +229,7 @@ def run_tests():
                   const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
                   const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
                   return {
+                    cardOverflow: getComputedStyle(document.querySelector('.home-identity-card')).overflow,
                     kickerCount: document.querySelectorAll('.home-identity-card .hero-kicker').length,
                     title: title?.textContent.trim(),
                     titleComplete: title?.dataset.typingComplete === 'true',
@@ -245,6 +246,7 @@ def run_tests():
                     roleNames: words.map(node => node.getAttribute('aria-label') || node.textContent.trim()),
                     roleLetterCounts: words.map(node => node.querySelectorAll('.home-role-letter').length),
                     roleLetterAnimations: letters.map(node => getComputedStyle(node).animationName),
+                    roleLetterDurations: letters.map(node => getComputedStyle(node).animationDuration),
                     roleLetterIterations: letters.map(node => getComputedStyle(node).animationIterationCount),
                     roleLetterDelays: letters.map(node => getComputedStyle(node).animationDelay),
                     separatorCount: roleSeparators.length,
@@ -260,11 +262,13 @@ def run_tests():
                     fail(errors, f"Home identity: logo heartbeat or glow effect is missing: {identity}")
                 if identity["logoBorder"] != "0px" or identity["logoRadius"] != "0px" or identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
                     fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
-                if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleLetterCounts"] != [6, 10, 10] or len(identity["roleLetterAnimations"]) != 26 or any(
+                if identity["cardOverflow"] != "visible" or identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleLetterCounts"] != [6, 10, 10] or len(identity["roleLetterAnimations"]) != 26 or any(
                     "glab-pillar-letter-drop" not in name or "glab-pillar-letter-wave" not in name
                     for name in identity["roleLetterAnimations"]
-                ) or any(value != "1, infinite" for value in identity["roleLetterIterations"]) or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: matrix-drop and recurring wave sequence is incomplete: {identity}")
+                ) or any(value != "720ms, 4s" for value in identity["roleLetterDurations"]) or any(
+                    value != "1, infinite" for value in identity["roleLetterIterations"]
+                ) or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: off-card matrix drop and 4-second wave sequence is incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
