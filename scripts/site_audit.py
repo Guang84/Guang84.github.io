@@ -79,7 +79,7 @@ for page in html_files:
         if not has_alt: fail(f'{rel}: image missing alt attribute: {src}')
     text=page.read_text(encoding='utf-8')
     if "data-menu-toggle" in text:
-        backdrop_count = len(re.findall(r"\\bdata-menu-backdrop\\b", text))
+        backdrop_count = len(re.findall(r"\bdata-menu-backdrop\b", text))
         if backdrop_count != 1:
             fail(f"{rel}: expected exactly one shared menu backdrop, found {backdrop_count}")
     if 'localStorage.getItem("glab-theme")' in text or "localStorage.getItem('glab-theme')" in text:
