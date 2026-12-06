@@ -277,7 +277,7 @@ def main() -> int:
     # Functional modules keep mobile-menu rules and reusable motion definitions isolated.
     module_expectations = {
         "menu.css": (".mobile-menu.glab-menu-panel", ".glab-menu-intro", ".menu-backdrop", ".menu-toggle"),
-        "animations.css": ("@keyframes wave-hello", "@keyframes orbit-spin", "@keyframes glab-menu-enter", ".reveal-ready"),
+        "animations.css": ("@keyframes wave-hello", "@keyframes orbit-spin", "@keyframes glab-menu-enter", "@keyframes glab-role-drop", "@keyframes glab-logo-heartbeat", "@keyframes glab-symbol-glow", ".reveal-ready"),
     }
     module_paths = {}
     for filename, required_content in module_expectations.items():
