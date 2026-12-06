@@ -425,3 +425,8 @@ matching the GLabNetOps public menu. */
     max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom));
   }
 }
+
+/* Reveal the menu control when the full navigation no longer fits. */
+@media (max-width: 1600px){
+  .menu-toggle { display: grid; }
+}
