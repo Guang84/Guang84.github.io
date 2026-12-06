@@ -1,13 +1,12 @@
-/* Motion module: animation keyframes, reveal states and the profile greeting motion. */
+/* Motion module: reusable animations, keyframes, transitions and reduced-motion rules. */
 
 
-.wave{
-  display: inline-block;
-  transform-origin: 70% 70%;
+.wave {
+
   animation: wave-hello 2.6s ease-in-out 1;
 }
+@keyframes wave-hello {
 
-@keyframes wave-hello{
   0%,
   60%,
   100% {
@@ -21,46 +20,223 @@
   40% {
     transform: rotate(-8deg);
   }
-}
 
-@media (prefers-reduced-motion: reduce){
-  .wave{
+}
+.important-link-card {
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+.wave {
+
     animation: none;
-  }
+}
 }
 
+.button {
 
-@keyframes orbit-spin{
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.button-secondary {
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.portrait-orbit {
+
+  animation: orbit-spin 24s linear infinite;
+}
+@keyframes orbit-spin {
+
   to {
     transform: rotate(1turn);
   }
+
 }
+.important-link-card::after {
 
+  transition: transform 0.3s ease;
+}
+.project-card-glow {
 
-.reveal-ready{
-  opacity: 0;
-  transform: translateY(18px);
+  transition: transform 0.35s ease;
+}
+.interest-card {
+
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease;
+}
+.interest-card::after {
+
+  transition: transform 0.3s ease;
+}
+.reveal-ready {
+
   transition:
     opacity 0.65s ease var(--reveal-delay, 0ms),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
+@media (prefers-reduced-motion: reduce) {
+.portrait-orbit {
 
-.reveal-ready.is-revealed{
-  opacity: 1;
-  transform: none;
+    animation: none;
 }
-
-@media (prefers-reduced-motion: reduce){
-  .reveal-ready{
-    opacity: 1;
-    transform: none;
-  }
 }
 
 
 
+@media (prefers-reduced-motion: no-preference) {
+body#top .profile-hero .portrait-frame img {
 
-@keyframes glab-menu-enter{
+    animation: glab-brand-heartbeat 3.6s ease-in-out infinite;
+}
+}
+@keyframes glab-brand-heartbeat {
+
+  0%, 100% { transform: scale(1); }
+  7% { transform: scale(1.025); }
+  14% { transform: scale(1); }
+  22% { transform: scale(1.03); }
+  31%, 100% { transform: scale(1); }
+
+}
+@media (prefers-reduced-motion: reduce) {
+body#top .profile-hero .portrait-frame img {
+
+    animation: none;
+}
+}
+.glab-loader-fallback {
+
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.glab-loader-fallback__content img {
+
+  animation: glab-fallback-pulse 1.3s ease-in-out infinite;
+}
+.glab-loader-fallback__fill {
+
+  animation: glab-fallback-travel 1.1s ease-in-out infinite;
+}
+@keyframes glab-fallback-pulse {
+
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+
+}
+@keyframes glab-fallback-travel {
+
+  from { transform: translateX(-125%); }
+  to { transform: translateX(250%); }
+
+}
+@media (prefers-reduced-motion: reduce) {
+.glab-loader-fallback,
+.glab-loader-fallback__content img,
+.glab-loader-fallback__fill {
+
+    transition: none;
+
+    animation: none;
+}
+}
+@media (prefers-reduced-motion: no-preference) {
+.site-footer-founder-signature {
+ transition: background-color 160ms ease;
+}
+}
+body#top .home-identity-card {
+
+  animation: glab-identity-enter 760ms cubic-bezier(.2,.75,.25,1) both;
+}
+body#top .home-identity-title.is-typing::after,
+body#top .home-identity-title.is-typed::after {
+
+  animation: glab-identity-caret 950ms steps(2, end) infinite;
+}
+body#top .home-identity-card .home-role-word {
+
+  animation: glab-role-drop 780ms cubic-bezier(.18,.82,.22,1.08) both;
+}
+body#top .home-identity-card .home-role-separator {
+
+  animation: glab-role-drop 640ms cubic-bezier(.18,.82,.22,1.08) both;
+}
+body#top .home-identity-card [data-role-order="1"] {
+ animation-delay: 1.25s;
+}
+body#top .home-identity-card [data-role-order="2"] {
+ animation-delay: 1.55s;
+}
+body#top .home-identity-card [data-role-order="3"] {
+ animation-delay: 1.85s;
+}
+body#top .home-identity-symbol::before {
+
+  animation: glab-symbol-glow 3.2s ease-in-out 1.2s infinite;
+}
+body#top .home-identity-symbol img {
+
+  animation: glab-logo-heartbeat 3.2s ease-in-out 1.2s infinite;
+}
+@keyframes glab-identity-enter {
+
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+
+}
+@keyframes glab-identity-caret {
+
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+
+}
+@keyframes glab-role-drop {
+
+  from { opacity: 0; transform: translateY(-2.2rem) rotate(-2deg); }
+  72% { opacity: 1; transform: translateY(.18rem) rotate(.35deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+
+}
+@keyframes glab-logo-heartbeat {
+
+  0%, 8%, 18%, 100% { transform: scale(1); }
+  12% { transform: scale(1.055); }
+  24% { transform: scale(1.035); }
+  32% { transform: scale(1); }
+
+}
+@keyframes glab-symbol-glow {
+
+  0%, 8%, 18%, 100% { opacity: .42; transform: scale(.96); }
+  12% { opacity: .82; transform: scale(1.04); }
+  24% { opacity: .65; transform: scale(1.015); }
+  32% { opacity: .42; transform: scale(.96); }
+
+}
+@media (prefers-reduced-motion: reduce) {
+body#top .home-identity-card,
+body#top .home-identity-symbol::before,
+body#top .home-identity-symbol img,
+body#top .home-identity-title.is-typing::after,
+body#top .home-identity-title.is-typed::after,
+body#top .home-identity-card .home-role-word,
+body#top .home-identity-card .home-role-separator {
+
+    animation: none !important;
+}
+}
+
+@keyframes glab-menu-enter {
+
   from { opacity: 0; transform: translateY(-5px) scale(.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+
 }
