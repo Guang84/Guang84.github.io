@@ -1874,13 +1874,13 @@ html.glab-loader-fallback-active body {
 }
 .site-footer-highlight-technology {
 
-  color: #126c9e;
+  color: var(--blue);
 
   font-weight: 650;
 }
 .site-footer-highlight-nature {
 
-  color: #28743a;
+  color: var(--aqua);
 
   font-weight: 650;
 }
