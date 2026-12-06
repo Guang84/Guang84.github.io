@@ -106,7 +106,7 @@ def run_tests():
             context = browser.new_context(
                 viewport={"width": 1280, "height": 900},
                 service_workers="block",
-                reduced_motion="reduce",
+                reduced_motion="no-preference",
             )
             context.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
@@ -193,6 +193,15 @@ def run_tests():
 
             page.emulate_media(reduced_motion="no-preference")
 
+            # Allow the title typewriter to settle before collecting computed animation styles.
+            page.wait_for_function(
+                """() => {
+                  const title = document.querySelector('.home-identity-title');
+                  return title?.dataset.typingComplete === 'true'
+                    && title.textContent.trim() === 'GLab Enterprise';
+                }""",
+                timeout=10000,
+            )
             # The identity card must retain its full title, falling pillar sequence and borderless heartbeat logo.
             try:
                 page.wait_for_function(
@@ -248,8 +257,9 @@ def run_tests():
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-word")].map(node => getComputedStyle(node).animationName),
                   logoAnimation: getComputedStyle(card.querySelector(".home-identity-symbol img")).animationName,
+                  cursorAnimation: getComputedStyle(card.querySelector(".home-identity-title"), "::after").animationName,
                 })""")
-                if any(name != "none" for name in reduced_motion_state["roleAnimations"]) or reduced_motion_state["logoAnimation"] != "none":
+                if any(name != "none" for name in reduced_motion_state["roleAnimations"]) or reduced_motion_state["logoAnimation"] != "none" or reduced_motion_state["cursorAnimation"] != "none":
                     fail(errors, f"Home identity: reduced-motion preference did not disable motion: {reduced_motion_state}")
                 page.emulate_media(reduced_motion="no-preference")
                 page.set_viewport_size({"width": 320, "height": 780})
