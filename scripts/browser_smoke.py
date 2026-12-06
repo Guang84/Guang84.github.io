@@ -694,6 +694,9 @@ def run_tests():
                 menu = page.locator("[data-mobile-menu]")
                 if not menu.is_visible() or menu_button.get_attribute("aria-expanded") != "true":
                     fail(errors, "Mobile menu did not open or update aria-expanded")
+                menu_copy = menu.locator(".glab-menu-intro").text_content() or ""
+                if "Explore our engineering work" not in menu_copy:
+                    fail(errors, "Mobile menu: shared introduction does not use the enterprise voice")
                 page.keyboard.press("Escape")
                 if menu.is_visible() or menu_button.get_attribute("aria-expanded") != "false":
                     fail(errors, "Mobile menu did not close on Escape")
