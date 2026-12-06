@@ -162,21 +162,19 @@ body#top .home-identity-title.is-typed::after {
   animation: glab-identity-caret 950ms steps(2, end) infinite;
 }
 body#top .home-identity-card .home-role-word {
-
-  animation: glab-role-drop 780ms cubic-bezier(.18,.82,.22,1.08) both;
+  position: relative;
 }
-body#top .home-identity-card .home-role-separator {
-
-  animation: glab-role-drop 640ms cubic-bezier(.18,.82,.22,1.08) both;
-}
-body#top .home-identity-card [data-role-order="1"] {
- animation-delay: 1.25s;
-}
-body#top .home-identity-card [data-role-order="2"] {
- animation-delay: 1.55s;
-}
-body#top .home-identity-card [data-role-order="3"] {
- animation-delay: 1.85s;
+body#top .home-identity-card .home-role-letter {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  animation-name: glab-pillar-letter-drop, glab-pillar-letter-wave;
+  animation-duration: 720ms, 10s;
+  animation-timing-function:
+    cubic-bezier(.18,.82,.22,1.08),
+    cubic-bezier(.22,.7,.25,1);
+  animation-delay: var(--drop-delay, 0ms), var(--wave-delay, 3.8s);
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
 }
 body#top .home-identity-symbol::before {
 
@@ -198,12 +196,34 @@ body#top .home-identity-symbol img {
   50%, 100% { opacity: 0; }
 
 }
-@keyframes glab-role-drop {
+@keyframes glab-pillar-letter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-2.1em) rotateX(55deg) scale(.96);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(.12em) rotateX(-7deg) scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
 
-  from { opacity: 0; transform: translateY(-2.2rem) rotate(-2deg); }
-  72% { opacity: 1; transform: translateY(.18rem) rotate(.35deg); }
-  to { opacity: 1; transform: translateY(0) rotate(0); }
-
+@keyframes glab-pillar-letter-wave {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    text-shadow: none;
+  }
+  1.2% {
+    transform: translateY(-.2em) scale(1.06);
+    text-shadow: 0 0 .42em currentColor;
+  }
+  2.4% {
+    transform: translateY(0) scale(1);
+    text-shadow: none;
+  }
 }
 @keyframes glab-logo-heartbeat {
 
@@ -228,6 +248,7 @@ body#top .home-identity-symbol img,
 body#top .home-identity-title.is-typing::after,
 body#top .home-identity-title.is-typed::after,
 body#top .home-identity-card .home-role-word,
+body#top .home-identity-card .home-role-letter,
 body#top .home-identity-card .home-role-separator {
 
     animation: none !important;
