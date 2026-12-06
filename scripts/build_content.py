@@ -428,13 +428,12 @@ def sync_shared_navigation() -> list[str]:
             )
             continue
         backdrop_markup = '<div class="menu-backdrop" data-menu-backdrop hidden></div>'
-        updated, backdrop_count = backdrop_re.subn(lambda _: backdrop_markup, updated)
-        if backdrop_count == 0:
-            updated = header_re.sub(
-                lambda match: match.group(0) + '\n' + backdrop_markup,
-                updated,
-                count=1,
-            )
+        updated = backdrop_re.sub("", updated)
+        updated = header_re.sub(
+            lambda match: match.group(0) + '\n' + backdrop_markup,
+            updated,
+            count=1,
+        )
         if updated != source:
             page.write_text(updated, encoding="utf-8")
             updated_count += 1
