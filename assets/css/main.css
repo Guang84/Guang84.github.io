@@ -1,15 +1,30 @@
+/* GLab CSS entry point. Keep imports ordered from foundations to page and feature layers. */
+
+/* Foundations */
 @import url("./00-tokens.css");
 @import url("./10-base.css");
+
+/* Layout, navigation and reusable components */
 @import url("./20-layout.css");
 @import url("./30-navigation.css");
 @import url("./40-components.css");
+
+/* Profile, visual system and document content */
 @import url("./45-profile.css");
 @import url("./46-refresh.css");
 @import url("./50-content.css");
+
+/* Responsive, editorial, accessibility and print rules */
 @import url("./70-responsive.css");
 @import url("./75-editorial.css");
 @import url("./80-accessibility.css");
 @import url("./90-print.css");
+
+/* Shared page polish, pillar pages and enterprise chrome */
 @import url("./95-site-polish.css");
 @import url("./99-pillars.css");
 @import url("./100-glabnetops-chrome.css");
+
+/* Functional feature layers: keep after shared rules so each component owns its styling. */
+@import url("./menu.css");
+@import url("./animations.css");

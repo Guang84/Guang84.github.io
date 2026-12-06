@@ -106,7 +106,7 @@ def run_tests():
             context = browser.new_context(
                 viewport={"width": 1280, "height": 900},
                 service_workers="block",
-                reduced_motion="reduce",
+                reduced_motion="no-preference",
             )
             context.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
@@ -242,6 +242,14 @@ def run_tests():
                     fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
                 if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleAnimations"] != ["glab-role-drop"] * 3 or identity["roleDelays"] != ["1.25s", "1.55s", "1.85s"] or identity["separatorCount"] != 2:
                     fail(errors, f"Home identity: pillar words are not staggered in the approved order: {identity}")
+                page.emulate_media(reduced_motion="reduce")
+                reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
+                  roleAnimations: [...card.querySelectorAll(".home-role-word")].map(node => getComputedStyle(node).animationName),
+                  logoAnimation: getComputedStyle(card.querySelector(".home-identity-symbol img")).animationName,
+                })""")
+                if any(name != "none" for name in reduced_motion_state["roleAnimations"]) or reduced_motion_state["logoAnimation"] != "none":
+                    fail(errors, f"Home identity: reduced-motion preference did not disable motion: {reduced_motion_state}")
+                page.emulate_media(reduced_motion="no-preference")
                 page.set_viewport_size({"width": 320, "height": 780})
                 narrow_identity = page.locator(".home-identity-card").evaluate("""card => {
                   const title = card.querySelector('.home-identity-title');
@@ -335,7 +343,7 @@ def run_tests():
                           scrolled: node.classList.contains('is-scrolled'),
                         })"""
                     )
-                    page.evaluate("() => window.scrollTo(0, 420)")
+                    page.evaluate("() => { document.documentElement.scrollTop = 420; }")
                     page.wait_for_function(
                         """() => {
                           const header = document.querySelector('.site-header');
