@@ -440,7 +440,7 @@ def sync_shared_navigation() -> list[str]:
 
 
 def sync_theme_bootstrap() -> list[str]:
-    """Keep the first paint on the OS theme instead of restoring stale manual theme choices."""
+    """Restore an explicit saved theme before first paint; otherwise defer to the OS."""
     bootstrap_pattern = re.compile(
         r'<script>\s*\(function\s*\(\)\s*\{\s*try\s*\{'
         r'\s*var\s+t\s*=\s*localStorage\.getItem\("glab-theme"\),'
@@ -463,7 +463,12 @@ def sync_theme_bootstrap() -> list[str]:
     replacement = '''<script>
       (function () {
         try {
+          var t = localStorage.getItem("glab-theme");
           var s = localStorage.getItem("glab-font-size");
+          if (t === "light" || t === "dark")
+            document.documentElement.dataset.theme = t;
+          else
+            document.documentElement.removeAttribute("data-theme");
           if (["small", "medium", "large"].includes(s))
             document.documentElement.dataset.fontSize = s;
         } catch (e) {}
@@ -482,7 +487,9 @@ def sync_theme_bootstrap() -> list[str]:
         source = page.read_text(encoding="utf-8")
         updated, count = bootstrap_pattern.subn(lambda _: replacement, source, count=1)
         if count == 0:
-            if re.search(r'localStorage\.getItem\(["\']glab-theme["\']\)', source):
+            if 'var t = localStorage.getItem("glab-theme");' in source and 'removeAttribute("data-theme")' in source:
+                matched += 1
+            elif 'localStorage.getItem("glab-theme")' in source or "localStorage.getItem('glab-theme')" in source:
                 errors.append(f"{public_path}: unsupported saved-theme bootstrap; expected the canonical theme bootstrap")
             elif font_size_bootstrap_pattern.search(source):
                 matched += 1

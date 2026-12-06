@@ -1,6 +1,7 @@
 import { getPref, setPref } from "../core/storage.js";
 
 const SIZES = ["small", "medium", "large"];
+const THEMES = ["system", "light", "dark"];
 
 function applySize(root, size) {
   const safe = SIZES.includes(size) ? size : "medium";
@@ -16,13 +17,30 @@ function applySize(root, size) {
   });
 }
 
-function effectiveTheme(root) {
-  if (root.dataset.theme === "dark" || root.dataset.theme === "light")
-    return root.dataset.theme;
+function systemTheme() {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function updateThemeColor(theme) {
+function effectiveTheme(root) {
+  if (root.dataset.theme === "dark" || root.dataset.theme === "light")
+    return root.dataset.theme;
+  return systemTheme();
+}
+
+function storedTheme() {
+  const value = getPref("glab-theme", "system");
+  return THEMES.includes(value) ? value : "system";
+}
+
+function applyTheme(root, preference) {
+  const safe = THEMES.includes(preference) ? preference : "system";
+  if (safe === "system") root.removeAttribute("data-theme");
+  else root.dataset.theme = safe;
+  setPref("glab-theme", safe);
+  return effectiveTheme(root);
+}
+
+function updateThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta)
     meta.content = getComputedStyle(document.documentElement)
@@ -30,24 +48,31 @@ function updateThemeColor(theme) {
       .trim();
 }
 
-function updateThemeButton(button, theme) {
-  const next = theme === "dark" ? "light" : "dark";
-  button.setAttribute("aria-label", `Use ${next} theme`);
-  button.setAttribute("title", `Use ${next} theme`);
-  button.setAttribute("aria-pressed", String(theme === "dark"));
+function updateThemeButton(button, root, preference) {
+  const effective = effectiveTheme(root);
+  const next = preference === "system"
+    ? (effective === "dark" ? "light" : "dark")
+    : preference === "light" ? "dark" : "system";
+  const labels = {
+    system: "Use system theme",
+    light: "Use light theme",
+    dark: "Use dark theme",
+  };
+  button.setAttribute("aria-label", labels[next]);
+  button.setAttribute("title", labels[next]);
+  button.setAttribute("aria-pressed", String(effective === "dark"));
+  button.dataset.themePreference = preference;
   const icon = button.querySelector("[data-theme-icon]");
-  if (icon) icon.textContent = theme === "dark" ? "☀" : "☾";
-  updateThemeColor(theme);
+  if (icon) icon.textContent = effective === "dark" ? "☀" : "☾";
+  updateThemeColor();
 }
 
 export function initPreferences() {
   const root = document.documentElement;
   // Keep GLab's forest accent palette while allowing surfaces and text to follow
-  // the operating system's light/dark preference.
+  // the system preference unless the visitor has chosen a persistent override.
   root.dataset.palette = "forest";
   setPref("glab-palette", "forest");
-  root.removeAttribute("data-theme");
-  setPref("glab-theme", "system");
 
   const storedSize = getPref("glab-font-size", "medium");
   applySize(root, storedSize);
@@ -65,26 +90,31 @@ export function initPreferences() {
   });
 
   const themeButton = document.querySelector("[data-theme-toggle]");
-  if (!themeButton) return;
-
-  updateThemeButton(themeButton, effectiveTheme(root));
-
-  // The device theme is the default and persistent source of truth. The button
-  // provides a temporary per-page override; a device theme change resets it.
-  themeButton.addEventListener("click", () => {
-    const current = effectiveTheme(root);
-    const next = current === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    updateThemeButton(themeButton, next);
-  });
-
   const media = matchMedia("(prefers-color-scheme: dark)");
-  const restoreSystemTheme = () => {
+  let preference = storedTheme();
+  applyTheme(root, preference);
+
+  if (themeButton) {
+    updateThemeButton(themeButton, root, preference);
+    themeButton.addEventListener("click", () => {
+      // Cycle System -> explicit opposite -> other explicit theme -> System.
+      const next = preference === "system"
+        ? (effectiveTheme(root) === "dark" ? "light" : "dark")
+        : preference === "light" ? "dark" : "system";
+      preference = next;
+      applyTheme(root, preference);
+      updateThemeButton(themeButton, root, preference);
+    });
+  }
+
+  const handleSystemChange = () => {
+    if (preference !== "system") return;
     root.removeAttribute("data-theme");
-    updateThemeButton(themeButton, effectiveTheme(root));
+    if (themeButton) updateThemeButton(themeButton, root, preference);
+    else updateThemeColor();
   };
   if (typeof media.addEventListener === "function")
-    media.addEventListener("change", restoreSystemTheme);
+    media.addEventListener("change", handleSystemChange);
   else
-    media.addListener?.(restoreSystemTheme);
+    media.addListener?.(handleSystemChange);
 }
