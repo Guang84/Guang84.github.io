@@ -279,6 +279,13 @@ def main() -> int:
         "menu.css": (".mobile-menu.glab-menu-panel", ".glab-menu-intro", ".menu-backdrop", ".menu-toggle"),
         "animations.css": ("@keyframes wave-hello", "@keyframes orbit-spin", "@keyframes glab-menu-enter", "@keyframes glab-pillar-letter-drop", "@keyframes glab-pillar-letter-wave", ".home-role-letter", "overflow: visible;", "translateY(calc(-100vh - 8rem))", "animation-duration: 720ms, 4s", "@keyframes glab-logo-heartbeat", "@keyframes glab-symbol-glow", ".reveal-ready"),
     }
+    # The homepage word wrappers need a valid named grouping role for their accessible labels.
+    site_config_path = ROOT / "assets" / "js" / "features" / "site-config.js"
+    if site_config_path.is_file():
+        site_config_source = site_config_path.read_text(encoding="utf-8")
+        if 'role: "group"' not in site_config_source or '"aria-label": String(role)' not in site_config_source:
+            errors.append("site-config.js: animated pillar words must expose a valid named group to assistive technology")
+
     module_paths = {}
     for filename, required_content in module_expectations.items():
         module_path = CSS_DIR / filename
