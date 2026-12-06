@@ -134,6 +134,9 @@ def run_tests():
                             fail(errors, f"{label} {route}: navigation returned {getattr(response, 'status', None)}")
                             continue
                         page.wait_for_selector("main h1", state="visible", timeout=3000)
+                        backdrop_count = page.locator("[data-menu-backdrop]").count()
+                        if backdrop_count != 1:
+                            fail(errors, f"{label} {route}: expected one menu backdrop, found {backdrop_count}")
                         metrics = page.evaluate("""() => {
                           const main = document.querySelector('main');
                           const rect = main?.getBoundingClientRect();
