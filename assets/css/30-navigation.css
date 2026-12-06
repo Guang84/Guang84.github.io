@@ -1,4 +1,4 @@
-.site-header {
+.site-header{
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -11,10 +11,12 @@
   backdrop-filter: blur(16px) saturate(135%);
   border-bottom: 1px solid transparent;
 }
-.site-header.is-scrolled {
+
+.site-header.is-scrolled{
   border-bottom-color: var(--line);
 }
-.brand {
+
+.brand{
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -22,39 +24,44 @@
   font-weight: 750;
   white-space: nowrap;
 }
-.brand-logo {
+
+.brand-logo{
   width: 2.55rem;
   height: 2.55rem;
   object-fit: contain;
   flex: 0 0 auto;
 }
-.brand-label {
+
+.brand-label{
   font-size: var(--text-s);
 }
-.nav {
+
+.nav{
   display: flex;
   align-items: center;
   gap: clamp(0.7rem, 2vw, 1.35rem);
   margin-inline: auto;
 }
-.nav a {
+
+.nav a{
   text-decoration: none;
   font-size: var(--text-s);
   font-weight: 650;
 }
-.nav a.is-active,
-.mobile-menu a.is-active {
+
+.nav a.is-active{
   color: var(--clay);
   text-decoration: underline;
   text-underline-offset: 0.35rem;
 }
-.header-actions {
+
+.header-actions{
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.icon-button,
-.menu-toggle {
+
+.icon-button{
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -64,36 +71,8 @@
   border-radius: 999px;
   padding: 0.55rem 0.8rem;
 }
-.menu-toggle {
-  display: none;
-}
-.mobile-menu {
-  position: fixed;
-  z-index: 1200;
-  top: calc(var(--header) + 0.5rem);
-  right: var(--gutter);
-  width: min(28rem, calc(100vw - 2rem));
-  padding: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-lg);
-}
-.mobile-menu nav {
-  display: grid;
-}
-.mobile-menu a {
-  padding: 0.8rem;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-.menu-backdrop {
-  position: fixed;
-  z-index: 1100;
-  inset: var(--header) 0 0;
-  background: rgb(4 12 8/0.3);
-}
-.breadcrumbs {
+
+.breadcrumbs{
   width: 100%;
   max-width: var(--max);
   padding-inline: var(--gutter);
@@ -101,7 +80,8 @@
   font-size: var(--text-xs);
   color: var(--muted);
 }
-.breadcrumbs ol {
+
+.breadcrumbs ol{
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -109,21 +89,21 @@
   margin: 0;
   padding: 0;
 }
-.breadcrumbs li:not(:last-child)::after {
+
+.breadcrumbs li:not(:last-child)::after{
   content: "›";
   margin-left: 0.35rem;
   opacity: 0.55;
 }
 
-html.menu-open {
-  overflow: hidden;
-}
-.icon-button:disabled {
+.icon-button:disabled{
   opacity: 0.42;
   cursor: not-allowed;
 }
-.theme-toggle [data-theme-icon] {
+
+.theme-toggle [data-theme-icon]{
   font-size: 1rem;
   line-height: 1;
 }
+
 
