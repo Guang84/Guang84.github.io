@@ -260,6 +260,8 @@ def main() -> int:
     chrome_path = CSS_DIR / "100-glabnetops-chrome.css"
     if chrome_path.is_file():
         chrome_source = strip_comments(chrome_path.read_text(encoding="utf-8"))
+        if ".site-header .search-toggle" not in chrome_source or "min-height: 2rem;" not in chrome_source:
+            errors.append("100-glabnetops-chrome.css: header search target must be at least 32px high")
         for declaration in (
             "--glab-chrome-bg: var(--surface);",
             "--glab-chrome-surface: var(--surface-2);",
