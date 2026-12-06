@@ -495,8 +495,6 @@ def sync_theme_bootstrap() -> list[str]:
                 matched += 1
             continue
         matched += 1
-            continue
-        matched += 1
         if updated != source:
             page.write_text(updated, encoding="utf-8")
             updated_count += 1
