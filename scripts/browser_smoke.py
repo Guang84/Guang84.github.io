@@ -200,6 +200,14 @@ def run_tests():
                     }""",
                     timeout=5000,
                 )
+                page.wait_for_function(
+                    """() => {
+                      const title = document.querySelector('.home-identity-title');
+                      return title?.dataset.typingComplete === 'true'
+                        && title.textContent.trim() === 'GLab Enterprise';
+                    }""",
+                    timeout=10000,
+                )
                 identity = page.evaluate("""() => {
                   const title = document.querySelector('.home-identity-title');
                   const symbol = document.querySelector('.home-identity-symbol');
