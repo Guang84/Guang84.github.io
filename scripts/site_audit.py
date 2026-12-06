@@ -78,8 +78,8 @@ for page in html_files:
         image_count += 1
         if not has_alt: fail(f'{rel}: image missing alt attribute: {src}')
     text=page.read_text(encoding='utf-8')
-    if re.search(r"""localStorage\\.getItem\\(["']glab-theme["']\\)""", text, re.I):
-        if not re.search(r"""dataset\\.theme\\s*=\\s*t""", text) or not re.search(r"""removeAttribute\\(["']data-theme["']\\)""", text):
+    if 'var t = localStorage.getItem("glab-theme");' in text:
+        if 'dataset.theme = t' not in text or 'removeAttribute("data-theme")' not in text:
             fail(f"{rel}: theme bootstrap must restore explicit light/dark choices and leave system mode unset")
     if rel == "about.html" and re.search(r"\b(?:Manipur|Northeast India|North-East India)\b", text, re.I):
         fail("about.html: regional location text must remain absent from the enterprise profile")
