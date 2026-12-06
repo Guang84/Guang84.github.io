@@ -1,13 +1,14 @@
-/* Functional menu module: extracted from the shared navigation and visual layers. */
+/* Menu module: menu panel, backdrop, toggle and responsive menu styling. */
 
+.mobile-menu a.is-active {
 
-.mobile-menu a.is-active{
   color: var(--clay);
   text-decoration: underline;
   text-underline-offset: 0.35rem;
-}
 
-.menu-toggle{
+}
+.menu-toggle {
+
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -16,13 +17,15 @@
   background: var(--surface);
   border-radius: 999px;
   padding: 0.55rem 0.8rem;
-}
 
-.menu-toggle{
+}
+.menu-toggle {
+
   display: none;
-}
 
-.mobile-menu{
+}
+.mobile-menu {
+
   position: fixed;
   z-index: 1200;
   top: calc(var(--header) + 0.5rem);
@@ -33,81 +36,94 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-lg);
-}
 
-.mobile-menu nav{
+}
+.mobile-menu nav {
+
   display: grid;
-}
 
-.mobile-menu a{
+}
+.mobile-menu a {
+
   padding: 0.8rem;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
-}
 
-.menu-backdrop{
+}
+.menu-backdrop {
+
   position: fixed;
   z-index: 1100;
   inset: var(--header) 0 0;
   background: rgb(4 12 8/0.3);
+
 }
+html.menu-open {
 
-
-html.menu-open{
   overflow: hidden;
+
 }
 
 
-.menu-toggle{
+.menu-toggle {
+
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
     background 0.2s ease;
-}
 
-.menu-toggle:hover{
+}
+.menu-toggle:hover {
+
   transform: translateY(-2px);
   border-color: var(--aqua);
   background: var(--surface-2);
+
 }
 
+@media (max-width: 860px) {
+.menu-toggle {
 
-@media (max-width: 860px){
-  .menu-toggle{
     display: grid;
-  }
+  
 }
+}
+@media (max-width: 380px) {
+.menu-toggle {
 
-@media (max-width: 380px){
-  .menu-toggle{
     min-width: 40px;
     min-height: 40px;
     padding: 0.45rem 0.6rem;
-  }
+  
 }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+.mobile-menu {
 
-@media (orientation: landscape) and (max-height: 520px){
-  .mobile-menu{
     max-height: calc(100svh - var(--header) - 1rem);
     overflow: auto;
-  }
+  
+}
 }
 
+.menu-toggle {
 
-.menu-toggle{
   border-radius: 0.4rem;
   background: transparent;
-}
 
-@media (max-width: 860px){
-  .menu-toggle{
+}
+@media (max-width: 860px) {
+.menu-toggle {
+
     display: grid;
-  }
+  
+}
 }
 
 
-.site-header .menu-toggle{
+.site-header .menu-toggle {
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -123,22 +139,23 @@ html.menu-open{
   font-size: .82rem;
   font-weight: 700;
   line-height: 1;
-}
 
-.site-header .menu-toggle{
+}
+.site-header .menu-toggle {
+
   padding-inline: .9rem;
   border-color: color-mix(in srgb, var(--clay) 28%, var(--line));
   background: color-mix(in srgb, var(--clay) 8%, var(--surface));
-}
 
-.site-header .menu-toggle:hover{
+}
+.site-header .menu-toggle:hover {
+
   border-color: color-mix(in srgb, var(--clay) 55%, var(--line));
   background: color-mix(in srgb, var(--clay) 10%, var(--surface));
+
 }
+.menu-backdrop {
 
-
-matching the GLabNetOps public menu. */
-.menu-backdrop{
   position: fixed;
   z-index: 1250;
   inset: 0;
@@ -150,14 +167,16 @@ matching the GLabNetOps public menu. */
   background: rgb(4 12 8 / 30%);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-}
 
+}
 .menu-backdrop[hidden],
-.mobile-menu[hidden]{
-  display: none !important;
-}
+.mobile-menu[hidden] {
 
-.mobile-menu.glab-menu-panel{
+  display: none !important;
+
+}
+.mobile-menu.glab-menu-panel {
+
   position: fixed;
   z-index: 1350;
   top: calc(.65rem + 58px + .55rem);
@@ -175,35 +194,40 @@ matching the GLabNetOps public menu. */
   box-shadow: 0 28px 80px rgb(4 20 14 / 22%);
   overscroll-behavior: contain;
   animation: glab-menu-enter .16s ease-out both;
-}
 
-.glab-menu-intro{
+}
+.glab-menu-intro {
+
   padding: .1rem .3rem .85rem;
   border-bottom: 1px solid var(--line);
-}
 
-.glab-menu-intro .eyebrow{
+}
+.glab-menu-intro .eyebrow {
+
   margin: 0 0 .35rem;
   color: var(--clay);
   font: 750 .66rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .14em;
-}
 
-.glab-menu-intro h2{
+}
+.glab-menu-intro h2 {
+
   margin: 0;
   color: var(--ink);
   font-size: 1.35rem;
   letter-spacing: -.025em;
-}
 
-.glab-menu-intro > p:last-child{
+}
+.glab-menu-intro > p:last-child {
+
   margin: .25rem 0 0;
   color: var(--muted);
   font-size: .88rem;
   line-height: 1.5;
-}
 
-.mobile-menu .glab-menu-nav{
+}
+.mobile-menu .glab-menu-nav {
+
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
@@ -211,9 +235,10 @@ matching the GLabNetOps public menu. */
   min-width: 0;
   margin: 0;
   padding: 0;
-}
 
-.glab-menu-group{
+}
+.glab-menu-group {
+
   display: grid;
   align-content: start;
   gap: .3rem;
@@ -222,17 +247,19 @@ matching the GLabNetOps public menu. */
   border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   border-radius: 1rem;
   background: color-mix(in srgb, var(--surface-2) 64%, transparent);
-}
 
-.glab-menu-group h3{
+}
+.glab-menu-group h3 {
+
   margin: .1rem .4rem .35rem;
   color: var(--muted);
   font: 750 .66rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .1em;
   text-transform: uppercase;
-}
 
-.mobile-menu .glab-menu-nav .glab-menu-item{
+}
+.mobile-menu .glab-menu-nav .glab-menu-item {
+
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -245,18 +272,20 @@ matching the GLabNetOps public menu. */
   text-align: left;
   text-decoration: none;
   box-shadow: none;
-}
 
+}
 .mobile-menu .glab-menu-nav .glab-menu-item:hover,
 .mobile-menu .glab-menu-nav .glab-menu-item:focus-visible,
-.mobile-menu .glab-menu-nav .glab-menu-item.is-active{
+.mobile-menu .glab-menu-nav .glab-menu-item.is-active {
+
   border-color: color-mix(in srgb, var(--clay) 22%, var(--line));
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 4px 14px rgb(8 35 28 / 7%);
-}
 
-.glab-menu-icon{
+}
+.glab-menu-icon {
+
   display: grid;
   flex: 0 0 2rem;
   place-items: center;
@@ -266,9 +295,10 @@ matching the GLabNetOps public menu. */
   border-radius: .65rem;
   background: color-mix(in srgb, var(--clay) 9%, var(--surface));
   color: var(--clay);
-}
 
-.glab-menu-icon svg{
+}
+.glab-menu-icon svg {
+
   display: block;
   width: 1.12rem;
   height: 1.12rem;
@@ -277,156 +307,182 @@ matching the GLabNetOps public menu. */
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
 
-.glab-menu-copy{
+}
+.glab-menu-copy {
+
   display: grid;
   flex: 1 1 auto;
   gap: .12rem;
   min-width: 0;
-}
 
-.glab-menu-copy strong{
+}
+.glab-menu-copy strong {
+
   color: inherit;
   font-size: .83rem;
   line-height: 1.25;
-}
 
-.glab-menu-copy small{
+}
+.glab-menu-copy small {
+
   color: var(--muted);
   font-size: .69rem;
   line-height: 1.35;
-}
 
-.glab-menu-arrow{
+}
+.glab-menu-arrow {
+
   align-self: start;
   color: var(--muted);
   font-size: .76rem;
-}
 
-@media (max-width: 860px){
-  .mobile-menu.glab-menu-panel{
+}
+@media (max-width: 860px) {
+.mobile-menu.glab-menu-panel {
+
     top: calc(.55rem + 3.9rem + .55rem);
     width: min(43rem, calc(100vw - 1.5rem));
     right: .75rem;
-  }
-
-  .mobile-menu .glab-menu-nav{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  
 }
+.mobile-menu .glab-menu-nav {
 
-@media (max-width: 600px){
-  .site-header .menu-toggle{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  
+}
+}
+@media (max-width: 600px) {
+.site-header .menu-toggle {
+
     min-width: 38px;
     min-height: 38px;
     padding: .35rem .5rem;
     font-size: .78rem;
-  }
+  
+}
+.site-header .menu-toggle {
 
-  .site-header .menu-toggle{
     gap: .25rem;
     padding-inline: .65rem;
-  }
+  
+}
+.mobile-menu.glab-menu-panel {
 
-  .mobile-menu.glab-menu-panel{
     top: 4.25rem;
     right: .5rem;
     width: calc(100vw - 1rem);
     padding: .8rem;
     max-height: calc(100vh - 5rem);
-  }
+  
+}
+.mobile-menu .glab-menu-nav {
 
-  .mobile-menu .glab-menu-nav{
     grid-template-columns: 1fr;
     gap: .5rem;
-  }
+  
+}
+.glab-menu-group {
 
-  .glab-menu-group{
     padding: .45rem;
-  }
+  
+}
+.glab-menu-group h3 {
 
-  .glab-menu-group h3{
     margin-bottom: .2rem;
-  }
+  
+}
+.glab-menu-copy small {
 
-  .glab-menu-copy small{
     font-size: .72rem;
-  }
+  
 }
+}
+@media (prefers-reduced-motion: reduce) {
+.mobile-menu.glab-menu-panel {
 
-@media (prefers-reduced-motion: reduce){
-  .mobile-menu.glab-menu-panel{
     animation: none;
-  }
+  
 }
+}
+@media (max-width: 1600px) {
+.menu-toggle {
+ display: grid; 
+}
+}
+.site-header .menu-toggle {
 
-.site-header .menu-toggle{
   color: var(--glab-chrome-ink);
-}
 
-.site-header .menu-toggle{
+}
+.site-header .menu-toggle {
+
   border-color: var(--glab-chrome-line);
   background: var(--glab-chrome-surface);
-}
 
+}
 .site-header .menu-toggle:hover,
-.site-header .menu-toggle:focus-visible{
+.site-header .menu-toggle:focus-visible {
+
   border-color: var(--glab-chrome-accent);
   color: var(--glab-chrome-accent);
   background: color-mix(in srgb, var(--glab-chrome-accent) 9%, var(--glab-chrome-surface));
-}
 
-.mobile-menu.glab-menu-panel{
+}
+.mobile-menu.glab-menu-panel {
+
   max-height: min(78dvh, 44rem, calc(100dvh - 6rem - env(safe-area-inset-bottom)));
   border-color: var(--glab-chrome-line);
   background: var(--glab-chrome-bg);
   color: var(--glab-chrome-ink);
-}
 
-.glab-menu-intro{
+}
+.glab-menu-intro {
+
   border-bottom-color: var(--glab-chrome-line);
-}
 
+}
 .glab-menu-intro h2,
 .glab-menu-group h3,
 .mobile-menu .glab-menu-nav .glab-menu-item,
-.glab-menu-copy strong{
-  color: var(--glab-chrome-ink);
-}
+.glab-menu-copy strong {
 
+  color: var(--glab-chrome-ink);
+
+}
 .glab-menu-intro > p:last-child,
 .glab-menu-copy small,
-.glab-menu-arrow{
-  color: var(--glab-chrome-muted);
-}
+.glab-menu-arrow {
 
-.glab-menu-group{
+  color: var(--glab-chrome-muted);
+
+}
+.glab-menu-group {
+
   border-color: var(--glab-chrome-line);
   background: color-mix(in srgb, var(--glab-chrome-ink) 5%, var(--glab-chrome-bg));
-}
 
+}
 .mobile-menu .glab-menu-nav .glab-menu-item:hover,
 .mobile-menu .glab-menu-nav .glab-menu-item:focus-visible,
-.mobile-menu .glab-menu-nav .glab-menu-item.is-active{
+.mobile-menu .glab-menu-nav .glab-menu-item.is-active {
+
   border-color: var(--glab-chrome-line);
   background: var(--glab-chrome-surface);
   color: var(--glab-chrome-ink);
-}
 
-.glab-menu-icon{
+}
+.glab-menu-icon {
+
   border-color: var(--glab-chrome-line);
   background: color-mix(in srgb, var(--glab-chrome-accent) 12%, var(--glab-chrome-surface));
   color: var(--glab-chrome-accent);
-}
 
-@media (max-width: 600px){
-  .mobile-menu.glab-menu-panel{
+}
+@media (max-width: 600px) {
+.mobile-menu.glab-menu-panel {
+
     max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom));
-  }
+  
 }
-
-/* Reveal the menu control when the full navigation no longer fits. */
-@media (max-width: 1600px){
-  .menu-toggle { display: grid; }
 }
