@@ -218,11 +218,11 @@ body#top .home-identity-symbol img {
     transform: translateY(0) scale(1);
     text-shadow: none;
   }
-  1.2% {
-    transform: translateY(-.2em) scale(1.06);
-    text-shadow: 0 0 .42em currentColor;
+  8% {
+    transform: translateY(-.16em) scale(1.045);
+    text-shadow: 0 0 .35em currentColor;
   }
-  2.4% {
+  16% {
     transform: translateY(0) scale(1);
     text-shadow: none;
   }
