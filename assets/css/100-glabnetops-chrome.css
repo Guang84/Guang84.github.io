@@ -118,6 +118,10 @@
 
   display: inline-flex;
 }
+/* Keep the search hit area comfortably above the 24px minimum target size. */
+.site-header .search-toggle {
+  min-height: 2rem;
+}
 .site-header .nav {
 
   display: none;
@@ -219,6 +223,11 @@
   font: 650 .78rem/1.4 ui-sans-serif, system-ui, sans-serif;
 
   letter-spacing: .04em;
+}
+
+/* The founder signature sits on a fixed green pill, so keep its text white in both themes. */
+.site-footer .site-footer-founder-signature {
+  color: #fff;
 }
 .site-footer-grid {
 

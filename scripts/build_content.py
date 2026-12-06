@@ -427,10 +427,13 @@ def sync_shared_navigation() -> list[str]:
                 f"{header_count} header(s) and {menu_count} menu panel(s)"
             )
             continue
-        if backdrop_re.search(updated):
-            updated = backdrop_re.subn(lambda _: '<div class="menu-backdrop" data-menu-backdrop hidden></div>', updated, count=1)[0]
-        else:
-            updated = header_re.sub(lambda match: match.group(0) + '\n<div class="menu-backdrop" data-menu-backdrop hidden></div>', updated, count=1)
+        backdrop_markup = '<div class="menu-backdrop" data-menu-backdrop hidden></div>'
+        updated = backdrop_re.sub("", updated)
+        updated = header_re.sub(
+            lambda match: match.group(0) + '\n' + backdrop_markup,
+            updated,
+            count=1,
+        )
         if updated != source:
             page.write_text(updated, encoding="utf-8")
             updated_count += 1

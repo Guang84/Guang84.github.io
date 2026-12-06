@@ -71,8 +71,9 @@ function renderProfile(profile = {}) {
     roles.replaceChildren(
       ...profile.roles
         .flatMap((role, index) => {
-          const word = el("strong", {
+          const word = el("span", {
             className: "home-role-word",
+            role: "group",
             "aria-label": String(role),
             "data-role-order": String(index + 1),
           });
