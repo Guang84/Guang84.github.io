@@ -67,23 +67,45 @@ function renderProfile(profile = {}) {
 
   const roles = document.querySelector("[data-site-roles]");
   if (roles && Array.isArray(profile.roles)) {
+    let phraseLetterIndex = 0;
     roles.replaceChildren(
       ...profile.roles
-        .flatMap((role, index) => [
-          index
-            ? el("i", {
-                className: "home-role-separator",
-                "aria-hidden": "true",
-                "data-role-order": String(index),
-                text: "•",
-              })
-            : null,
-          el("span", {
+        .flatMap((role, index) => {
+          const word = el("strong", {
             className: "home-role-word",
+            "aria-label": String(role),
             "data-role-order": String(index + 1),
-            text: role,
-          }),
-        ])
+          });
+          const letters = Array.from(String(role), (character) => {
+            const letterIndex = phraseLetterIndex++;
+            const letter = el("span", {
+              className: "home-role-letter",
+              "aria-hidden": "true",
+              text: character,
+            });
+            letter.style.setProperty(
+              "--drop-delay",
+              `${900 + letterIndex * 46 + index * 180}ms`,
+            );
+            letter.style.setProperty(
+              "--wave-delay",
+              `${3800 + letterIndex * 48}ms`,
+            );
+            return letter;
+          });
+          word.replaceChildren(...letters);
+          return [
+            index
+              ? el("i", {
+                  className: "home-role-separator",
+                  "aria-hidden": "true",
+                  "data-role-order": String(index),
+                  text: "•",
+                })
+              : null,
+            word,
+          ];
+        })
         .filter(Boolean),
     );
   }
