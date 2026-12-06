@@ -450,7 +450,7 @@ def run_tests():
                     "credible conservation initiatives, awareness events",
                     "GLabNetOps",
                     "AI tools and other technical resources may assist us with research, planning and documentation",
-                    "We aim to keep public project information accurate",
+                    "GLab aims to keep public project information accurate",
                     "Nature",
                     "Technology",
                     "Innovation",
