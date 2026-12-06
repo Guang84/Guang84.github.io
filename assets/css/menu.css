@@ -1,0 +1,73 @@
+/* Functional menu module: extracted from the shared navigation and visual layers. */
+
+
+.mobile-menu a.is-active{
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+}
+
+.menu-toggle{
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+}
+
+.menu-toggle{
+  display: none;
+}
+
+.mobile-menu{
+  position: fixed;
+  z-index: 1200;
+  top: calc(var(--header) + 0.5rem);
+  right: var(--gutter);
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-lg);
+}
+
+.mobile-menu nav{
+  display: grid;
+}
+
+.mobile-menu a{
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.menu-backdrop{
+  position: fixed;
+  z-index: 1100;
+  inset: var(--header) 0 0;
+  background: rgb(4 12 8/0.3);
+}
+
+
+html.menu-open{
+  overflow: hidden;
+}
+
+
+.menu-toggle{
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.menu-toggle:hover{
+  transform: translateY(-2px);
+  border-color: var(--aqua);
+  background: var(--surface-2);
+}
