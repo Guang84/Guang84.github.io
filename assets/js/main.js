@@ -4,11 +4,16 @@ document.querySelectorAll("[data-current-year]").forEach((node) => {
 });
 
 import { initViewport } from "./core/viewport.js";
+
+// Shared user-interface modules
 import { initHeader } from "./ui/header.js";
 import { initMenu } from "./ui/menu.js";
 import { initPreferences } from "./ui/preferences.js";
 import { initReading } from "./ui/reading.js";
 import { initReveal } from "./ui/reveal.js";
+import { initPageMap } from "./ui/page-map.js";
+
+// Application feature modules
 import { initSearch } from "./features/search.js";
 import { initSiteConfig } from "./features/site-config.js";
 import { initPWA } from "./features/pwa.js";
@@ -16,7 +21,6 @@ import { initShare } from "./features/share.js";
 import { initCodeCopy } from "./features/code-copy.js";
 import { initContent } from "./features/content.js";
 import { initSupportCopy } from "./features/support-copy.js";
-import { initPageMap } from "./ui/page-map.js";
 import { initPageLoader } from "./features/page-loader.js";
 
 
