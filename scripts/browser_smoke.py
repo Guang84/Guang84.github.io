@@ -406,8 +406,8 @@ def run_tests():
                     "Nature and environmental responsibility",
                     "credible conservation initiatives, awareness events",
                     "GLabNetOps",
-                    "AI tools and other technical resources may assist with research, planning and documentation",
-                    "GLab aims to keep public project information accurate",
+                    "AI tools and other technical resources may assist us with research, planning and documentation",
+                    "We aim to keep public project information accurate",
                     "Nature",
                     "Technology",
                     "Innovation",
@@ -427,26 +427,26 @@ def run_tests():
                     if phrase not in about_text:
                         fail(errors, f"About page: missing enterprise content: {phrase}")
                 footer_motto = page.locator("footer.site-footer .site-footer-motto")
-                expected_footer_motto = "I believe in building a future where technology and nature co-exist harmoniously. — Founder"
+                expected_footer_motto = "We believe technology and nature can thrive in harmony. — GLab Enterprise"
                 footer_motto_text = " ".join(footer_motto.first.text_content().split()) if footer_motto.count() == 1 else ""
                 if footer_motto.count() != 1 or footer_motto_text != expected_footer_motto:
-                    fail(errors, "About page: footer motto is not the approved founder statement")
+                    fail(errors, "About page: footer motto is not the approved enterprise statement")
                 if page.locator("footer.site-footer .site-footer-founder-card").count() != 1:
-                    fail(errors, "About page: founder statement is missing its minimal panel")
+                    fail(errors, "About page: enterprise statement is missing its minimal panel")
                 if page.locator("footer.site-footer mark.site-footer-founder-highlight").count() != 1:
-                    fail(errors, "About page: founder quote wrapper is missing")
+                    fail(errors, "About page: enterprise statement wrapper is missing")
                 for highlight in ("technology", "nature"):
                     if page.locator(f"footer.site-footer .site-footer-highlight-{highlight}").count() != 1:
-                        fail(errors, f"About page: founder {highlight} highlight is missing")
+                        fail(errors, f"About page: enterprise {highlight} highlight is missing")
                 signature = page.locator("footer.site-footer .site-footer-founder-signature")
-                if signature.inner_text().strip() != "— Founder":
-                    fail(errors, "About page: founder tag is missing or incorrect")
-                founder_style = signature.evaluate("(node) => ({background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color})")
+                if signature.inner_text().strip() != "— GLab Enterprise":
+                    fail(errors, "About page: enterprise signature is missing or incorrect")
+                signature_style = signature.evaluate("(node) => ({background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color})")
                 panel_style = page.locator("footer.site-footer .site-footer-founder-card").evaluate("(node) => ({border: getComputedStyle(node).borderTopWidth, background: getComputedStyle(node).backgroundColor})")
-                if founder_style["background"] == "rgba(0, 0, 0, 0)" or founder_style["color"] == "rgba(0, 0, 0, 0)":
-                    fail(errors, "About page: founder tag must have a solid background and readable text")
+                if signature_style["background"] == "rgba(0, 0, 0, 0)" or signature_style["color"] == "rgba(0, 0, 0, 0)":
+                    fail(errors, "About page: enterprise signature must have a solid background and readable text")
                 if panel_style["border"] != "0px":
-                    fail(errors, "About page: founder panel must not display an outer border")
+                    fail(errors, "About page: enterprise statement panel must not display an outer border")
                 if page.locator("footer.site-footer .site-footer-commitment").count():
                     fail(errors, "About page: duplicate footer commitment remains")
                 if "Manipur" in about_text or "Northeast" in about_text:
@@ -694,6 +694,9 @@ def run_tests():
                 menu = page.locator("[data-mobile-menu]")
                 if not menu.is_visible() or menu_button.get_attribute("aria-expanded") != "true":
                     fail(errors, "Mobile menu did not open or update aria-expanded")
+                menu_copy = menu.locator(".glab-menu-intro").text_content() or ""
+                if "Explore our engineering work" not in menu_copy:
+                    fail(errors, "Mobile menu: shared introduction does not use the enterprise voice")
                 page.keyboard.press("Escape")
                 if menu.is_visible() or menu_button.get_attribute("aria-expanded") != "false":
                     fail(errors, "Mobile menu did not close on Escape")
