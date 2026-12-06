@@ -137,6 +137,9 @@ def run_tests():
                         backdrop_count = page.locator("[data-menu-backdrop]").count()
                         if backdrop_count != 1:
                             fail(errors, f"{label} {route}: expected one menu backdrop, found {backdrop_count}")
+                        search_target = page.locator(".site-header .search-toggle").bounding_box()
+                        if not search_target or search_target["width"] < 24 or search_target["height"] < 24:
+                            fail(errors, f"{label} {route}: search control target is smaller than 24×24 CSS px: {search_target}")
                         metrics = page.evaluate("""() => {
                           const main = document.querySelector('main');
                           const rect = main?.getBoundingClientRect();
