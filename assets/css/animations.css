@@ -152,8 +152,10 @@ body#top .profile-hero .portrait-frame img {
  transition: background-color 160ms ease;
 }
 }
+/* The pillar letters begin above the viewport, so let them fall across the card edge. */
 body#top .home-identity-card {
-
+  overflow: visible;
+  z-index: 1;
   animation: glab-identity-enter 760ms cubic-bezier(.2,.75,.25,1) both;
 }
 body#top .home-identity-title.is-typing::after,
@@ -168,7 +170,7 @@ body#top .home-identity-card .home-role-letter {
   display: inline-block;
   transform-origin: 50% 85%;
   animation-name: glab-pillar-letter-drop, glab-pillar-letter-wave;
-  animation-duration: 720ms, 10s;
+  animation-duration: 720ms, 4s;
   animation-timing-function:
     cubic-bezier(.18,.82,.22,1.08),
     cubic-bezier(.22,.7,.25,1);
@@ -199,7 +201,7 @@ body#top .home-identity-symbol img {
 @keyframes glab-pillar-letter-drop {
   from {
     opacity: 0;
-    transform: translateY(-2.1em) rotateX(55deg) scale(.96);
+    transform: translateY(calc(-100vh - 8rem)) rotateX(55deg) scale(.96);
   }
   68% {
     opacity: 1;
@@ -216,11 +218,11 @@ body#top .home-identity-symbol img {
     transform: translateY(0) scale(1);
     text-shadow: none;
   }
-  1.2% {
-    transform: translateY(-.2em) scale(1.06);
-    text-shadow: 0 0 .42em currentColor;
+  8% {
+    transform: translateY(-.16em) scale(1.045);
+    text-shadow: 0 0 .35em currentColor;
   }
-  2.4% {
+  16% {
     transform: translateY(0) scale(1);
     text-shadow: none;
   }
