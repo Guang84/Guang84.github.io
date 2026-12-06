@@ -420,6 +420,23 @@ for unwanted in ("README.md", "requirements.txt", "LICENSE.txt", "CHANGELOG-QUAL
 for unwanted in ('assets/projects/noney-bsnl-broadband-nms/dashboard.png','assets/projects/noney-bsnl-broadband-nms/admin-tools.png'):
     if (SITE/unwanted).exists(): fail(f'Removed screenshot still in public deployment: {unwanted}')
 
+# Keep the JavaScript entry point focused on startup; page-loader behaviour is a feature module.
+main_js = SITE / "assets/js/main.js"
+page_loader_js = SITE / "assets/js/features/page-loader.js"
+if not main_js.is_file():
+    fail("Missing JavaScript entry point: assets/js/main.js")
+elif not page_loader_js.is_file():
+    fail("Missing page-loader feature module: assets/js/features/page-loader.js")
+else:
+    main_source = main_js.read_text(encoding="utf-8", errors="replace")
+    loader_source = page_loader_js.read_text(encoding="utf-8", errors="replace")
+    if 'from "./features/page-loader.js"' not in main_source or "initPageLoader()" not in main_source:
+        fail("assets/js/main.js must import and initialise the page-loader feature module")
+    if "function initGlabPageLoader" in main_source or "GLAB_LOADER_ASSET_BASE" in main_source:
+        fail("assets/js/main.js must not contain the page-loader implementation")
+    if "export function initPageLoader()" not in loader_source:
+        fail("assets/js/features/page-loader.js must export initPageLoader()")
+
 print(f'GLab site audit: {len(html_files)} HTML pages, {local_ref_count} local references, {image_count} images checked.')
 if warnings:
     for w in warnings: print('WARNING:',w)
