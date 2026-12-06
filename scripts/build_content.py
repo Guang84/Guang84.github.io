@@ -487,10 +487,14 @@ def sync_theme_bootstrap() -> list[str]:
         source = page.read_text(encoding="utf-8")
         updated, count = bootstrap_pattern.subn(lambda _: replacement, source, count=1)
         if count == 0:
-            if re.search(r'localStorage\.getItem\(["\']glab-theme["\']\)', source):
+            if 'var t = localStorage.getItem("glab-theme");' in source and 'removeAttribute("data-theme")' in source:
+                matched += 1
+            elif re.search(r'localStorage\\.getItem\\(["\\']glab-theme["\\']\\)', source):
                 errors.append(f"{public_path}: unsupported saved-theme bootstrap; expected the canonical theme bootstrap")
             elif font_size_bootstrap_pattern.search(source):
                 matched += 1
+            continue
+        matched += 1
             continue
         matched += 1
         if updated != source:
