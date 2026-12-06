@@ -220,6 +220,11 @@
 
   letter-spacing: .04em;
 }
+
+/* The founder signature sits on a fixed green pill, so keep its text white in both themes. */
+.site-footer .site-footer-founder-signature {
+  color: #fff;
+}
 .site-footer-grid {
 
   display: grid;
