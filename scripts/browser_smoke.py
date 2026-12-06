@@ -207,7 +207,13 @@ def run_tests():
                 page.wait_for_function(
                     """() => {
                       const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
-                      return words.length === 3 && words.every(node => getComputedStyle(node).animationName.includes('glab-role-drop'));
+                      const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
+                      return words.length === 3 && letters.length === 26
+                        && letters.every(node => {
+                          const names = getComputedStyle(node).animationName;
+                          return names.includes('glab-pillar-letter-drop')
+                            && names.includes('glab-pillar-letter-wave');
+                        });
                     }""",
                     timeout=5000,
                 )
@@ -220,6 +226,7 @@ def run_tests():
                   const cursor = getComputedStyle(title, '::after');
                   const logoStyle = getComputedStyle(logo);
                   const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
+                  const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
                   const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
                   return {
                     kickerCount: document.querySelectorAll('.home-identity-card .hero-kicker').length,
@@ -235,9 +242,11 @@ def run_tests():
                     glowAnimation: before.animationName,
                     afterContent: after.content,
                     roleCount: words.length,
-                    roleNames: words.map(node => node.textContent.trim()),
-                    roleAnimations: words.map(node => getComputedStyle(node).animationName),
-                    roleDelays: words.map(node => getComputedStyle(node).animationDelay),
+                    roleNames: words.map(node => node.getAttribute('aria-label') || node.textContent.trim()),
+                    roleLetterCounts: words.map(node => node.querySelectorAll('.home-role-letter').length),
+                    roleLetterAnimations: letters.map(node => getComputedStyle(node).animationName),
+                    roleLetterIterations: letters.map(node => getComputedStyle(node).animationIterationCount),
+                    roleLetterDelays: letters.map(node => getComputedStyle(node).animationDelay),
                     separatorCount: roleSeparators.length,
                   };
                 }""")
@@ -251,11 +260,14 @@ def run_tests():
                     fail(errors, f"Home identity: logo heartbeat or glow effect is missing: {identity}")
                 if identity["logoBorder"] != "0px" or identity["logoRadius"] != "0px" or identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
                     fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
-                if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleAnimations"] != ["glab-role-drop"] * 3 or identity["roleDelays"] != ["1.25s", "1.55s", "1.85s"] or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: pillar words are not staggered in the approved order: {identity}")
+                if identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleLetterCounts"] != [6, 10, 10] or len(identity["roleLetterAnimations"]) != 26 or any(
+                    "glab-pillar-letter-drop" not in name or "glab-pillar-letter-wave" not in name
+                    for name in identity["roleLetterAnimations"]
+                ) or any(value != "1, infinite" for value in identity["roleLetterIterations"]) or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: matrix-drop and recurring wave sequence is incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
-                  roleAnimations: [...card.querySelectorAll(".home-role-word")].map(node => getComputedStyle(node).animationName),
+                  roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
                   logoAnimation: getComputedStyle(card.querySelector(".home-identity-symbol img")).animationName,
                   cursorAnimation: getComputedStyle(card.querySelector(".home-identity-title"), "::after").animationName,
                 })""")
