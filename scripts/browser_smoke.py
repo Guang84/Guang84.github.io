@@ -106,7 +106,7 @@ def run_tests():
             context = browser.new_context(
                 viewport={"width": 1280, "height": 900},
                 service_workers="block",
-                reduced_motion="no-preference",
+                reduced_motion="reduce",
             )
             context.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             context.route("https://fonts.gstatic.com/**", lambda route: route.abort())
@@ -190,6 +190,8 @@ def run_tests():
                 )
             except PlaywrightTimeoutError:
                 fail(errors, "Home page: enterprise identity or introduction did not render from site configuration")
+
+            page.emulate_media(reduced_motion="no-preference")
 
             # The identity card must retain its full title, falling pillar sequence and borderless heartbeat logo.
             try:
