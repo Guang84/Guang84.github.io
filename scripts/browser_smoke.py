@@ -244,6 +244,7 @@ def run_tests():
                     afterContent: after.content,
                     roleCount: words.length,
                     roleNames: words.map(node => node.getAttribute('aria-label') || node.textContent.trim()),
+                    roleRoles: words.map(node => node.getAttribute('role')),
                     roleLetterCounts: words.map(node => node.querySelectorAll('.home-role-letter').length),
                     roleLetterAnimations: letters.map(node => getComputedStyle(node).animationName),
                     roleLetterDurations: letters.map(node => getComputedStyle(node).animationDuration),
@@ -265,7 +266,7 @@ def run_tests():
                 if identity["cardOverflow"] != "visible" or identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleLetterCounts"] != [6, 10, 10] or len(identity["roleLetterAnimations"]) != 26 or any(
                     "glab-pillar-letter-drop" not in name or "glab-pillar-letter-wave" not in name
                     for name in identity["roleLetterAnimations"]
-                ) or any(value != "720ms, 4s" for value in identity["roleLetterDurations"]) or any(
+                ) or identity["roleRoles"] != ["group", "group", "group"] or any(value != "0.72s, 4s" for value in identity["roleLetterDurations"]) or any(
                     value != "1, infinite" for value in identity["roleLetterIterations"]
                 ) or identity["separatorCount"] != 2:
                     fail(errors, f"Home identity: off-card matrix drop and 4-second wave sequence is incomplete: {identity}")
