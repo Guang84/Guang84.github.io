@@ -1,0 +1,58 @@
+/* Motion module: animation keyframes, reveal states and the profile greeting motion. */
+
+
+.wave{
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hello 2.6s ease-in-out 1;
+}
+
+@keyframes wave-hello{
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .wave{
+    animation: none;
+  }
+}
+
+
+@keyframes orbit-spin{
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+
+.reveal-ready{
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s ease var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-ready.is-revealed{
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal-ready{
+    opacity: 1;
+    transform: none;
+  }
+}
