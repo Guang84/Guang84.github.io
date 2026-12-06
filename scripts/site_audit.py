@@ -78,8 +78,9 @@ for page in html_files:
         image_count += 1
         if not has_alt: fail(f'{rel}: image missing alt attribute: {src}')
     text=page.read_text(encoding='utf-8')
-    if re.search(r"""localStorage\.getItem\(["']glab-theme["']\)""", text, re.I):
-        fail(f"{rel}: saved theme bootstrap must not override the operating-system theme")
+    if re.search(r"""localStorage\\.getItem\\(["']glab-theme["']\\)""", text, re.I):
+        if not re.search(r"""dataset\\.theme\\s*=\\s*t""", text) or not re.search(r"""removeAttribute\\(["']data-theme["']\\)""", text):
+            fail(f"{rel}: theme bootstrap must restore explicit light/dark choices and leave system mode unset")
     if rel == "about.html" and re.search(r"\b(?:Manipur|Northeast India|North-East India)\b", text, re.I):
         fail("about.html: regional location text must remain absent from the enterprise profile")
     footer_match = re.search(r'<footer\b(?=[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'])[^>]*>[\s\S]*?</footer>', text, re.I)
