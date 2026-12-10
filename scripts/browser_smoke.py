@@ -737,9 +737,11 @@ def run_tests():
                 menu = page.locator("[data-mobile-menu]")
                 if not menu.is_visible() or menu_button.get_attribute("aria-expanded") != "true":
                     fail(errors, "Mobile menu did not open or update aria-expanded")
-                menu_copy = menu.locator(".glab-menu-intro").text_content() or ""
-                if "Explore our engineering work" not in menu_copy:
-                    fail(errors, "Mobile menu: shared introduction does not use the enterprise voice")
+                menu_intro = menu.locator(".glab-menu-intro")
+                if menu_intro.locator("h2").inner_text().strip() != "Explore GLab":
+                    fail(errors, "Mobile menu: Explore GLab heading is missing")
+                if menu_intro.locator(":scope > p:not(.eyebrow)").count() != 0:
+                    fail(errors, "Mobile menu: descriptive introduction line should be absent")
                 page.keyboard.press("Escape")
                 if menu.is_visible() or menu_button.get_attribute("aria-expanded") != "false":
                     fail(errors, "Mobile menu did not close on Escape")
