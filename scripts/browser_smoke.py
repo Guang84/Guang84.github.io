@@ -740,7 +740,7 @@ def run_tests():
                 menu_intro = menu.locator(".glab-menu-intro")
                 if menu_intro.locator("h2").inner_text().strip() != "Explore GLab":
                     fail(errors, "Mobile menu: Explore GLab heading is missing")
-                if menu_intro.locator("> p:not(.eyebrow)").count() != 0:
+                if menu_intro.locator(":scope > p:not(.eyebrow)").count() != 0:
                     fail(errors, "Mobile menu: descriptive introduction line should be absent")
                 page.keyboard.press("Escape")
                 if menu.is_visible() or menu_button.get_attribute("aria-expanded") != "false":
