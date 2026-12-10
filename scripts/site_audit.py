@@ -103,11 +103,11 @@ for page in html_files:
         for class_name in ("site-footer-highlight-technology", "site-footer-highlight-nature"):
             if not re.search(rf"""<span\b(?=[^>]*\bclass=["'][^"']*\b{class_name}\b)""", footer_html, re.I):
                 fail(f"{rel}: enterprise statement is missing the {class_name} text highlight")
-        if not re.search(r"""<span\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-founder-signature\b)[^>]*>\s*— GLab Enterprise\s*</span>""", footer_html, re.I):
-            fail(f"{rel}: enterprise signature must appear as — GLab Enterprise")
+        if not re.search(r"""<span\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-founder-signature\b)[^>]*>\s*— Founder\s*</span>""", footer_html, re.I):
+            fail(f"{rel}: founder signature must appear as — Founder")
         motto_match = re.search(r"""<p\b(?=[^>]*\bclass=["'][^"']*\bsite-footer-motto\b[^"']*["'])[^>]*>(.*?)</p>""", footer_html, re.I | re.S)
         motto_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", motto_match.group(1))).strip() if motto_match else ""
-        expected_motto = "We believe technology and nature can thrive in harmony. — GLab Enterprise"
+        expected_motto = "I believe in building a future where technology and nature co-exist harmoniously. — Founder"
         if motto_text != expected_motto:
             fail(f'{rel}: footer motto must be the single approved GLab nature and innovation statement')
         if re.search(r"""class=["'][^"']*\bsite-footer-commitment\b""", footer_html, re.I):
