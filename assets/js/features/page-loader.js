@@ -80,6 +80,8 @@ function createLocalLoaderFallback() {
   content.className = "glab-loader-fallback__content";
   const mark = document.createElement("img");
   mark.src = "/assets/brand/glab-mark-256.png";
+  mark.width = 256;
+  mark.height = 256;
   mark.alt = "";
   mark.setAttribute("aria-hidden", "true");
   const label = document.createElement("span");
