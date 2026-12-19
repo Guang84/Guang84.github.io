@@ -159,7 +159,76 @@
         <a class="button-secondary" href="https://wa.me/916009875232?text=Hello%20GLab%20Enterprise%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">WhatsApp Business · +91 60098 75232 ↗</a>
         <a class="button-secondary" href="https://github.com/Guang84" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
       </p>
-      <nav class="page-map" aria-label="On this page"><h2 class="page-map-title">On This Page</h2><ol><li><a href="#what-to-include-in-your-message" data-page-map-link="">What to include in your message</a></li><li><a href="#please-keep-sensitive-information-out-of-email" data-page-map-link="">Please keep sensitive information out of email</a></li><li><a href="#enquiry-handling" data-page-map-link="">Enquiry handling</a></li></ol></nav>
+
+      <section class="detail-section enquiry-section" id="enquiry-form" aria-labelledby="enquiry-form-title">
+        <h2 id="enquiry-form-title">Send an enquiry</h2>
+        <p>Share a little about what you need so GLab can understand the request before responding. Required fields are marked.</p>
+        <form class="enquiry-form" data-enquiry-form>
+          <div class="enquiry-form-grid">
+            <div class="enquiry-field">
+              <label for="enquiry-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="enquiry-field">
+              <label for="enquiry-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+            </div>
+            <div class="enquiry-field">
+              <label for="enquiry-organisation">Organisation or business</label>
+              <input id="enquiry-organisation" name="organisation" type="text" autocomplete="organization" maxlength="120">
+            </div>
+            <div class="enquiry-field">
+              <label for="enquiry-type">Type of enquiry <span aria-hidden="true">*</span></label>
+              <select id="enquiry-type" name="enquiryType" required>
+                <option value="">Select an enquiry type</option>
+                <option>Product or software enquiry</option>
+                <option>Technical services or project discussion</option>
+                <option>GLabNetOps discussion</option>
+                <option>Collaboration proposal</option>
+                <option>Environmental initiative</option>
+                <option>Website feedback or correction</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="enquiry-field">
+              <label for="enquiry-interest">Product or area of interest</label>
+              <select id="enquiry-interest" name="interest">
+                <option value="">Not applicable / not sure</option>
+                <option>GLabNetOps</option>
+                <option>ISP operations and broadband systems</option>
+                <option>Network monitoring and diagnostics</option>
+                <option>GIS, network mapping and fibre planning</option>
+                <option>Web applications and automation</option>
+                <option>Other engineering work</option>
+              </select>
+            </div>
+            <div class="enquiry-field">
+              <label for="enquiry-timeframe">Expected timeframe</label>
+              <select id="enquiry-timeframe" name="timeframe">
+                <option value="">Not decided</option>
+                <option>As soon as practical</option>
+                <option>Within one month</option>
+                <option>Within three months</option>
+                <option>Exploratory discussion only</option>
+              </select>
+            </div>
+            <div class="enquiry-field enquiry-field-wide">
+              <label for="enquiry-message">What would you like to discuss? <span aria-hidden="true">*</span></label>
+              <textarea id="enquiry-message" name="message" rows="6" maxlength="2500" required placeholder="Describe the requirement, intended outcome, relevant context and any important constraints."></textarea>
+              <p class="enquiry-form-note">Please do not include passwords, API keys, customer records, private network diagrams, unredacted logs or other sensitive information.</p>
+            </div>
+          </div>
+          <label class="enquiry-confirmation" for="enquiry-safe">
+            <input id="enquiry-safe" name="safeToSend" type="checkbox" required>
+            <span>I confirm that the message does not contain passwords, access credentials, customer data or other sensitive information.</span>
+          </label>
+          <button class="button" type="submit">Prepare email enquiry ↗</button>
+          <p class="enquiry-status" data-enquiry-status role="status" aria-live="polite"></p>
+        </form>
+        <p class="enquiry-form-note">This form prepares a message in your email application. It does not send automatically or submit information to a GLab website server. Review the draft and choose Send in your email application.</p>
+        <noscript><p>JavaScript is required to prepare the form. You can send your enquiry directly to <a href="mailto:he.3.glab.verse@gmail.com">he.3.glab.verse@gmail.com</a>.</p></noscript>
+      </section>
+      <nav class="page-map" aria-label="On this page"><h2 class="page-map-title">On This Page</h2><ol><li><a href="#enquiry-form" data-page-map-link="">Enquiry email form</a></li><li><a href="#what-to-include-in-your-message" data-page-map-link="">What to include in your message</a></li><li><a href="#please-keep-sensitive-information-out-of-email" data-page-map-link="">Please keep sensitive information out of email</a></li><li><a href="#enquiry-handling" data-page-map-link="">Enquiry handling</a></li><li><a href="#responsible-security-disclosure" data-page-map-link="">Responsible security disclosure</a></li></ol></nav>
 <section class="detail-section" id="what-to-include">
         <h2 id="what-to-include-in-your-message">What to include in your message</h2>
         <ul>
@@ -179,6 +248,10 @@
         <p>
           GLab Enterprise is an independently operated sole proprietorship. We review enquiries and respond as availability permits. This contact channel is not a 24-hour support desk or emergency service. No response-time or service-level commitment is implied. For product-specific technical information, review the public project overview and linked source repository where available; access to some development repositories may be restricted.
         </p>
+      </section>
+      <section class="detail-section" id="responsible-security-disclosure">
+        <h2>Responsible security disclosure</h2>
+        <p>For a suspected security vulnerability in this website or software maintained by GLab, please use the private reporting instructions in the <a href="https://github.com/Guang84/Guang84.github.io/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">GLab security policy ↗</a>. Please do not publish exploit details or include secrets in a general enquiry.</p>
       </section>
     </main>
 
