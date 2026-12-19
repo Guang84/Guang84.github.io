@@ -21,6 +21,7 @@ import { initShare } from "./features/share.js";
 import { initCodeCopy } from "./features/code-copy.js";
 import { initContent } from "./features/content.js";
 import { initSupportCopy } from "./features/support-copy.js";
+import { initEnquiryForm } from "./features/enquiry-form.js";
 import { initPageLoader } from "./features/page-loader.js";
 
 
@@ -37,6 +38,7 @@ const FEATURES = [
   ["share", initShare],
   ["code-copy", initCodeCopy],
   ["support-copy", initSupportCopy],
+  ["enquiry-form", initEnquiryForm],
   ["page-map", initPageMap],
 ];
 

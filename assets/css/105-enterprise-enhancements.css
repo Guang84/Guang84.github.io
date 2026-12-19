@@ -1,0 +1,170 @@
+
+/* Founder profile, enterprise update timeline and privacy-conscious enquiry form. */
+.founder-profile {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.founder-portrait {
+  width: 100%;
+  max-width: 10rem;
+  margin: 0;
+  text-align: center;
+}
+.founder-portrait a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.founder-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.founder-portrait figcaption {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+.founder-copy p:first-child {
+  margin-top: 0;
+}
+.founder-role {
+  color: var(--clay);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: var(--text-s);
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+.whats-new-list {
+  display: grid;
+  gap: 0;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.whats-new-entry {
+  display: grid;
+  grid-template-columns: minmax(9rem, .42fr) minmax(0, 1.58fr);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.whats-new-date {
+  color: var(--blue);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+.whats-new-entry h3 {
+  margin: 0 0 .45rem;
+  font-size: var(--text-m);
+  line-height: 1.4;
+}
+.whats-new-entry p {
+  margin: .4rem 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.enquiry-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.2rem;
+}
+.enquiry-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.enquiry-field {
+  display: grid;
+  align-content: start;
+  gap: .42rem;
+  min-width: 0;
+}
+.enquiry-field-wide {
+  grid-column: 1 / -1;
+}
+.enquiry-field label {
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+.enquiry-field input,
+.enquiry-field select,
+.enquiry-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: .72rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.enquiry-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+.enquiry-field input:focus-visible,
+.enquiry-field select:focus-visible,
+.enquiry-field textarea:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+.enquiry-confirmation {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  color: var(--muted);
+  font-size: var(--text-s);
+  line-height: 1.55;
+}
+.enquiry-confirmation input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: .15rem 0 0;
+  accent-color: var(--aqua);
+}
+.enquiry-form-note,
+.enquiry-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+.enquiry-status:not(:empty) {
+  padding: .7rem .85rem;
+  border-left: 3px solid var(--aqua);
+  background: var(--surface-2);
+}
+@media (max-width: 680px) {
+  .founder-profile {
+    grid-template-columns: 1fr;
+  }
+  .founder-portrait {
+    max-width: 8rem;
+  }
+  .whats-new-entry {
+    grid-template-columns: 1fr;
+    gap: .35rem;
+  }
+  .enquiry-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .enquiry-field-wide {
+    grid-column: auto;
+  }
+}
