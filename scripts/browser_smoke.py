@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import json
 import os
 import sys
 import threading
@@ -565,10 +566,69 @@ def run_tests():
                     for phrase in phrases:
                         if phrase not in legal_text:
                             fail(errors, f"{route}: missing policy content: {phrase}")
-                    if "Last updated: November 4, 2026." not in legal_text:
-                        fail(errors, f"{route}: missing current policy revision date")
+                    expected_revision = {
+                        "/privacy.html": "Last updated: December 19, 2026.",
+                        "/terms.html": "Last updated: November 4, 2026.",
+                    }[route]
+                    if expected_revision not in legal_text:
+                        fail(errors, f"{route}: missing expected policy revision date: {expected_revision}")
             except Exception as exc:
                 fail(errors, f"Legal policy page check failed: {type(exc).__name__}: {exc}")
+
+
+            # The enquiry form is client-side only; verify fields and browser validation.
+            try:
+                page.goto(base_url + "/contact.html", wait_until="load")
+                enquiry_form = page.locator("form[data-enquiry-form]")
+                if enquiry_form.count() != 1 or not enquiry_form.is_visible():
+                    fail(errors, "Contact page: enquiry form is missing or not visible")
+                else:
+                    required_fields = ("#enquiry-name", "#enquiry-email", "#enquiry-type", "#enquiry-message", "#enquiry-safe")
+                    for selector in required_fields:
+                        field = enquiry_form.locator(selector)
+                        if field.count() != 1 or not field.is_visible() or field.get_attribute("required") is None:
+                            fail(errors, f"Contact page: required enquiry field is missing or not accessible: {selector}")
+                    email_field = enquiry_form.locator("#enquiry-email")
+                    if email_field.get_attribute("type") != "email":
+                        fail(errors, "Contact page: email field must use native email validation")
+                    if enquiry_form.evaluate("(form) => form.checkValidity()") is not False:
+                        fail(errors, "Contact page: empty enquiry form should be invalid")
+                    enquiry_form.locator("#enquiry-name").fill("UI test")
+                    email_field.fill("visitor@example.test")
+                    enquiry_form.locator("#enquiry-type").select_option(label="GLabNetOps discussion")
+                    enquiry_form.locator("#enquiry-message").fill("Testing the enquiry form validation only.")
+                    enquiry_form.locator("#enquiry-safe").check()
+                    if enquiry_form.evaluate("(form) => form.checkValidity()") is not True:
+                        fail(errors, "Contact page: valid enquiry values should satisfy browser validation")
+            except Exception as exc:
+                fail(errors, f"Contact enquiry form check failed: {type(exc).__name__}: {exc}")
+
+            # GLabNetOps must advertise SoftwareApplication metadata with an accurate URL and category.
+            try:
+                page.goto(base_url + "/projects/glabnetops/", wait_until="load")
+                structured_data = page.locator('script[type="application/ld+json"]').all_text_contents()
+                application_entities = []
+                for raw in structured_data:
+                    try:
+                        data = json.loads(raw)
+                    except json.JSONDecodeError:
+                        continue
+                    if data.get("@type") == "SoftwareApplication":
+                        application_entities.append(data)
+                if len(application_entities) != 1:
+                    fail(errors, f"GLabNetOps: expected one SoftwareApplication schema entity, found {len(application_entities)}")
+                else:
+                    app = application_entities[0]
+                    if app.get("name") != "GLabNetOps":
+                        fail(errors, "GLabNetOps: SoftwareApplication schema name is incorrect")
+                    if app.get("applicationCategory") != "BusinessApplication":
+                        fail(errors, "GLabNetOps: SoftwareApplication schema category is incorrect")
+                    if app.get("url") != "https://guang84.github.io/projects/glabnetops/":
+                        fail(errors, "GLabNetOps: SoftwareApplication schema URL is incorrect")
+                    if "planned feature in development" not in " ".join(app.get("featureList", [])).lower():
+                        fail(errors, "GLabNetOps: planned topology feature must be distinguished from current capabilities")
+            except Exception as exc:
+                fail(errors, f"GLabNetOps structured-data check failed: {type(exc).__name__}: {exc}")
 
             # Project contents maps must be visible and link to real sections.
             try:
