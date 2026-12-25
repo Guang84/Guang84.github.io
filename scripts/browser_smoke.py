@@ -260,6 +260,7 @@ def run_tests():
                     matrixStreamCount: matrixStreams.length,
                     matrixStreamAnimations: matrixStreams.map(node => getComputedStyle(node).animationName),
                     matrixStreamDurations: matrixStreams.map(node => parseFloat(getComputedStyle(node).animationDuration)),
+                    registrationNumberColor: getComputedStyle(document.querySelector(".home-udyam strong")).color,
                     matrixOpacityLevels: matrixStreams.map(node => parseFloat(getComputedStyle(node).getPropertyValue("--matrix-opacity"))),
                     matrixGlyphCounts: matrixStreams.map(node => node.querySelectorAll(".home-matrix-glyph").length),
                     separatorCount: roleSeparators.length,
@@ -286,8 +287,8 @@ def run_tests():
                     for schedule in identity["wordDropSchedules"]
                 ) or any(value < 0.48 or value > 0.68 for value in identity["matrixOpacityLevels"]) or any(
                     value < 13 or value > 18 for value in identity["matrixGlyphCounts"]
-                ) or any(value < 3.2 or value > 4.4 for value in identity["matrixStreamDurations"]) or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: extended Matrix rain and three separately timed letter cascades are incomplete: {identity}")
+                ) or any(value != 7 for value in identity["matrixStreamDurations"]) or identity["registrationNumberColor"] != "rgb(198, 40, 40)" or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: seven-second Matrix rain, red registration number and three separately timed letter cascades are incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
