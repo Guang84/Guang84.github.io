@@ -4,6 +4,7 @@ import { safeUrl } from "./content.js";
 
 const isExternal = (url) => /^https?:\/\//.test(url);
 
+const MATRIX_RAIN_WINDOW_MS = 7000;
 const MATRIX_GLYPHS = Array.from(
   "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>+-*/=%",
 );
@@ -28,17 +29,22 @@ function renderMatrixRain(card) {
     );
 
     stream.replaceChildren(...glyphs);
+    const streamDurationSeconds = Number((1.85 + Math.random() * 1.05).toFixed(2));
+    const streamDurationMs = streamDurationSeconds * 1000;
+    const streamDelayMs = Math.round(
+      (index / (streamCount - 1)) * (MATRIX_RAIN_WINDOW_MS - streamDurationMs),
+    );
     stream.style.setProperty(
       "--matrix-x",
       `${((index + 0.5) / streamCount) * 100}%`,
     );
     stream.style.setProperty(
       "--matrix-duration",
-      "7s",
+      `${streamDurationSeconds.toFixed(2)}s`,
     );
     stream.style.setProperty(
       "--matrix-delay",
-      `${Math.round(Math.random() * 360)}ms`,
+      `${streamDelayMs}ms`,
     );
     stream.style.setProperty(
       "--matrix-opacity",
