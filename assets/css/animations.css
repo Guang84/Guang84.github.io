@@ -184,7 +184,7 @@ body#top .home-identity-card .home-matrix-stream {
   opacity: 0;
   text-shadow: 0 0 .7em currentColor, 0 0 1.15em color-mix(in srgb, currentColor 58%, transparent);
   will-change: transform, opacity;
-  animation: glab-matrix-stream var(--matrix-duration, 7s) linear var(--matrix-delay, 0ms) both;
+  animation: glab-matrix-stream var(--matrix-duration, 2.4s) linear var(--matrix-delay, 0ms) both;
 }
 body#top .home-identity-card .home-matrix-glyph {
   display: block;
