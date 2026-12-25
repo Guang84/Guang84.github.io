@@ -2102,9 +2102,19 @@ html:not([data-theme]) body#top .home-identity-card .home-udyam > span {
     color: #ff8178;
 }
 }
+html[data-theme="dark"] body#top .home-identity-card .home-udyam strong {
+
+  color: #ff7777;
+}
+@media (prefers-color-scheme: dark) {
+html:not([data-theme]) body#top .home-identity-card .home-udyam strong {
+
+    color: #ff7777;
+}
+}
 body#top .home-identity-card .home-udyam strong {
 
-  color: var(--blue);
+  color: #c62828;
 
   font-family: "DM Mono", ui-monospace, monospace;
 
