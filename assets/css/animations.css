@@ -152,15 +152,53 @@ body#top .profile-hero .portrait-frame img {
  transition: background-color 160ms ease;
 }
 }
-/* The pillar letters begin above the viewport, so let them fall across the card edge. */
+/* Matrix rain resolves into the three enterprise pillar words on first load. */
 body#top .home-identity-card {
   overflow: visible;
   z-index: 1;
   animation: glab-identity-enter 760ms cubic-bezier(.2,.75,.25,1) both;
 }
+body#top .home-identity-card .home-matrix-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+body#top .home-identity-card .home-matrix-stream {
+  position: absolute;
+  top: -100%;
+  left: var(--matrix-x, 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1ch;
+  height: 200%;
+  color: color-mix(in srgb, var(--aqua) 68%, var(--lime));
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: var(--matrix-size, .68rem);
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+  text-shadow: 0 0 .55em currentColor;
+  will-change: transform, opacity;
+  animation: glab-matrix-stream var(--matrix-duration, 2.2s) linear var(--matrix-delay, 0ms) both;
+}
+body#top .home-identity-card .home-matrix-glyph {
+  display: block;
+  opacity: .58;
+}
+body#top .home-identity-card .home-matrix-glyph:first-child {
+  opacity: 1;
+  text-shadow: 0 0 .75em currentColor;
+}
+body#top .home-identity-card .home-identity-copy,
+body#top .home-identity-card .home-identity-symbol {
+  z-index: 1;
+}
 body#top .home-identity-title.is-typing::after,
 body#top .home-identity-title.is-typed::after {
-
   animation: glab-identity-caret 950ms steps(2, end) infinite;
 }
 body#top .home-identity-card .home-role-word {
@@ -169,61 +207,56 @@ body#top .home-identity-card .home-role-word {
 body#top .home-identity-card .home-role-letter {
   display: inline-block;
   transform-origin: 50% 85%;
-  animation-name: glab-pillar-letter-drop, glab-pillar-letter-wave;
-  animation-duration: 720ms, 4s;
-  animation-timing-function:
-    cubic-bezier(.18,.82,.22,1.08),
-    cubic-bezier(.22,.7,.25,1);
-  animation-delay: var(--drop-delay, 0ms), var(--wave-delay, 3.8s);
-  animation-iteration-count: 1, infinite;
-  animation-fill-mode: both, none;
+  animation: glab-matrix-letter-land 820ms cubic-bezier(.14,.82,.2,1.06) var(--drop-delay, 0ms) both;
+  will-change: transform, opacity, filter;
 }
 body#top .home-identity-symbol::before {
-
   animation: glab-symbol-glow 3.2s ease-in-out 1.2s infinite;
 }
 body#top .home-identity-symbol img {
-
   animation: glab-logo-heartbeat 3.2s ease-in-out 1.2s infinite;
 }
 @keyframes glab-identity-enter {
-
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
-
 }
 @keyframes glab-identity-caret {
-
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
-
 }
-@keyframes glab-pillar-letter-drop {
+@keyframes glab-matrix-stream {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  10%, 84% {
+    opacity: var(--matrix-opacity, .22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+@keyframes glab-matrix-letter-land {
   from {
     opacity: 0;
-    transform: translateY(calc(-100vh - 8rem)) rotateX(55deg) scale(.96);
+    filter: blur(2px);
+    transform: translate3d(0, calc(-100vh - 8rem), 0) rotateX(68deg) scale(.92);
+    text-shadow: none;
   }
-  68% {
+  70% {
     opacity: 1;
-    transform: translateY(.12em) rotateX(-7deg) scale(1.025);
+    filter: blur(0);
+    transform: translate3d(0, .15em, 0) rotateX(-7deg) scale(1.045);
+    text-shadow: 0 0 .7em currentColor;
+  }
+  86% {
+    transform: translate3d(0, -.035em, 0) rotateX(2deg) scale(.99);
   }
   to {
     opacity: 1;
-    transform: translateY(0) rotateX(0) scale(1);
-  }
-}
-
-@keyframes glab-pillar-letter-wave {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    text-shadow: none;
-  }
-  8% {
-    transform: translateY(-.16em) scale(1.045);
-    text-shadow: 0 0 .35em currentColor;
-  }
-  16% {
-    transform: translateY(0) scale(1);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0) scale(1);
     text-shadow: none;
   }
 }
@@ -251,9 +284,13 @@ body#top .home-identity-title.is-typing::after,
 body#top .home-identity-title.is-typed::after,
 body#top .home-identity-card .home-role-word,
 body#top .home-identity-card .home-role-letter,
-body#top .home-identity-card .home-role-separator {
+body#top .home-identity-card .home-role-separator,
+body#top .home-identity-card .home-matrix-stream {
 
     animation: none !important;
+}
+body#top .home-identity-card .home-matrix-rain {
+  display: none !important;
 }
 }
 
