@@ -5,6 +5,7 @@ import { safeUrl } from "./content.js";
 const isExternal = (url) => /^https?:\/\//.test(url);
 
 const MATRIX_RAIN_WINDOW_MS = 7000;
+const MATRIX_STREAM_START_SPREAD_MS = 650;
 const MATRIX_GLYPHS = Array.from(
   "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>+-*/=%",
 );
@@ -16,6 +17,7 @@ function renderMatrixRain(card) {
     className: "home-matrix-rain",
     "aria-hidden": "true",
   });
+  rain.style.setProperty("--matrix-window", `${MATRIX_RAIN_WINDOW_MS}ms`);
   const width = card.getBoundingClientRect().width || window.innerWidth || 360;
   const streamCount = Math.max(18, Math.min(40, Math.ceil(width / 26)));
   const streams = Array.from({ length: streamCount }, (_, index) => {
@@ -30,9 +32,8 @@ function renderMatrixRain(card) {
 
     stream.replaceChildren(...glyphs);
     const streamDurationSeconds = Number((1.85 + Math.random() * 1.05).toFixed(2));
-    const streamDurationMs = streamDurationSeconds * 1000;
     const streamDelayMs = Math.round(
-      (index / (streamCount - 1)) * (MATRIX_RAIN_WINDOW_MS - streamDurationMs),
+      Math.random() * MATRIX_STREAM_START_SPREAD_MS,
     );
     stream.style.setProperty(
       "--matrix-x",
