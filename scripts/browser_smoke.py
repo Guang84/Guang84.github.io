@@ -215,12 +215,10 @@ def run_tests():
                     """() => {
                       const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
                       const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
-                      return words.length === 3 && letters.length === 26
-                        && letters.every(node => {
-                          const names = getComputedStyle(node).animationName;
-                          return names.includes('glab-pillar-letter-drop')
-                            && names.includes('glab-pillar-letter-wave');
-                        });
+                      const streams = [...document.querySelectorAll('.home-identity-card .home-matrix-stream')];
+                      return words.length === 3 && letters.length === 26 && streams.length >= 18
+                        && letters.every(node => getComputedStyle(node).animationName.includes('glab-matrix-letter-land'))
+                        && streams.every(node => getComputedStyle(node).animationName.includes('glab-matrix-stream'));
                     }""",
                     timeout=5000,
                 )
@@ -235,6 +233,7 @@ def run_tests():
                   const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
                   const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
                   const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
+                  const matrixStreams = [...document.querySelectorAll('.home-identity-card .home-matrix-stream')];
                   return {
                     cardOverflow: getComputedStyle(document.querySelector('.home-identity-card')).overflow,
                     kickerCount: document.querySelectorAll('.home-identity-card .hero-kicker').length,
@@ -257,6 +256,8 @@ def run_tests():
                     roleLetterDurations: letters.map(node => getComputedStyle(node).animationDuration),
                     roleLetterIterations: letters.map(node => getComputedStyle(node).animationIterationCount),
                     roleLetterDelays: letters.map(node => getComputedStyle(node).animationDelay),
+                    matrixStreamCount: matrixStreams.length,
+                    matrixStreamAnimations: matrixStreams.map(node => getComputedStyle(node).animationName),
                     separatorCount: roleSeparators.length,
                   };
                 }""")
@@ -271,19 +272,24 @@ def run_tests():
                 if identity["logoBorder"] != "0px" or identity["logoRadius"] != "0px" or identity["symbolBorder"] != "0px" or identity["beforeBorder"] != "0px" or identity["afterContent"] != "none":
                     fail(errors, f"Home identity: circular logo border/ring should be absent: {identity}")
                 if identity["cardOverflow"] != "visible" or identity["roleNames"] != ["Nature", "Technology", "Innovation"] or identity["roleLetterCounts"] != [6, 10, 10] or len(identity["roleLetterAnimations"]) != 26 or any(
-                    "glab-pillar-letter-drop" not in name or "glab-pillar-letter-wave" not in name
-                    for name in identity["roleLetterAnimations"]
-                ) or identity["roleRoles"] != ["group", "group", "group"] or any(value != "0.72s, 4s" for value in identity["roleLetterDurations"]) or any(
-                    value != "1, infinite" for value in identity["roleLetterIterations"]
+                    name != "glab-matrix-letter-land" for name in identity["roleLetterAnimations"]
+                ) or identity["roleRoles"] != ["group", "group", "group"] or any(
+                    value != "0.82s" for value in identity["roleLetterDurations"]
+                ) or any(value != "1" for value in identity["roleLetterIterations"]) or identity["matrixStreamCount"] < 18 or any(
+                    name != "glab-matrix-stream" for name in identity["matrixStreamAnimations"]
                 ) or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: off-card matrix drop and 4-second wave sequence is incomplete: {identity}")
+                    fail(errors, f"Home identity: Matrix character rain and staggered pillar-letter landing are incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
+                  matrixStreams: [...card.querySelectorAll(".home-matrix-stream")].map(node => getComputedStyle(node).animationName),
+                  matrixDisplay: getComputedStyle(card.querySelector(".home-matrix-rain")).display,
                   logoAnimation: getComputedStyle(card.querySelector(".home-identity-symbol img")).animationName,
                   cursorAnimation: getComputedStyle(card.querySelector(".home-identity-title"), "::after").animationName,
                 })""")
-                if any(name != "none" for name in reduced_motion_state["roleAnimations"]) or reduced_motion_state["logoAnimation"] != "none" or reduced_motion_state["cursorAnimation"] != "none":
+                if any(name != "none" for name in reduced_motion_state["roleAnimations"]) or any(
+                    name != "none" for name in reduced_motion_state["matrixStreams"]
+                ) or reduced_motion_state["matrixDisplay"] != "none" or reduced_motion_state["logoAnimation"] != "none" or reduced_motion_state["cursorAnimation"] != "none":
                     fail(errors, f"Home identity: reduced-motion preference did not disable motion: {reduced_motion_state}")
                 page.emulate_media(reduced_motion="no-preference")
                 page.set_viewport_size({"width": 320, "height": 780})
