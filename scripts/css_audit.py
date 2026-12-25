@@ -279,7 +279,22 @@ def main() -> int:
     # Functional modules keep mobile-menu rules and reusable motion definitions isolated.
     module_expectations = {
         "menu.css": (".mobile-menu.glab-menu-panel", ".glab-menu-intro", ".menu-backdrop", ".menu-toggle"),
-        "animations.css": ("@keyframes wave-hello", "@keyframes orbit-spin", "@keyframes glab-menu-enter", "@keyframes glab-pillar-letter-drop", "@keyframes glab-pillar-letter-wave", ".home-role-letter", "overflow: visible;", "translateY(calc(-100vh - 8rem))", "animation-duration: 720ms, 4s", "@keyframes glab-logo-heartbeat", "@keyframes glab-symbol-glow", ".reveal-ready"),
+        "animations.css": (
+            "@keyframes wave-hello",
+            "@keyframes orbit-spin",
+            "@keyframes glab-menu-enter",
+            "@keyframes glab-matrix-stream",
+            "@keyframes glab-matrix-letter-land",
+            ".home-matrix-rain",
+            ".home-matrix-stream",
+            ".home-role-letter",
+            "overflow: visible;",
+            "calc(-100vh - 8rem)",
+            "animation: glab-matrix-letter-land 820ms",
+            "@keyframes glab-logo-heartbeat",
+            "@keyframes glab-symbol-glow",
+            ".reveal-ready",
+        ),
     }
     # The homepage word wrappers need a valid named grouping role for their accessible labels.
     site_config_path = ROOT / "assets" / "js" / "features" / "site-config.js"
@@ -287,6 +302,8 @@ def main() -> int:
         site_config_source = site_config_path.read_text(encoding="utf-8")
         if 'role: "group"' not in site_config_source or '"aria-label": String(role)' not in site_config_source:
             errors.append("site-config.js: animated pillar words must expose a valid named group to assistive technology")
+        if "function renderMatrixRain" not in site_config_source or "home-matrix-rain" not in site_config_source or "MATRIX_GLYPHS" not in site_config_source:
+            errors.append("site-config.js: homepage pillar animation must render decorative Matrix character streams")
 
     module_paths = {}
     for filename, required_content in module_expectations.items():
