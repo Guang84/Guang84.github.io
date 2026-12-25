@@ -2064,6 +2064,50 @@ body#top .home-identity-card .home-role-separator {
 
   font-style: normal;
 }
+body#top .home-identity-card .home-udyam {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: baseline;
+
+  gap: .2rem .5rem;
+
+  margin: .65rem 0 0;
+
+  color: var(--muted);
+
+  font-size: clamp(.72rem, 1vw, .86rem);
+
+  line-height: 1.4;
+
+  letter-spacing: .015em;
+
+  overflow-wrap: anywhere;
+}
+body#top .home-identity-card .home-udyam strong {
+
+  color: var(--blue);
+
+  font-family: "DM Mono", ui-monospace, monospace;
+
+  font-size: .96em;
+
+  font-weight: 650;
+
+  letter-spacing: .005em;
+}
+@media (max-width: 640px) {
+body#top .home-identity-card .home-udyam {
+
+    margin-top: .45rem;
+
+    font-size: .68rem;
+
+    line-height: 1.5;
+}
+}
 body#top .home-identity-card .home-role-word {
 
   opacity: 1;
