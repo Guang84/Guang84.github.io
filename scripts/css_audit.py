@@ -287,6 +287,8 @@ def main() -> int:
             "@keyframes glab-matrix-letter-land",
             ".home-matrix-rain",
             ".home-matrix-stream",
+            "font-size: var(--matrix-size, .86rem);",
+            "opacity: .84;",
             ".home-role-letter",
             "overflow: visible;",
             "calc(-100vh - 8rem)",
@@ -304,6 +306,8 @@ def main() -> int:
             errors.append("site-config.js: animated pillar words must expose a valid named group to assistive technology")
         if "function renderMatrixRain" not in site_config_source or "home-matrix-rain" not in site_config_source or "MATRIX_GLYPHS" not in site_config_source:
             errors.append("site-config.js: homepage pillar animation must render decorative Matrix character streams")
+        if "const wordStartDelays = [1000, 2850, 5150]" not in site_config_source or "const letterStagger = 110" not in site_config_source:
+            errors.append("site-config.js: Nature, Technology and Innovation must fall in distinct staggered sequences")
 
     module_paths = {}
     for filename, required_content in module_expectations.items():
