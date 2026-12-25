@@ -175,23 +175,25 @@ body#top .home-identity-card .home-matrix-stream {
   justify-content: space-between;
   width: 1ch;
   height: 200%;
-  color: color-mix(in srgb, var(--aqua) 68%, var(--lime));
+  color: color-mix(in srgb, #00a86b 82%, var(--ink));
   font-family: "DM Mono", ui-monospace, monospace;
-  font-size: var(--matrix-size, .68rem);
+  font-size: var(--matrix-size, .86rem);
+  font-weight: 600;
   line-height: 1;
   text-align: center;
   opacity: 0;
-  text-shadow: 0 0 .55em currentColor;
+  text-shadow: 0 0 .7em currentColor, 0 0 1.15em color-mix(in srgb, currentColor 58%, transparent);
   will-change: transform, opacity;
   animation: glab-matrix-stream var(--matrix-duration, 2.2s) linear var(--matrix-delay, 0ms) both;
 }
 body#top .home-identity-card .home-matrix-glyph {
   display: block;
-  opacity: .58;
+  opacity: .84;
 }
 body#top .home-identity-card .home-matrix-glyph:first-child {
   opacity: 1;
-  text-shadow: 0 0 .75em currentColor;
+  color: color-mix(in srgb, #00b978 68%, var(--ink));
+  text-shadow: 0 0 .9em currentColor, 0 0 1.4em currentColor;
 }
 body#top .home-identity-card .home-identity-copy,
 body#top .home-identity-card .home-identity-symbol {
