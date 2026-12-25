@@ -256,8 +256,11 @@ def run_tests():
                     roleLetterDurations: letters.map(node => getComputedStyle(node).animationDuration),
                     roleLetterIterations: letters.map(node => getComputedStyle(node).animationIterationCount),
                     roleLetterDelays: letters.map(node => getComputedStyle(node).animationDelay),
+                    wordDropSchedules: words.map(word => [...word.querySelectorAll(".home-role-letter")].map(node => parseFloat(getComputedStyle(node).animationDelay) * 1000)),
                     matrixStreamCount: matrixStreams.length,
                     matrixStreamAnimations: matrixStreams.map(node => getComputedStyle(node).animationName),
+                    matrixOpacityLevels: matrixStreams.map(node => parseFloat(getComputedStyle(node).getPropertyValue("--matrix-opacity"))),
+                    matrixGlyphCounts: matrixStreams.map(node => node.querySelectorAll(".home-matrix-glyph").length),
                     separatorCount: roleSeparators.length,
                   };
                 }""")
@@ -277,8 +280,13 @@ def run_tests():
                     value != "0.82s" for value in identity["roleLetterDurations"]
                 ) or any(value != "1" for value in identity["roleLetterIterations"]) or identity["matrixStreamCount"] < 18 or any(
                     name != "glab-matrix-stream" for name in identity["matrixStreamAnimations"]
+                ) or [round(schedule[0]) for schedule in identity["wordDropSchedules"]] != [1000, 2850, 5150] or any(
+                    any(round(schedule[index] - schedule[index - 1]) != 110 for index in range(1, len(schedule)))
+                    for schedule in identity["wordDropSchedules"]
+                ) or any(value < 0.48 or value > 0.68 for value in identity["matrixOpacityLevels"]) or any(
+                    value < 13 or value > 18 for value in identity["matrixGlyphCounts"]
                 ) or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: Matrix character rain and staggered pillar-letter landing are incomplete: {identity}")
+                    fail(errors, f"Home identity: visible Matrix rain and three separately timed letter cascades are incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
