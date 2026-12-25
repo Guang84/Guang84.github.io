@@ -288,7 +288,8 @@ def main() -> int:
             ".home-matrix-rain",
             ".home-matrix-stream",
             "font-size: var(--matrix-size, .86rem);",
-            "animation: glab-matrix-stream var(--matrix-duration, 3.8s)",
+            "animation: glab-matrix-stream var(--matrix-duration, 7s)",
+            "color: #c62828;",
             "opacity: .84;",
             ".home-role-letter",
             "overflow: visible;",
@@ -315,8 +316,8 @@ def main() -> int:
             errors.append("site-config.js: homepage pillar animation must render decorative Matrix character streams")
         if "const wordStartDelays = [1000, 2850, 5150]" not in site_config_source or "const letterStagger = 110" not in site_config_source:
             errors.append("site-config.js: Nature, Technology and Innovation must fall in distinct staggered sequences")
-        if "3.2 + Math.random() * 1.2" not in site_config_source:
-            errors.append("site-config.js: Matrix character streams must remain visible for the extended fall duration")
+        if '"7s"' not in site_config_source:
+            errors.append("site-config.js: Matrix character streams must use the requested seven-second fall duration")
 
     module_paths = {}
     for filename, required_content in module_expectations.items():
