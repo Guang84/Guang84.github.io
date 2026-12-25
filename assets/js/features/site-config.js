@@ -4,6 +4,58 @@ import { safeUrl } from "./content.js";
 
 const isExternal = (url) => /^https?:\/\//.test(url);
 
+const MATRIX_GLYPHS = Array.from(
+  "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>+-*/=%",
+);
+
+function renderMatrixRain(card) {
+  if (!card) return;
+
+  const rain = el("div", {
+    className: "home-matrix-rain",
+    "aria-hidden": "true",
+  });
+  const width = card.getBoundingClientRect().width || window.innerWidth || 360;
+  const streamCount = Math.max(18, Math.min(40, Math.ceil(width / 26)));
+  const streams = Array.from({ length: streamCount }, (_, index) => {
+    const stream = el("span", { className: "home-matrix-stream" });
+    const glyphCount = 9 + Math.floor(Math.random() * 5);
+    const glyphs = Array.from({ length: glyphCount }, () =>
+      el("span", {
+        className: "home-matrix-glyph",
+        text: MATRIX_GLYPHS[Math.floor(Math.random() * MATRIX_GLYPHS.length)],
+      }),
+    );
+
+    stream.replaceChildren(...glyphs);
+    stream.style.setProperty(
+      "--matrix-x",
+      `${((index + 0.5) / streamCount) * 100}%`,
+    );
+    stream.style.setProperty(
+      "--matrix-duration",
+      `${(1.85 + Math.random() * 1.05).toFixed(2)}s`,
+    );
+    stream.style.setProperty(
+      "--matrix-delay",
+      `${Math.round(Math.random() * 360)}ms`,
+    );
+    stream.style.setProperty(
+      "--matrix-opacity",
+      (0.16 + Math.random() * 0.14).toFixed(2),
+    );
+    stream.style.setProperty(
+      "--matrix-size",
+      `${(0.56 + Math.random() * 0.28).toFixed(2)}rem`,
+    );
+    return stream;
+  });
+
+  rain.replaceChildren(...streams);
+  card.querySelector(".home-matrix-rain")?.remove();
+  card.prepend(rain);
+}
+
 function renderImportantLinks(links = []) {
   const root = document.querySelector("[data-site-important-links]");
   if (!root || !Array.isArray(links)) return;
@@ -88,10 +140,6 @@ function renderProfile(profile = {}) {
               "--drop-delay",
               `${900 + letterIndex * 46 + index * 180}ms`,
             );
-            letter.style.setProperty(
-              "--wave-delay",
-              `${3800 + letterIndex * 48}ms`,
-            );
             return letter;
           });
           word.replaceChildren(...letters);
@@ -109,6 +157,13 @@ function renderProfile(profile = {}) {
         })
         .filter(Boolean),
     );
+
+    const card = roles.closest(".home-identity-card");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      card?.querySelector(".home-matrix-rain")?.remove();
+    } else {
+      renderMatrixRain(card);
+    }
   }
 
   const intro = document.querySelector("[data-site-intro]");
