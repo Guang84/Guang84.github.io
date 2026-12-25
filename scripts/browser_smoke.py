@@ -230,6 +230,7 @@ def run_tests():
                   const after = getComputedStyle(symbol, '::after');
                   const cursor = getComputedStyle(title, '::after');
                   const logoStyle = getComputedStyle(logo);
+                  const matrixRainStyle = getComputedStyle(document.querySelector('.home-matrix-rain'));
                   const words = [...document.querySelectorAll('.home-identity-card .home-role-word')];
                   const letters = [...document.querySelectorAll('.home-identity-card .home-role-letter')];
                   const roleSeparators = [...document.querySelectorAll('.home-identity-card .home-role-separator')];
@@ -259,11 +260,16 @@ def run_tests():
                     wordDropSchedules: words.map(word => [...word.querySelectorAll(".home-role-letter")].map(node => parseFloat(getComputedStyle(node).animationDelay) * 1000)),
                     matrixStreamCount: matrixStreams.length,
                     matrixStreamAnimations: matrixStreams.map(node => getComputedStyle(node).animationName),
+                    matrixRainAnimation: matrixRainStyle.animationName,
+                    matrixRainDuration: matrixRainStyle.animationDuration,
+                    matrixRainIterations: matrixRainStyle.animationIterationCount,
                     matrixStreamDurations: matrixStreams.map(node => parseFloat(getComputedStyle(node).animationDuration)),
+                    matrixStreamIterations: matrixStreams.map(node => getComputedStyle(node).animationIterationCount),
                     matrixStreamDelays: matrixStreams.map(node => {
                       const value = getComputedStyle(node).animationDelay;
                       return value.endsWith("ms") ? parseFloat(value) / 1000 : parseFloat(value);
                     }),
+                    matrixStreamXs: matrixStreams.map(node => parseFloat(getComputedStyle(node).getPropertyValue("--matrix-x"))),
                     registrationNumberColor: getComputedStyle(document.querySelector(".home-udyam strong")).color,
                     matrixOpacityLevels: matrixStreams.map(node => parseFloat(getComputedStyle(node).getPropertyValue("--matrix-opacity"))),
                     matrixGlyphCounts: matrixStreams.map(node => node.querySelectorAll(".home-matrix-glyph").length),
@@ -291,11 +297,12 @@ def run_tests():
                     for schedule in identity["wordDropSchedules"]
                 ) or any(value < 0.48 or value > 0.68 for value in identity["matrixOpacityLevels"]) or any(
                     value < 13 or value > 18 for value in identity["matrixGlyphCounts"]
-                ) or any(value < 1.85 or value > 2.9 for value in identity["matrixStreamDurations"]) or identity["matrixStreamDelays"][0] != 0 or any(
-                    identity["matrixStreamDelays"][index] <= identity["matrixStreamDelays"][index - 1]
-                    for index in range(1, len(identity["matrixStreamDelays"]))
-                ) or abs(identity["matrixStreamDelays"][-1] + identity["matrixStreamDurations"][-1] - 7) > 0.02 or identity["registrationNumberColor"] != "rgb(198, 40, 40)" or identity["separatorCount"] != 2:
-                    fail(errors, f"Home identity: seven-second Matrix rain window with fast staggered columns, red registration number and three separately timed letter cascades is incomplete: {identity}")
+                ) or any(value < 1.85 or value > 2.9 for value in identity["matrixStreamDurations"]) or any(
+                    value != "infinite" for value in identity["matrixStreamIterations"]
+                ) or identity["matrixRainAnimation"] != "glab-matrix-rain-window" or identity["matrixRainDuration"] != "7s" or identity["matrixRainIterations"] != "1" or any(
+                    value < 0 or value > 0.65 for value in identity["matrixStreamDelays"]
+                ) or min(identity["matrixStreamXs"]) > 3 or max(identity["matrixStreamXs"]) < 97 or identity["registrationNumberColor"] != "rgb(198, 40, 40)" or identity["separatorCount"] != 2:
+                    fail(errors, f"Home identity: continuous full-width Matrix rain for seven seconds with fast looping columns, red registration number and three separately timed letter cascades is incomplete: {identity}")
                 page.emulate_media(reduced_motion="reduce")
                 reduced_motion_state = page.locator(".home-identity-card").evaluate("""card => ({
                   roleAnimations: [...card.querySelectorAll(".home-role-letter")].map(node => getComputedStyle(node).animationName),
