@@ -288,6 +288,7 @@ def main() -> int:
             ".home-matrix-rain",
             ".home-matrix-stream",
             "font-size: var(--matrix-size, .86rem);",
+            "animation: glab-matrix-stream var(--matrix-duration, 3.8s)",
             "opacity: .84;",
             ".home-role-letter",
             "overflow: visible;",
@@ -298,6 +299,12 @@ def main() -> int:
             ".reveal-ready",
         ),
     }
+    home_page_path = ROOT / "index.html"
+    if home_page_path.is_file():
+        home_page_source = home_page_path.read_text(encoding="utf-8")
+        if '<p class="home-udyam"><span>Reg:</span><strong>UDYAM-MN-13-0001935</strong></p>' not in home_page_source:
+            errors.append("index.html: homepage banner must show the compact Reg label and full Udyam number")
+
     # The homepage word wrappers need a valid named grouping role for their accessible labels.
     site_config_path = ROOT / "assets" / "js" / "features" / "site-config.js"
     if site_config_path.is_file():
@@ -308,6 +315,8 @@ def main() -> int:
             errors.append("site-config.js: homepage pillar animation must render decorative Matrix character streams")
         if "const wordStartDelays = [1000, 2850, 5150]" not in site_config_source or "const letterStagger = 110" not in site_config_source:
             errors.append("site-config.js: Nature, Technology and Innovation must fall in distinct staggered sequences")
+        if "3.2 + Math.random() * 1.2" not in site_config_source:
+            errors.append("site-config.js: Matrix character streams must remain visible for the extended fall duration")
 
     module_paths = {}
     for filename, required_content in module_expectations.items():
