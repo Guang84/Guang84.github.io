@@ -34,7 +34,7 @@ function renderMatrixRain(card) {
     );
     stream.style.setProperty(
       "--matrix-duration",
-      `${(3.2 + Math.random() * 1.2).toFixed(2)}s`,
+      "7s",
     );
     stream.style.setProperty(
       "--matrix-delay",
