@@ -19,7 +19,7 @@ function renderMatrixRain(card) {
   const streamCount = Math.max(18, Math.min(40, Math.ceil(width / 26)));
   const streams = Array.from({ length: streamCount }, (_, index) => {
     const stream = el("span", { className: "home-matrix-stream" });
-    const glyphCount = 9 + Math.floor(Math.random() * 5);
+    const glyphCount = 13 + Math.floor(Math.random() * 6);
     const glyphs = Array.from({ length: glyphCount }, () =>
       el("span", {
         className: "home-matrix-glyph",
@@ -42,11 +42,11 @@ function renderMatrixRain(card) {
     );
     stream.style.setProperty(
       "--matrix-opacity",
-      (0.16 + Math.random() * 0.14).toFixed(2),
+      (0.48 + Math.random() * 0.2).toFixed(2),
     );
     stream.style.setProperty(
       "--matrix-size",
-      `${(0.56 + Math.random() * 0.28).toFixed(2)}rem`,
+      `${(0.78 + Math.random() * 0.22).toFixed(2)}rem`,
     );
     return stream;
   });
@@ -119,7 +119,8 @@ function renderProfile(profile = {}) {
 
   const roles = document.querySelector("[data-site-roles]");
   if (roles && Array.isArray(profile.roles)) {
-    let phraseLetterIndex = 0;
+    const wordStartDelays = [1000, 2850, 5150];
+    const letterStagger = 110;
     roles.replaceChildren(
       ...profile.roles
         .flatMap((role, index) => {
@@ -129,8 +130,8 @@ function renderProfile(profile = {}) {
             "aria-label": String(role),
             "data-role-order": String(index + 1),
           });
-          const letters = Array.from(String(role), (character) => {
-            const letterIndex = phraseLetterIndex++;
+          const wordStart = wordStartDelays[index] ?? 1000 + index * 1800;
+          const letters = Array.from(String(role), (character, characterIndex) => {
             const letter = el("span", {
               className: "home-role-letter",
               "aria-hidden": "true",
@@ -138,7 +139,7 @@ function renderProfile(profile = {}) {
             });
             letter.style.setProperty(
               "--drop-delay",
-              `${900 + letterIndex * 46 + index * 180}ms`,
+              `${wordStart + characterIndex * letterStagger}ms`,
             );
             return letter;
           });
