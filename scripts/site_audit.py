@@ -128,8 +128,20 @@ for page in html_files:
             ):
                 if required not in business_main:
                     fail(f'{rel}: business-page Udyam verification panel is missing: {required}')
-        elif rel != "business/index.html" and re.search(r"Udyam", outside_footer, re.I):
-            fail(f'{rel}: Udyam registration disclosure must remain on the Business & Support page')
+        elif rel != "business/index.html":
+            disclosure_text = outside_footer
+            if rel == "index.html":
+                home_udyam = list(re.finditer(
+                    r"""<p\\b(?=[^>]*\\bclass=["'][^"']*\\bhome-udyam\\b[^"']*["'])[^>]*>(.*?)</p>""",
+                    outside_footer,
+                    re.I | re.S,
+                ))
+                if len(home_udyam) != 1 or "UDYAM-MN-13-0001935" not in home_udyam[0].group(1):
+                    fail("index.html: the homepage banner must display the registered Udyam number")
+                elif home_udyam:
+                    disclosure_text = disclosure_text.replace(home_udyam[0].group(0), "", 1)
+            if re.search(r"Udyam", disclosure_text, re.I):
+                fail(f'{rel}: Udyam registration disclosure must remain on the Business & Support page')
     if re.search(r'\{\{[A-Z][A-Z0-9_ -]*\}\}',text): fail(f'{rel}: published page contains an unreplaced template placeholder')
     map_match = re.search(
         r"""<nav\b[^>]*class=["'][^"']*\b(?:doc-toc|page-map)\b[^"']*["'][^>]*>(.*?)</nav>""",
