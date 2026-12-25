@@ -132,7 +132,7 @@ for page in html_files:
             disclosure_text = outside_footer
             if rel == "index.html":
                 home_udyam = list(re.finditer(
-                    r"""<p\\b(?=[^>]*\\bclass=["'][^"']*\\bhome-udyam\\b[^"']*["'])[^>]*>(.*?)</p>""",
+                    r"""<p\b(?=[^>]*\bclass=["'][^"']*\bhome-udyam\b[^"']*["'])[^>]*>(.*?)</p>""",
                     outside_footer,
                     re.I | re.S,
                 ))
