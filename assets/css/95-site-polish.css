@@ -2086,6 +2086,22 @@ body#top .home-identity-card .home-udyam {
 
   overflow-wrap: anywhere;
 }
+body#top .home-identity-card .home-udyam > span {
+
+  color: #b42318;
+
+  font-weight: 750;
+}
+html[data-theme="dark"] body#top .home-identity-card .home-udyam > span {
+
+  color: #ff8178;
+}
+@media (prefers-color-scheme: dark) {
+html:not([data-theme]) body#top .home-identity-card .home-udyam > span {
+
+    color: #ff8178;
+}
+}
 body#top .home-identity-card .home-udyam strong {
 
   color: var(--blue);
