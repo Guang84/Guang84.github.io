@@ -289,7 +289,6 @@ def main() -> int:
             ".home-matrix-stream",
             "font-size: var(--matrix-size, .86rem);",
             "animation: glab-matrix-stream var(--matrix-duration, 7s)",
-            "color: #c62828;",
             "opacity: .84;",
             ".home-role-letter",
             "overflow: visible;",
@@ -298,6 +297,10 @@ def main() -> int:
             "@keyframes glab-logo-heartbeat",
             "@keyframes glab-symbol-glow",
             ".reveal-ready",
+        ),
+        "95-site-polish.css": (
+            ".home-udyam strong",
+            "color: #c62828;",
         ),
     }
     home_page_path = ROOT / "index.html"
