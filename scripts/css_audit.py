@@ -283,12 +283,14 @@ def main() -> int:
             "@keyframes wave-hello",
             "@keyframes orbit-spin",
             "@keyframes glab-menu-enter",
+            "@keyframes glab-matrix-rain-window",
             "@keyframes glab-matrix-stream",
             "@keyframes glab-matrix-letter-land",
             ".home-matrix-rain",
             ".home-matrix-stream",
             "font-size: var(--matrix-size, .86rem);",
-            "animation: glab-matrix-stream var(--matrix-duration, 2.4s)",
+            "animation: glab-matrix-rain-window var(--matrix-window, 7s) linear both;",
+            "animation: glab-matrix-stream var(--matrix-duration, 2.4s) linear var(--matrix-delay, 0ms) infinite;",
             "opacity: .84;",
             ".home-role-letter",
             "overflow: visible;",
@@ -319,8 +321,8 @@ def main() -> int:
             errors.append("site-config.js: homepage pillar animation must render decorative Matrix character streams")
         if "const wordStartDelays = [1000, 2850, 5150]" not in site_config_source or "const letterStagger = 110" not in site_config_source:
             errors.append("site-config.js: Nature, Technology and Innovation must fall in distinct staggered sequences")
-        if "const MATRIX_RAIN_WINDOW_MS = 7000" not in site_config_source:
-            errors.append("site-config.js: Matrix character streams must be staggered across a seven-second total rain window")
+        if "const MATRIX_RAIN_WINDOW_MS = 7000" not in site_config_source or "const MATRIX_STREAM_START_SPREAD_MS = 650" not in site_config_source or "Math.random() * MATRIX_STREAM_START_SPREAD_MS" not in site_config_source:
+            errors.append("site-config.js: Matrix columns must start with a short randomized offset and loop within a seven-second rain window")
 
     module_paths = {}
     for filename, required_content in module_expectations.items():
