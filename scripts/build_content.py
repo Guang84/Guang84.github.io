@@ -33,7 +33,7 @@ STATIC_PAGES = [
     ("innovation/", "innovation/index.html"), ("business/", "business/index.html"),
     ("projects/", "projects/index.html"),
     ("about.html", "about.html"), ("services.html", "services.html"), ("contact.html", "contact.html"), ("privacy.html", "privacy.html"),
-    ("terms.html", "terms.html"),
+    ("terms.html", "terms.html"), ("personal/anniversary/", "personal/anniversary/index.html"),
 ]
 PUBLIC_SKIP_DIRS = {".git", ".github", ".agents", ".codex", "docs", "scripts", "_site", "__pycache__", "content", "node_modules", ".venv", "venv", ".pytest_cache", ".mypy_cache"}
 PUBLIC_SKIP_FILES = {".gitignore", ".env", ".npmrc", ".pypirc", ".netrc", "credentials", "credentials.json", "secrets.json", "id_rsa", "id_ed25519", "pending.txt", "README.md", "requirements.txt", "LICENSE.txt", "CHANGELOG-QUALITY-UPDATE.md"}
