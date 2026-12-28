@@ -795,6 +795,21 @@ def generate_page_contents() -> int:
         changed += 1
     return changed
 
+
+def validate_public_template_placeholders() -> list[str]:
+    """Prevent unresolved shared-template markers from reaching public HTML."""
+    errors = []
+    for public_path in public_files():
+        if not public_path.lower().endswith(".html"):
+            continue
+        path = ROOT / public_path.lstrip("/")
+        if not path.is_file():
+            continue
+        source = path.read_text(encoding="utf-8")
+        if "{{MENU_GROUPS}}" in source:
+            errors.append(f"{public_path}: unresolved {{MENU_GROUPS}} navigation placeholder")
+    return errors
+
 def build(write: bool, stage: bool) -> list[str]:
     errors = []
     errors.extend(validate_site_config())
@@ -818,6 +833,7 @@ def build(write: bool, stage: bool) -> list[str]:
     errors.extend(validate_catalog({"projects": projects}))
     errors.extend(validate_content_pillars({"projects": projects}))
     errors.extend(validate_layout_css())
+    errors.extend(validate_public_template_placeholders())
     for _, relative in STATIC_PAGES:
         if not (ROOT / relative).exists():
             errors.append(f"Missing required static page: {relative}")
