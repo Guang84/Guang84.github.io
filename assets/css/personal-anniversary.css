@@ -109,3 +109,356 @@ html[data-theme="dark"] .anniversary-cover { background: linear-gradient(135deg,
   .petal-field, .anniversary-scroll { display: none !important; }
   .anniversary-cover, .anniversary-letter { box-shadow: none; break-inside: avoid; }
 }
+
+
+/* Responsive refinement: keep the page readable without changing shared GLab chrome. */
+.personal-anniversary-page {
+  --anniv-ink: #263b31;
+  --anniv-muted: #58675e;
+  --anniv-rose: #b85e72;
+  --anniv-rose-deep: #873d54;
+  --anniv-gold: #b88c4f;
+  --anniv-paper: #fffdf8;
+  --anniv-line: rgba(87, 70, 57, .18);
+  min-width: 320px;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 8% 9%, rgba(237, 195, 195, .2), transparent 30rem),
+    radial-gradient(ellipse at 94% 32%, rgba(202, 220, 193, .22), transparent 32rem),
+    linear-gradient(155deg, #f9f5ed 0%, #fffaf6 48%, #f2f5ee 100%);
+}
+html[data-theme="dark"] .personal-anniversary-page {
+  --anniv-ink: #f2eee8;
+  --anniv-muted: #c6cec8;
+  --anniv-rose: #efaebc;
+  --anniv-rose-deep: #f2c1cb;
+  --anniv-gold: #dec18d;
+  --anniv-paper: #202b25;
+  --anniv-line: rgba(237, 224, 211, .18);
+  background:
+    radial-gradient(ellipse at 8% 9%, rgba(139, 70, 91, .2), transparent 30rem),
+    radial-gradient(ellipse at 94% 32%, rgba(84, 112, 79, .18), transparent 32rem),
+    linear-gradient(155deg, #17231d 0%, #202923 48%, #1a2520 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .personal-anniversary-page {
+    --anniv-ink: #f2eee8;
+    --anniv-muted: #c6cec8;
+    --anniv-rose: #efaebc;
+    --anniv-rose-deep: #f2c1cb;
+    --anniv-gold: #dec18d;
+    --anniv-paper: #202b25;
+    --anniv-line: rgba(237, 224, 211, .18);
+    background:
+      radial-gradient(ellipse at 8% 9%, rgba(139, 70, 91, .2), transparent 30rem),
+      radial-gradient(ellipse at 94% 32%, rgba(84, 112, 79, .18), transparent 32rem),
+      linear-gradient(155deg, #17231d 0%, #202923 48%, #1a2520 100%);
+  }
+  html:not([data-theme]) .anniversary-cover {
+    background:
+      linear-gradient(135deg, rgba(36,49,42,.94), rgba(31,42,36,.92)),
+      radial-gradient(ellipse at 50% 0%, rgba(177,104,121,.2), transparent 60%);
+  }
+}
+.personal-anniversary,
+.anniversary-cover,
+.anniversary-letter,
+.letter-body {
+  min-width: 0;
+}
+.personal-anniversary {
+  padding: clamp(1.5rem, 4.5vw, 4.5rem) clamp(.75rem, 2.5vw, 1.5rem) 3.5rem;
+}
+.anniversary-cover {
+  min-height: clamp(31rem, 68svh, 43rem);
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4.5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.anniversary-cover::before,
+.anniversary-cover::after {
+  z-index: -1;
+  opacity: .72;
+}
+.anniversary-topline {
+  max-width: 42rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  padding-inline: .25rem;
+  font-size: clamp(.72rem, .95rem, .92rem);
+  letter-spacing: .045em;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.anniversary-cover .eyebrow,
+.letter-heading .eyebrow {
+  font-size: clamp(.68rem, .8rem, .78rem);
+  letter-spacing: .14em;
+  line-height: 1.55;
+}
+.anniversary-cover h1 {
+  width: 100%;
+  max-width: 12ch;
+  font-size: clamp(2.65rem, 7.8vw, 6.6rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.anniversary-subtitle {
+  max-width: 30rem;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.anniversary-intro {
+  max-width: 38rem;
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+}
+.anniversary-scroll {
+  min-height: 44px;
+  padding: .75rem 1.15rem;
+  font-weight: 700;
+}
+.anniversary-letter {
+  width: min(100%, 850px);
+  padding: clamp(1.4rem, 5vw, 4.25rem);
+}
+.letter-heading {
+  margin-bottom: clamp(1.6rem, 4vw, 2.5rem);
+}
+.letter-heading h2 {
+  font-size: clamp(1.85rem, 4.5vw, 3.05rem);
+  line-height: 1.12;
+}
+.letter-deck {
+  max-width: 38rem;
+  margin-inline: auto;
+  color: var(--anniv-muted);
+  line-height: 1.65;
+}
+.letter-body {
+  max-width: 66ch;
+  margin-inline: auto;
+  color: var(--anniv-ink);
+  font-size: clamp(1rem, .97rem + .18vw, 1.1rem);
+  line-height: 1.82;
+  letter-spacing: .002em;
+  overflow-wrap: break-word;
+}
+.letter-body p {
+  margin: 0 0 1.35em;
+}
+.letter-body .letter-opening {
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1.55;
+}
+.letter-body .letter-closing {
+  margin-top: 1.9em;
+  line-height: 1.7;
+}
+.anniversary-signoff {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: clamp(1.5rem, 4vw, 2rem);
+}
+.anniversary-signoff .signoff-name {
+  font-size: clamp(1.55rem, 4vw, 2rem);
+}
+.anniversary-endnote {
+  max-width: 42rem;
+  padding-inline: .5rem;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.35;
+}
+.petal-field span {
+  will-change: transform;
+}
+@media (max-width: 860px) {
+  .anniversary-cover {
+    min-height: clamp(29rem, 65svh, 38rem);
+    padding: clamp(2.8rem, 8vw, 4.5rem) clamp(1.25rem, 6vw, 3rem);
+  }
+  .anniversary-letter {
+    margin-top: clamp(2rem, 6vw, 3.5rem);
+  }
+}
+@media (max-width: 640px) {
+  .personal-anniversary {
+    padding: 1.25rem .65rem 2.5rem;
+  }
+  .anniversary-cover {
+    min-height: 0;
+    padding: 3.15rem 1.15rem 2.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 16px 42px rgba(75, 53, 43, .1), inset 0 0 0 4px rgba(255,255,255,.22);
+    backdrop-filter: blur(5px);
+  }
+  .anniversary-cover::before,
+  .anniversary-cover::after {
+    font-size: clamp(3.5rem, 15vw, 5.5rem);
+    opacity: .52;
+  }
+  .anniversary-cover::before {
+    top: 1.5%;
+    left: 2%;
+  }
+  .anniversary-cover::after {
+    right: 2%;
+    bottom: 1.5%;
+  }
+  .anniversary-topline {
+    max-width: 29rem;
+    margin-bottom: 1.45rem;
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: .76rem;
+    letter-spacing: .025em;
+    line-height: 1.65;
+  }
+  .anniversary-ornament {
+    gap: .85rem;
+    margin-bottom: .9rem;
+    font-size: 1.4rem;
+  }
+  .anniversary-cover .eyebrow,
+  .letter-heading .eyebrow {
+    letter-spacing: .105em;
+  }
+  .anniversary-cover h1 {
+    max-width: 10ch;
+    margin: .45rem 0 .7rem;
+    font-size: clamp(2.35rem, 9.8vw, 3.8rem);
+    line-height: 1.02;
+  }
+  .anniversary-subtitle {
+    max-width: 20rem;
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    line-height: 1.25;
+  }
+  .anniversary-intro {
+    max-width: 32rem;
+    margin: .9rem auto 1.35rem;
+    font-size: .98rem;
+    line-height: 1.7;
+  }
+  .anniversary-letter {
+    margin-top: 1.35rem;
+    padding: 1.35rem 1.15rem 1.6rem;
+    border-radius: 1.05rem;
+    box-shadow: 0 12px 34px rgba(75,53,43,.08);
+  }
+  .letter-heading {
+    margin-bottom: 1.5rem;
+  }
+  .letter-heading h2 {
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+    line-height: 1.12;
+  }
+  .letter-deck {
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+  .letter-body {
+    font-size: 1rem;
+    line-height: 1.78;
+    letter-spacing: 0;
+  }
+  .letter-body p {
+    margin-bottom: 1.2em;
+  }
+  .letter-body .letter-opening {
+    font-size: clamp(1.18rem, 4.8vw, 1.45rem);
+    line-height: 1.55;
+  }
+  .letter-body .letter-closing {
+    margin-top: 1.5em;
+  }
+  .anniversary-signoff {
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+  }
+  .anniversary-endnote {
+    margin-top: 2rem;
+    padding-inline: .4rem;
+  }
+  .petal-field span:nth-child(n + 9) {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .personal-anniversary {
+    padding-inline: .5rem;
+  }
+  .anniversary-cover {
+    padding: 2.8rem .9rem 2.4rem;
+  }
+  .anniversary-topline {
+    max-width: 18rem;
+    font-size: .71rem;
+  }
+  .anniversary-cover h1 {
+    max-width: 9ch;
+    font-size: clamp(2.12rem, 10vw, 2.5rem);
+  }
+  .anniversary-subtitle {
+    font-size: 1.2rem;
+  }
+  .anniversary-letter {
+    padding: 1.15rem .9rem 1.35rem;
+  }
+  .letter-heading h2 {
+    font-size: 1.75rem;
+  }
+  .letter-body {
+    font-size: .97rem;
+    line-height: 1.76;
+  }
+}
+@media (max-width: 350px) {
+  .anniversary-cover h1 {
+    font-size: 2rem;
+  }
+  .anniversary-topline {
+    font-size: .68rem;
+  }
+  .letter-body {
+    font-size: .94rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .anniversary-cover {
+    min-height: 0;
+    padding-block: 2.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal-field span {
+    display: none;
+    animation: none;
+    will-change: auto;
+  }
+}
+@media print {
+  .personal-anniversary {
+    padding: 0;
+  }
+  .anniversary-cover,
+  .anniversary-letter {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1rem;
+    padding: 1.25rem;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    background: #fff !important;
+    color: #222 !important;
+  }
+  .letter-body,
+  .letter-body .letter-opening,
+  .letter-body .letter-closing,
+  .anniversary-cover h1,
+  .anniversary-signoff .signoff-name,
+  .anniversary-signoff .signoff-brand {
+    color: #222 !important;
+  }
+}
