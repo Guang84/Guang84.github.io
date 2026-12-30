@@ -655,8 +655,8 @@ def run_tests():
                         fail(errors, "GLabNetOps: SoftwareApplication schema category is incorrect")
                     if app.get("url") != "https://guang84.github.io/projects/glabnetops/":
                         fail(errors, "GLabNetOps: SoftwareApplication schema URL is incorrect")
-                    if "planned feature in development" not in " ".join(app.get("featureList", [])).lower():
-                        fail(errors, "GLabNetOps: planned topology feature must be distinguished from current capabilities")
+                    if "implemented network topology workspace" not in " ".join(app.get("featureList", [])).lower():
+                        fail(errors, "GLabNetOps: structured data must identify the implemented topology workspace")
             except Exception as exc:
                 fail(errors, f"GLabNetOps structured-data check failed: {type(exc).__name__}: {exc}")
 
