@@ -103,7 +103,7 @@
       </ol>
     </nav>
     <main id="main" class="archive">
-      <div class="archive-intro">
+      <div class="archive-intro" id="project-introduction">
         <p class="eyebrow">Products &amp; projects</p>
         <h1>Products and engineering projects</h1>
         <p class="lead">
@@ -111,7 +111,15 @@
         </p>
         <p class="section-links enterprise-links"><a href="/projects/glabnetops/">Explore GLabNetOps ↗</a><a href="/about.html">Enterprise profile →</a></p>
       </div>
-      <div class="filter-bar">
+      <nav class="doc-toc" aria-label="On this page">
+        <h2 class="doc-toc-title">On This Page</h2>
+        <ol>
+          <li><a href="#project-introduction">Project portfolio overview</a></li>
+          <li><a href="#project-filters">Search and filter projects</a></li>
+          <li><a href="#project-list">Browse the project collection</a></li>
+        </ol>
+      </nav>
+      <div class="filter-bar" id="project-filters">
         <div class="filters" data-project-filters><button type="button" class="filter-button active" data-filter-category="All" aria-pressed="true">All</button><button type="button" class="filter-button" data-filter-category="ISP Operations &amp; Network Management" aria-pressed="false">ISP Operations &amp; Network Management</button><button type="button" class="filter-button" data-filter-category="Wireless Security &amp; Network Monitoring" aria-pressed="false">Wireless Security &amp; Network Monitoring</button><button type="button" class="filter-button" data-filter-category="Network Operations" aria-pressed="false">Network Operations</button><button type="button" class="filter-button" data-filter-category="Community Technology" aria-pressed="false">Community Technology</button><button type="button" class="filter-button" data-filter-category="DevOps &amp; Security" aria-pressed="false">DevOps &amp; Security</button><button type="button" class="filter-button" data-filter-category="Wireless Security &amp; Network Analysis" aria-pressed="false">Wireless Security &amp; Network Analysis</button></div>
         <label class="search"
           ><span class="sr-only">Search projects</span
@@ -122,6 +130,7 @@
         /></label>
       </div>
       <div
+        id="project-list"
         class="project-grid"
         data-content-root
         data-collection="projects"
