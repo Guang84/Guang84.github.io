@@ -89,7 +89,7 @@
           "url": "https://guang84.github.io/"
         },
         "mainEntityOfPage": "https://guang84.github.io/projects/glabnetops/",
-        "dateModified": "2026-12-19"
+        "dateModified": "2026-12-30"
       }
     </script>
 
@@ -123,7 +123,7 @@
           "name": "GLab Enterprise",
           "url": "https://guang84.github.io/"
         },
-        "dateModified": "2026-12-19"
+        "dateModified": "2026-12-30"
       }
     </script>
     <meta content="published" name="glab:project-publication-status" />
@@ -190,11 +190,11 @@
       <header class="case-hero">
         <div>
           <p class="eyebrow">ISP Platform &amp; NMS · Product overview</p>
-          <h1>GLabNetOps: ISP Operations &amp; Network Management</h1>
+          <h1>Network operations, connected.</h1>
           <p class="lead">
-            GLabNetOps is GLab Enterprise’s ISP operations and network management web app. It brings customer and service workflows, broadband information, network maps, fibre planning, device monitoring and staff administration into one operational workspace. ISP teams can use it to organise everyday service work, understand how customers connect to network assets, plan fibre routes and investigate device or service issues.
+            GLabNetOps brings network maps, fibre planning, device monitoring and service workflows into one workspace for regional broadband operators. It connects customer and service operations with the geographical view of the access network, available equipment observations and the work needed to serve customers.
           </p>
-          <p class="content-meta">Public product overview · Private source repository · Updated 19 December 2026</p>
+          <p class="content-meta">Public product overview · Development version 1.2.0-dev · Private source repository · Updated 30 December 2026</p>
           <ul class="tag-list">
             <li>ISP operations</li>
             <li>Broadband management</li>
@@ -210,33 +210,78 @@
           <div><span>Core workspace</span><strong>Customer operations, NetVision, GIS, monitoring and administration</strong></div>
           <div><span>Product status</span><strong>Evolving; deployment and device compatibility require validation</strong></div>
           <div><span>Source access</span><strong>Private repository · not publicly accessible</strong></div>
+          <div><span>Development version</span><strong>1.2.0-dev</strong></div>
         </aside>
       </header>
 
-      <nav class="doc-toc" aria-label="On this page">
-        <h2 class="doc-toc-title">On This Page</h2>
-        <ol>
-          <li><a href="#purpose">What GLabNetOps is for</a></li>
-          <li><a href="#capabilities">What you can do</a></li>
-          <li><a href="#netvision-topology">NetVision Topology roadmap</a></li>
-          <li><a href="#workflows">How teams can use it</a></li>
-          <li><a href="#benefits">Practical benefits</a></li>
-          <li><a href="#users">Who it is for</a></li>
-          <li><a href="#scope">Current scope and important limits</a></li>
-        </ol>
-      </nav>
 
+
+
+      <section class="detail-section" id="network-overview">
+        <p class="eyebrow">Network overview</p>
+        <h2>A geographical view of connected infrastructure</h2>
+        <p>NetVision brings mapped exchanges, distribution points, fibre routes and service endpoints into a shared geographical workspace. The illustration below is a simplified product diagram, not a live network map or a representation of a particular operator’s deployed infrastructure.</p>
+        <figure class="project-card" style="margin:1.4rem auto 0;max-width:48rem;padding:clamp(1rem,2.5vw,1.5rem);">
+          <svg viewBox="0 0 440 330" role="img" aria-label="Illustrative fibre network connecting an exchange, distribution points, endpoints and a fibre route" style="display:block;width:100%;height:auto;border-radius:1rem;background:#163734;">
+            <defs>
+              <pattern id="netvision-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#32534c" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="440" height="330" rx="18" fill="url(#netvision-grid)"/>
+            <g fill="none" stroke="#46675e" stroke-width="2"><path d="M0 245Q70 210 105 230T220 255T440 235"/><path d="M120 0Q95 70 160 103T243 173T300 330"/><path d="M0 80Q90 110 140 66T310 50T440 66"/></g>
+            <g fill="none" stroke="#a9e4c5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M90 165L180 165 250 105 340 105"/><path d="M180 165L230 236 345 257"/><path d="M250 105L290 46"/><path d="M230 236L164 285"/></g>
+            <g fill="#173b34" stroke="#a9e4c5" stroke-width="3"><circle cx="180" cy="165" r="9"/><circle cx="250" cy="105" r="9"/><circle cx="230" cy="236" r="9"/><circle cx="340" cy="105" r="7"/><circle cx="290" cy="46" r="7"/><circle cx="345" cy="257" r="7"/><circle cx="164" cy="285" r="7"/></g>
+            <rect x="66" y="141" width="48" height="48" rx="13" fill="#ef8458"/>
+            <path d="M77 159h26v15H77z M81 164h4m-4 5h4" fill="none" stroke="#19332d" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="#e4f4e9" font-family="system-ui,sans-serif" font-size="12" font-weight="600">
+              <text x="57" y="132">Exchange</text><text x="190" y="190">Distribution</text><text x="306" y="88">Endpoint</text><text x="251" y="282">Fibre route</text>
+            </g>
+          </svg>
+          <figcaption class="muted" style="padding:1rem .25rem .1rem;text-align:center;">Illustrative network diagram · Exchange · Distribution · Endpoint · Fibre route</figcaption>
+        </figure>
+      </section>
+      
       <section class="detail-section" id="purpose">
-        <p class="eyebrow">The product</p>
-        <h2>One operational workspace for the ISP side of the network</h2>
-        <p>
-          An ISP works across two closely related areas: the services customers receive and the infrastructure that carries those services. GLabNetOps is designed to give staff useful views of both. Customer and service records support day-to-day administration, while network maps, fibre-planning tools and monitoring views help teams understand the physical network and investigate service conditions.
-        </p>
-        <p>
-          The application includes a public-facing ISP website and broadband catalogue, authenticated staff workspaces, network-operations tools and administrator controls. It is intended to make information easier to find and operational follow-up easier to organise—not to replace engineering judgement or claim that every task is automated.
-        </p>
+        <p class="eyebrow">About GLab Enterprise</p>
+        <h2>What is GLabNetOps?</h2>
+        <p>GLab Enterprise is the developer identity behind GLabNetOps. GLabNetOps is a web-based operations workspace designed for internet service providers, broadband franchise teams and local cable operators.</p>
+        <p>It brings together the geographical view of a fibre network, equipment records, available monitoring data and the work needed to serve customers. The goal is to give office and field teams a shared operational picture. The application includes public-facing ISP information, authenticated staff workspaces, network operations tools and administrator controls.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">Public information</p><h3>For customers and visitors</h3>
+            <p>An ISP can publish its own information, broadband offers, coverage enquiries, help content and service request forms where those features are enabled.</p>
+          </div></article>
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">Authenticated operations</p><h3>For staff</h3>
+            <p>Authorised teams can review requests, connection records, mapped assets, alerts, notices and assigned work through permission-controlled workspaces.</p>
+          </div></article>
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">Workspace oversight</p><h3>For administrators</h3>
+            <p>Manage the ISP workspace, access permissions, public information, product settings and operational oversight.</p>
+          </div></article>
+        </div>
       </section>
 
+
+
+      <section class="detail-section" id="opportunity">
+        <p class="eyebrow">The opportunity</p>
+        <h2>Built for the people running broadband</h2>
+        <p>The initial focus is regional internet service providers, broadband franchise operators and local cable operators. The intended first market is Manipur and the wider Northeast of India, with expansion subject to pilot feedback.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">01 · Shared information</p><h3>Fragmented network records</h3>
+            <p>Network details can be scattered across maps, spreadsheets and individual teams. A shared workspace helps staff find relevant records and understand the links between assets.</p>
+          </div></article>
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">02 · Outage context</p><h3>Unclear service impact</h3>
+            <p>Device alerts alone may not show which mapped branches or service endpoints could be affected. Operational context helps teams prioritise checks while keeping suggested causes separate from confirmed findings.</p>
+          </div></article>
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">03 · Engineering planning</p><h3>Route and capacity uncertainty</h3>
+            <p>Field teams need a practical way to compare proposed fibre routes, mapped distances and available equipment capacity before deployment. Final design still depends on survey and measurement.</p>
+          </div></article>
+        </div>
+      </section>
       <section class="detail-section" id="capabilities">
         <p class="eyebrow">Main capabilities</p>
         <h2>What you can do with GLabNetOps</h2>
@@ -297,6 +342,12 @@
             <h3>Manage access and application settings</h3>
             <p>Use authenticated staff and administrator areas to manage operational records, public-site content, setup and configuration. Role- and permission-based access keeps internal customer, network, monitoring and administrative information separate from public website pages.</p>
           </div></article>
+          <article class="project-card"><div class="project-copy">
+            <p class="eyebrow">09 · Assistance</p>
+            <h3>Use GIA for application guidance</h3>
+            <p>GIA (GLab Intelligent Assistance) helps users navigate the application and interpret permitted operational summaries. Local rule-based reporting can operate without an external AI provider key; provider-backed conversations depend on configured services and permissions.</p>
+          </div></article>
+
         </div>
       </section>
 
@@ -342,6 +393,17 @@
         </div>
       </section>
 
+
+      <section class="detail-section" id="incident-workflow">
+        <p class="eyebrow">Example workflow</p>
+        <h2>From observation to field action</h2>
+        <p>Monitoring results can help direct attention, but a technician’s field check remains the basis for confirming a physical fault.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">01 · Observe</p><h3>Review collected states</h3><p>Check device availability, the latest readings and the collection timestamps to understand what information is current.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">02 · Inspect context</p><h3>Trace mapped relationships</h3><p>Use NetVision and available incident summaries to identify potentially affected mapped branches, shared paths and service endpoints.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">03 · Verify and act</p><h3>Assign and record field checks</h3><p>Assign appropriate work, record technician findings and update service workflows after the cause has been verified.</p></div></article>
+        </div>
+      </section>
       <section class="detail-section" id="benefits">
         <p class="eyebrow">Why it is useful</p>
         <h2>Practical benefits for ISP operations</h2>
@@ -355,22 +417,77 @@
         </ul>
       </section>
 
+      
+
+      <section class="detail-section" id="positioning">
+        <p class="eyebrow">Positioning</p>
+        <h2>Designed around ISP workflows</h2>
+        <p>GLabNetOps aims to connect geographical planning with day-to-day service operations. The examples below describe workflow positioning, not a claim that specialist tools or competing products lack these capabilities.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Network records</p><h3>From spreadsheets and separate map files</h3><p><strong>GLabNetOps approach:</strong> mapped assets and linked operational records in NetVision.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Fibre planning</p><h3>From manual distance estimates or standalone GIS</h3><p><strong>GLabNetOps approach:</strong> route drawing and planning estimates alongside network context.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Device monitoring</p><h3>From separate monitoring dashboards</h3><p><strong>GLabNetOps approach:</strong> device observations and alerts connected to available map context.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Team coordination</p><h3>From separate service logs and messaging</h3><p><strong>GLabNetOps approach:</strong> service requests, work orders and an internal inbox in the same operational environment.</p></div></article>
+        </div>
+        <p>Feature coverage and integration depth vary across products. Specialist GIS and monitoring systems may be preferable for advanced requirements.</p>
+      </section>
       <section class="detail-section" id="users">
         <p class="eyebrow">Who it supports</p>
         <h2>Built around the people who run an ISP</h2>
-        <div class="doc-table-scroll" role="region" aria-label="GLabNetOps users and use cases" tabindex="0">
-          <table class="doc-table">
-            <thead><tr><th scope="col">Team or role</th><th scope="col">How GLabNetOps can help</th></tr></thead>
-            <tbody>
-              <tr><td>ISP owners and administrators</td><td>Maintain provider information, broadband offers, operational records, staff access and application settings.</td></tr>
-              <tr><td>Customer-service staff</td><td>Find customer and service details, review requests, and coordinate follow-up with operational staff.</td></tr>
-              <tr><td>NOC and network operators</td><td>Review device status, OLT/ONU information, alerts and mapped network context during fault investigation.</td></tr>
-              <tr><td>Field and fibre-engineering teams</td><td>Inspect mapped assets, plan routes, review fibre characteristics and use optical estimates as preparation for site verification.</td></tr>
-            </tbody>
-          </table>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">ISP leadership</p><h3>Owners and administrators</h3><p>Maintain provider information, broadband offers, staff access, operational records and workspace settings.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Customer operations</p><h3>Service and support staff</h3><p>Find customer and service details, review public requests, and coordinate follow-up with operational teams.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Network operations</p><h3>NOC and network operators</h3><p>Review device state, OLT/ONU information, alerts, telemetry freshness and mapped network context during investigation.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Engineering</p><h3>Field and fibre teams</h3><p>Inspect mapped assets, plan routes, review fibre characteristics and use optical estimates as preparation for site verification.</p></div></article>
         </div>
       </section>
 
+
+
+      <section class="detail-section" id="demo">
+        <p class="eyebrow">Product demonstration</p>
+        <h2>See GLabNetOps in action</h2>
+        <p>Open the shared demonstration video to explore the product presentation. Access depends on the sharing permissions set by the owner.</p>
+        <p class="section-links"><a href="https://drive.google.com/file/d/1hcM1CT6zeOLNkvV0yjTiHMHnNeRkmeDZ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open video on Google Drive ↗</a></p>
+      </section>
+
+      <section class="detail-section" id="business-model">
+        <p class="eyebrow">Business model · proposed</p>
+        <h2>B2B software for operators</h2>
+        <p>The proposed commercial approach is an organisation-level software subscription, with optional onboarding, deployment assistance and ongoing support. Pricing and packaging will be informed by pilot needs and are not yet final.</p>
+        <p>Initial validation will focus on mapping coverage, time to locate records, incident-review workflows and staff adoption. No revenue, customer-count or funding claims are presented here.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Current development</p><h3>Operational foundation</h3><p>Mapped network records, route planning, monitoring workflows, service operations and GIA assistance.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Validation priorities</p><h3>Test in representative environments</h3><p>Hardware and firmware acceptance, field verification, performance, data quality and pilot feedback.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Future exploration</p><h3>Broaden the operational workflow</h3><p>Broader vendor coverage, richer survey workflows and improved topology reconciliation.</p></div></article>
+        </div>
+      </section>
+
+      <section class="detail-section" id="investors">
+        <p class="eyebrow">Investor overview</p>
+        <h2>Focused on regional broadband operations</h2>
+        <p>The opportunity is to reduce the friction between network planning, operational visibility and service coordination for smaller and regional operators. The initial customer hypothesis is a regional ISP or franchise that maintains fibre infrastructure and a local field team.</p>
+        <p>The product is in active development. Pilot interviews and deployment evidence are needed to establish adoption, measurable value and willingness to pay.</p>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Buyer</p><h3>Operator leadership</h3><p>ISP proprietor, franchise owner or operations leadership; network engineers and service staff are daily users.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Route to market</p><h3>Guided regional pilots</h3><p>Start with regional operator conversations and scoped pilots, then refine onboarding using field feedback.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Commercial hypothesis</p><h3>Organisation-level licensing</h3><p>Subscription or licensing with optional onboarding and support. Pricing is not yet final.</p></div></article>
+          <article class="project-card"><div class="project-copy"><p class="eyebrow">Evidence to collect</p><h3>Measure pilot outcomes</h3><p>Time to locate assets, mapping completeness, incident-review time and staff adoption during pilots.</p></div></article>
+        </div>
+      </section>
+
+      <section class="detail-section" id="questions">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2>What to know before a pilot</h2>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-copy"><h3>Who is the product for?</h3><p>Regional ISPs, broadband franchises and local cable operators that need a shared view of fibre assets, service records and operational activity.</p></div></article>
+          <article class="project-card"><div class="project-copy"><h3>Does it replace a full billing platform?</h3><p>No. Automated billing is outside the current product scope. The focus is network visibility, planning and service operations.</p></div></article>
+          <article class="project-card"><div class="project-copy"><h3>Will it work with every OLT?</h3><p>Equipment support depends on the exact model, firmware and available telemetry. A pilot should verify the intended equipment before relying on its readings.</p></div></article>
+          <article class="project-card"><div class="project-copy"><h3>Does GIA require an AI provider?</h3><p>Local rule-based reporting can operate without an external AI key. Provider-backed conversations require a configured and available service. Data sharing depends on deployment settings and permitted context.</p></div></article>
+          <article class="project-card"><div class="project-copy"><h3>Does a suggested fault location confirm a physical fault?</h3><p>No. The system identifies possible inspection areas from available observations and mapped paths. Field checks and measurements are needed to confirm the cause.</p></div></article>
+          <article class="project-card"><div class="project-copy"><h3>How can an operator evaluate it?</h3><p>Discuss a scoped pilot with GLab Enterprise. Agree on representative network records, equipment compatibility, staff workflows and measurable success criteria before deployment.</p></div></article>
+        </div>
+      </section>
       <section class="detail-section" id="scope">
         <p class="eyebrow">Clear product boundaries</p>
         <h2>What is included—and what still needs validation</h2>
@@ -391,7 +508,16 @@
           <a href="/contact.html">Discuss GLabNetOps with GLab Enterprise ↗</a>
         </p>
       </section>
+
+      <section class="detail-section" id="contact-pilot">
+        <p class="eyebrow">Contact GLab Enterprise</p>
+        <h2>Discuss a pilot or partnership</h2>
+        <p>We welcome conversations with ISP operators, broadband franchise partners and investors interested in regional network operations. Please share your organisation and the workflow you would like to explore.</p>
+        <p class="section-links"><a href="mailto:he.3.glab.verse@gmail.com?subject=GLabNetOps%20enquiry">Email the team ↗</a> <a href="/contact.html">Contact GLab Enterprise ↗</a></p>
+      </section>
     </main>
+
+    <footer    </main>
 
     <footer class="site-footer" role="contentinfo">
   <div class="site-footer-inner">
