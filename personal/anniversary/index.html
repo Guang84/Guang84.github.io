@@ -24,15 +24,19 @@
   <meta property="og:image" content="https://guang84.github.io/assets/social/glab-social.png">
   <meta name="twitter:card" content="summary_large_image">
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("glab-theme");
-        var s = localStorage.getItem("glab-font-size");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-        if (["small", "medium", "large"].includes(s)) document.documentElement.dataset.fontSize = s;
-      } catch (e) {}
-    })();
-  </script>
+      (function () {
+        try {
+          var t = localStorage.getItem("glab-theme");
+          var s = localStorage.getItem("glab-font-size");
+          if (t === "light" || t === "dark")
+            document.documentElement.dataset.theme = t;
+          else
+            document.documentElement.removeAttribute("data-theme");
+          if (["small", "medium", "large"].includes(s))
+            document.documentElement.dataset.fontSize = s;
+        } catch (e) {}
+      })();
+    </script>
 </head>
 <body id="top" class="personal-anniversary-page">
   <a class="skip-link" href="#main">Skip to content</a>
